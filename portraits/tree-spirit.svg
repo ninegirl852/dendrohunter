@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 156" role="img" aria-label="樹靈">
+  <rect width="120" height="156" rx="16" fill="#14261c"/>
+  <circle cx="60" cy="78" r="36" fill="#1f6b45"/>
+  <path d="M60 28c10 8 14 16 12 26-12-4-20-2-28 4 2-12 6-22 16-30z" fill="#7dcea0"/>
+  <path d="M34 58c8-10 16-12 26-8-10 2-16 8-18 16-6-1-8-4-8-8z" fill="#27ae60"/>
+  <path d="M88 54c-6-10-16-12-24-6 8 2 14 8 16 16 6 0 8-4 8-10z" fill="#1e8449"/>
+  <path d="M42 46c6-8 14-10 18-6-8 1-12 6-12 12-4-1-6-3-6-6z" fill="#a9dfbf"/>
+  <ellipse cx="60" cy="86" rx="22" ry="24" fill="#d5f5e3"/>
+  <ellipse cx="52" cy="84" rx="3.4" ry="4.2" fill="#145a32"/>
+  <ellipse cx="70" cy="84" rx="3.4" ry="4.2" fill="#145a32"/>
+  <circle cx="53" cy="83" r="1.1" fill="#f7f1df"/>
+  <circle cx="71" cy="83" r="1.1" fill="#f7f1df"/>
+  <path d="M54 96c4 3 8 3 12 0" fill="none" stroke="#1e8449" stroke-width="2" stroke-linecap="round"/>
+  <path d="M48 118c4 16 20 24 24 24s16-8 16-20" fill="none" stroke="#6b4f32" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="28" cy="36" r="5" fill="#f7dc6f" opacity="0.85"/>
+  <circle cx="94" cy="48" r="3" fill="#f9e79f" opacity="0.8"/>
+</svg>

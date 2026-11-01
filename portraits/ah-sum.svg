@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 156" role="img" aria-label="公園管理員阿森">
+  <rect width="120" height="156" rx="16" fill="#1e3a2f"/>
+  <rect y="96" width="120" height="60" fill="#2f6b45"/>
+  <path d="M18 108h84l-8 48H26z" fill="#d8c39a"/>
+  <path d="M46 108h28l-4 48H50z" fill="#efe3c4"/>
+  <circle cx="60" cy="78" r="28" fill="#e2b48a"/>
+  <path d="M28 70c2-28 18-42 32-42s30 14 32 42c-8-8-18-12-32-12s-24 4-32 12z" fill="#2d6a3e"/>
+  <path d="M30 62h60c-2 10-14 16-30 16S32 72 30 62z" fill="#3e8a52"/>
+  <circle cx="84" cy="58" r="6" fill="#f1c40f"/>
+  <path d="M84 54c1.5 2 1.5 4 0 6-1.5-2-1.5-4 0-6z" fill="#1e8449"/>
+  <ellipse cx="50" cy="78" rx="3.2" ry="3.6" fill="#2c3e50"/>
+  <ellipse cx="70" cy="78" rx="3.2" ry="3.6" fill="#2c3e50"/>
+  <path d="M54 90c4 4 8 4 12 0" fill="none" stroke="#a56b45" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36 118h48" stroke="#8e6b3a" stroke-width="3" stroke-linecap="round"/>
+</svg>
