@@ -1652,7 +1652,7 @@
       virtualPos = { lat: spawn.lat, lng: spawn.lng };
       currentPark = park;
       inPark = true;
-      view3d = true;
+      view3d = false;
       settingsOpen = false;
       treeTip = null;
       paintTrees(park);
@@ -1660,17 +1660,9 @@
       if (!mapBundle.map.hasLayer(mapBundle.treesLayer)) mapBundle.map.addLayer(mapBundle.treesLayer);
       mapBundle.map.setView([park.lat, park.lng], 18);
       updateChrome();
-      const ok = startScene(park);
-      if (!ok) {
-        view3d = false;
-        updateChrome();
-        showToast("3D 場景載入失敗，已切換回 2D 模式");
-        window.setTimeout(() => {
-          mapBundle.map.invalidateSize();
-          mapBundle.map.setView([virtualPos.lat, virtualPos.lng], 19);
-        }, 100);
-        return;
-      }
+      window.setTimeout(() => {
+        mapBundle.map.invalidateSize();
+      }, 100);
       showToast("已成功進入「" + park.name + "」");
     }
 
