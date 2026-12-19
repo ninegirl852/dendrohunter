@@ -446,6 +446,22 @@
   </div>
 
   <!-- Puzzle portraits are image files. Replace portraits/ah-sum.svg and portraits/tree-spirit.svg with your own art; keep the same filenames or update these src paths. -->
+  <div id="greet-modal" class="modal-backdrop dialogue-backdrop">
+    <div class="dialogue-box" role="dialog" aria-modal="true" aria-labelledby="greet-title">
+      <div class="dialogue-main">
+        <img class="dialogue-portrait" src="./portraits/ah-sum.svg" alt="" width="112" height="144">
+        <div class="dialogue-body">
+          <p class="dialogue-name" id="greet-title">阿森</p>
+          <p class="dialogue-role">公園管理員</p>
+          <p class="dialogue-text">歡迎來到城木獵人。點地圖上的公園標記，就可以進去找樹、收集卡牌。</p>
+        </div>
+      </div>
+      <div class="dialogue-choices">
+        <button type="button" class="dialogue-choice" data-close="greet">開始探索</button>
+      </div>
+    </div>
+  </div>
+
   <div id="ranger-modal" class="modal-backdrop dialogue-backdrop">
     <div class="dialogue-box" role="dialog" aria-modal="true" aria-labelledby="ranger-title">
       <div class="dialogue-main">
@@ -986,6 +1002,10 @@
       puzzleCircle.bindTooltip("搜尋範圍", { permanent: true, direction: "center", className: "search-area-label" });
     }
 
+    function showGreeting() {
+      openModal("greet");
+    }
+
     function showRanger(fly) {
       puzzle.started = true;
       savePuzzle();
@@ -1382,6 +1402,7 @@
         ensureMap();
         setPhase("ready");
         showToast("載入完成，點擊地圖上的公園標記進入");
+        showGreeting();
       } catch (error) {
         console.error(error);
         setPhase("error");
