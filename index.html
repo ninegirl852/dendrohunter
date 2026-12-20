@@ -26,8 +26,41 @@
     .city-map.is-off { display: none; }
     .scene-layer { z-index: 500; display: none; background: #87ceeb; }
     .scene-layer.is-on { display: block; }
+    .scene-layer.is-walk-ar { background: #102018; }
     .scene-canvas { touch-action: none; }
-    .scene-canvas canvas { display: block; width: 100%; height: 100%; }
+    .scene-canvas canvas { display: block; width: 100%; height: 100%; background: transparent; }
+    .walk-ar-video {
+      position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+      object-fit: cover; background: #102018;
+    }
+    .walk-ar-video[hidden] { display: none; }
+    .scene-layer.is-walk-ar .scene-canvas { z-index: 1; }
+    .walk-ar-btn, .walk-ar-exit {
+      position: absolute; right: 12px; z-index: 1000;
+      border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .walk-ar-btn {
+      top: 108px; border: 2px solid #0e6655; background: #148f77; color: #fff;
+    }
+    .walk-ar-exit {
+      top: 108px; border: 2px solid #1a5276; background: #1f618d; color: #fff;
+    }
+    .walk-ar-hud {
+      position: absolute; left: 12px; right: 168px; bottom: 18px; z-index: 1100;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .walk-ar-hud[hidden], .walk-ar-btn[hidden], .walk-ar-exit[hidden] { display: none; }
+    .walk-ar-status {
+      margin: 0; padding: 8px 12px; border-radius: 12px;
+      background: rgba(8, 16, 12, 0.72); color: #f7f1df; font-size: 12px; line-height: 1.45;
+    }
+    .walk-ar-nudge { display: flex; gap: 8px; pointer-events: auto; }
+    .walk-ar-nudge button, .walk-ar-exit { pointer-events: auto; }
+    .walk-ar-nudge button {
+      flex: 1; min-height: 40px; border: 0; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92); color: #1a261c; font-weight: 700;
+    }
     .joystick-zone {
       position: absolute; bottom: 40px; left: 40px; z-index: 501;
       width: 120px; height: 120px;
@@ -78,7 +111,7 @@
     .fertilizer-pill, .species-pill { background: rgba(255, 255, 255, 0.95); }
     .fertilizer-pill { border: 2px solid #2ecc71; color: #27ae60; }
     .species-pill { border: 2px solid #3498db; color: #2980b9; }
-    .settings-btn, .switch-view-btn, .leave-park-btn {
+    .settings-btn, .switch-view-btn, .leave-park-btn, .walk-ar-btn, .walk-ar-exit {
       position: absolute; right: 12px; z-index: 1000;
       border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
@@ -357,6 +390,8 @@
       .walk-hint { bottom: 168px; max-width: calc(100% - 32px); }
       .stats-panel { max-width: calc(100% - 132px); }
       .tree-info-panel { top: 156px; width: min(300px, calc(100% - 24px)); min-width: 0; }
+      .walk-ar-btn, .walk-ar-exit { top: 108px; }
+      .walk-ar-hud { right: 12px; bottom: 132px; }
     }
     .ar-view {
       position: fixed; inset: 0; z-index: 2800; display: none;
@@ -443,10 +478,21 @@
   <div class="game-root">
     <div id="city-map" class="city-map"></div>
     <div id="scene-layer" class="scene-layer">
+      <video id="walk-ar-video" class="walk-ar-video" playsinline muted autoplay hidden></video>
       <div id="scene-canvas" class="scene-canvas"></div>
       <div id="joystick" class="joystick-zone" aria-hidden="true"></div>
       <div class="crosshair"></div>
       <p class="walk-hint">拖曳轉向 · 搖桿或 WASD 步行 · 點一下樹木</p>
+      <button type="button" id="walk-ar-btn" class="walk-ar-btn" hidden>📷 AR</button>
+      <button type="button" id="walk-ar-exit" class="walk-ar-exit" hidden>離開 AR</button>
+      <div id="walk-ar-hud" class="walk-ar-hud" hidden>
+        <p id="walk-ar-status" class="walk-ar-status">對位只係大約：GPS 誤差約 5–10 米，指南針亦會漂移。可用左右掣微調方向。</p>
+        <div class="walk-ar-nudge">
+          <button type="button" id="walk-ar-left">↺ 向左校正</button>
+          <button type="button" id="walk-ar-reset">重設校正</button>
+          <button type="button" id="walk-ar-right">向右校正 ↻</button>
+        </div>
+      </div>
       <div id="tree-info" class="tree-info-panel" hidden>
         <button type="button" id="tree-info-close" class="tree-info-close" aria-label="關閉樹木資料">×</button>
         <h4 id="tree-name"></h4>
@@ -736,6 +782,9 @@
     const CHECKIN_REWARDS = [1, 1, 2, 2, 2, 2, 3];
     const CAMERA_ZOOM_MAX = 30;
     const TREE_REACH_METERS = 15;
+    const WALK_FOV = 75;
+    const WALK_AR_FOV = 63;
+    const WALK_AR_NUDGE_DEG = 5;
     const PUZZLE_KEY = "dendro_hunter_puzzle";
     const PUZZLE_PARK = "香港公園";
     const PUZZLE_STEPS = [
@@ -1338,6 +1387,16 @@
     let arHardwareLive = true;
     let arSelected = null;
     let arLockedKey = "";
+    let walkArOn = false;
+    let walkArSession = 0;
+    let walkArStream = null;
+    let walkArHeading = 0;
+    let walkArPitch = 0;
+    let walkArHasOrientation = false;
+    let walkArHeadingReady = false;
+    let walkArHeadingOffset = 0;
+    let walkArOrientationTimer = 0;
+    let walkArCameraNote = "";
 
     function showToast(message) {
       const toast = $("toast");
@@ -1437,6 +1496,20 @@
       leaveBtn.hidden = !inPark;
       switchBtn.textContent = view3d ? "🗺️ 2D 樹木分佈" : "🚶‍♂️ 3D 虛擬漫遊";
       locateBtn.hidden = inPark && view3d;
+      sceneLayer.classList.toggle("is-walk-ar", Boolean(inPark && view3d && walkArOn));
+      $("walk-ar-btn").hidden = !(inPark && view3d && !walkArOn);
+      $("walk-ar-exit").hidden = !(inPark && view3d && walkArOn);
+      $("walk-ar-hud").hidden = !(inPark && view3d && walkArOn);
+      $("walk-ar-video").hidden = !(inPark && view3d && walkArOn && walkArStream);
+      joystickZone.hidden = Boolean(walkArOn);
+      $("walk-ar-status").textContent = walkArStatusText();
+      const walkHint = document.querySelector(".walk-hint");
+      if (walkHint) {
+        walkHint.hidden = Boolean(walkArOn);
+        walkHint.textContent = walkArOn
+          ? "AR 對位只係大約 · 點一下樹木"
+          : "拖曳轉向 · 搖桿或 WASD 步行 · 點一下樹木";
+      }
       menuBtn.textContent = menuOpen ? "❌ 關閉選單" : "🎒 行動選單";
       actionMenu.classList.toggle("show", menuOpen);
       parkSelect.disabled = !mockGps;
@@ -1612,19 +1685,23 @@
       const held = new Set();
       try {
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x87ceeb);
-        scene.fog = new THREE.Fog(0x87ceeb, 10, 150);
-        const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+        const skyColor = new THREE.Color(0x87ceeb);
+        const skyFog = new THREE.Fog(0x87ceeb, 10, 150);
+        scene.background = skyColor;
+        scene.fog = skyFog;
+        const camera = new THREE.PerspectiveCamera(WALK_FOV, 1, 0.1, 1000);
         camera.rotation.order = "YXZ";
         camera.position.set(spawn.x, 1.7, spawn.z);
         const raycaster = new THREE.Raycaster();
         const mouse = new THREE.Vector2();
         const lookDirection = new THREE.Vector3();
         const strafe = new THREE.Vector3();
-        renderer = new THREE.WebGLRenderer({ antialias: false });
+        renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setClearColor(0x87ceeb);
+        renderer.setClearColor(0x87ceeb, 1);
         sceneCanvas.appendChild(renderer.domElement);
+        let walkFloor = null;
+        let treeOrigin = { lat: spawn.lat, lng: spawn.lng };
 
         const resize = () => {
           const width = sceneCanvas.clientWidth || window.innerWidth;
@@ -1685,13 +1762,17 @@
         let previous = { x: 0, y: 0 };
         let start = { x: 0, y: 0, t: 0 };
         const onPointerDown = (event) => {
-          if (event.target && event.target.closest && event.target.closest(".joystick-zone, #tree-info, #switch-view-btn, #leave-park-btn")) return;
+          if (event.target && event.target.closest && event.target.closest(".joystick-zone, #tree-info, #switch-view-btn, #leave-park-btn, #walk-ar-btn, #walk-ar-exit, #walk-ar-hud")) return;
           dragging = true;
           previous = { x: event.clientX, y: event.clientY };
           start = { x: event.clientX, y: event.clientY, t: Date.now() };
         };
         const onPointerMove = (event) => {
           if (!dragging || !running) return;
+          if (walkArOn && walkArHasOrientation) {
+            previous = { x: event.clientX, y: event.clientY };
+            return;
+          }
           camera.rotation.y -= (event.clientX - previous.x) * 0.005;
           camera.rotation.x -= (event.clientY - previous.y) * 0.005;
           camera.rotation.x = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, camera.rotation.x));
@@ -1703,20 +1784,62 @@
           const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
           if (moved < 18 && Date.now() - start.t < 550) pickTree(event.clientX, event.clientY);
         };
+        const applyWalkArPose = () => {
+          const origin = walkArOrigin();
+          const nextX = (origin.lng - park.lng) * spawn.lngScale;
+          const nextZ = -((origin.lat - park.lat) * spawn.latScale);
+          if (Math.hypot(nextX, nextZ) <= 500) {
+            camera.position.x = nextX;
+            camera.position.z = nextZ;
+          }
+          camera.position.y = 1.7;
+          if (walkArHasOrientation) {
+            camera.rotation.y = -THREE.Math.degToRad(walkArHeading + walkArHeadingOffset);
+            camera.rotation.x = walkArPitch;
+          }
+          if (metersBetween(treeOrigin.lat, treeOrigin.lng, origin.lat, origin.lng) > 40) {
+            clearWalkTrees(scene);
+            addTrees(scene, park, spawn.lngScale, spawn.latScale, origin.lat, origin.lng);
+            treeOrigin = { lat: origin.lat, lng: origin.lng };
+          }
+          publishPosition();
+        };
+        const setWalkArMode = (on) => {
+          if (on) {
+            scene.background = null;
+            scene.fog = null;
+            renderer.setClearColor(0x000000, 0);
+            if (walkFloor) walkFloor.visible = false;
+            camera.fov = WALK_AR_FOV;
+            camera.updateProjectionMatrix();
+            applyWalkArPose();
+          } else {
+            scene.background = skyColor;
+            scene.fog = skyFog;
+            renderer.setClearColor(0x87ceeb, 1);
+            if (walkFloor) walkFloor.visible = true;
+            camera.fov = WALK_FOV;
+            camera.updateProjectionMatrix();
+          }
+        };
         const loop = () => {
           frame = window.requestAnimationFrame(loop);
           if (!running || sceneCanvas.clientWidth === 0) return;
-          camera.getWorldDirection(lookDirection);
-          lookDirection.y = 0;
-          if (lookDirection.lengthSq() > 0) lookDirection.normalize();
-          strafe.crossVectors(camera.up, lookDirection);
-          if (strafe.lengthSq() > 0) strafe.normalize();
-          const forward = Math.max(-1, Math.min(1, move.forward + keys.forward));
-          const right = Math.max(-1, Math.min(1, move.right + keys.right));
-          if (forward !== 0 || right !== 0) {
-            camera.position.addScaledVector(lookDirection, forward * 0.15);
-            camera.position.addScaledVector(strafe, -right * 0.15);
-            publishPosition();
+          if (walkArOn) {
+            applyWalkArPose();
+          } else {
+            camera.getWorldDirection(lookDirection);
+            lookDirection.y = 0;
+            if (lookDirection.lengthSq() > 0) lookDirection.normalize();
+            strafe.crossVectors(camera.up, lookDirection);
+            if (strafe.lengthSq() > 0) strafe.normalize();
+            const forward = Math.max(-1, Math.min(1, move.forward + keys.forward));
+            const right = Math.max(-1, Math.min(1, move.right + keys.right));
+            if (forward !== 0 || right !== 0) {
+              camera.position.addScaledVector(lookDirection, forward * 0.15);
+              camera.position.addScaledVector(strafe, -right * 0.15);
+              publishPosition();
+            }
           }
           renderer.render(scene, camera);
         };
@@ -1725,8 +1848,9 @@
         const sun = new THREE.DirectionalLight(0xffffff, 0.8);
         sun.position.set(10, 20, 10);
         scene.add(sun);
-        createMapFloor(scene, park.lat, park.lng);
-        addTrees(scene, park, spawn.lngScale, spawn.latScale);
+        walkFloor = createMapFloor(scene, park.lat, park.lng);
+        addTrees(scene, park, spawn.lngScale, spawn.latScale, spawn.lat, spawn.lng);
+        if (walkArOn) setWalkArMode(true);
         if (window.nipplejs) {
           joystick = nipplejs.create({
             zone: joystickZone,
@@ -1756,6 +1880,10 @@
         sceneApi = {
           resize,
           setRunning(value) { running = value; if (value) resize(); },
+          setWalkArMode,
+          nudgeHeading(deltaDeg) {
+            camera.rotation.y -= THREE.Math.degToRad(deltaDeg);
+          },
           destroy() {
             running = false;
             window.cancelAnimationFrame(frame);
@@ -1812,6 +1940,7 @@
       floor.rotation.x = -Math.PI / 2;
       floor.position.set((384 - (256 + offsetX)) * resolution, 0, (384 - (256 + offsetY)) * resolution);
       scene.add(floor);
+      floor.userData.walkFloor = true;
       for (let dx = -1; dx <= 1; dx += 1) {
         for (let dy = -1; dy <= 1; dy += 1) {
           const image = new Image();
@@ -1823,15 +1952,30 @@
           image.src = "https://tile.openstreetmap.org/" + zoom + "/" + (tileX + dx) + "/" + (tileY + dy) + ".png";
         }
       }
+      return floor;
     }
 
-    function addTrees(scene, park, lngScale, latScale) {
+    function clearWalkTrees(scene) {
+      scene.children.filter((child) => child.userData && child.userData.walkTree).forEach((child) => {
+        scene.remove(child);
+      });
+    }
+
+    function addTrees(scene, park, lngScale, latScale, originLat, originLng) {
       const trunkGeo = new THREE.CylinderGeometry(0.3, 0.4, 2, 8);
       const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5d4037 });
       const leavesGeo = new THREE.ConeGeometry(1.5, 3.5, 8);
       const leavesMat = new THREE.MeshLambertMaterial({ color: 0x2e7d32 });
-      park.trees.slice(0, 300).forEach((tree) => {
-        if (!Number.isFinite(tree.lng) || !Number.isFinite(tree.lat)) return;
+      const originOk = Number.isFinite(originLat) && Number.isFinite(originLng);
+      park.trees
+        .filter((tree) => Number.isFinite(tree.lng) && Number.isFinite(tree.lat))
+        .map((tree) => ({
+          tree,
+          distance: originOk ? metersBetween(originLat, originLng, tree.lat, tree.lng) : 0,
+        }))
+        .sort((a, b) => a.distance - b.distance)
+        .slice(0, 300)
+        .forEach(({ tree }) => {
         const group = new THREE.Group();
         const trunk = new THREE.Mesh(trunkGeo, trunkMat);
         trunk.position.y = 1;
@@ -1840,6 +1984,7 @@
         const data = { chinese: tree.chinese, scientific: tree.scientific, lat: tree.lat, lng: tree.lng };
         trunk.userData = data;
         leaves.userData = data;
+        group.userData.walkTree = true;
         group.add(trunk, leaves);
         group.position.set((tree.lng - park.lng) * lngScale, 0, -((tree.lat - park.lat) * latScale));
         scene.add(group);
@@ -1869,6 +2014,7 @@
     }
 
     function leavePark() {
+      stopWalkAr();
       inPark = false;
       view3d = false;
       currentPark = null;
@@ -1887,6 +2033,7 @@
     }
 
     function switchView() {
+      if (view3d) stopWalkAr();
       view3d = !view3d;
       treeTip = null;
       updateChrome();
@@ -2399,6 +2546,7 @@
     }
 
     function openArIdentify() {
+      stopWalkAr();
       menuOpen = false;
       settingsOpen = false;
       arSelected = null;
@@ -2418,6 +2566,177 @@
       $("ar-view").classList.remove("is-on", "is-fallback");
       $("ar-view").hidden = true;
       $("ar-overlay").classList.remove("is-on");
+    }
+
+    function walkArOrigin() {
+      if (gps.kind === "ok" || mockPlaced) return playerPos;
+      return virtualPos;
+    }
+
+    function walkArStatusText() {
+      const bits = ["對位只係大約：GPS 誤差約 5–10 米，指南針亦會漂移。可用左右掣微調方向。"];
+      if (walkArCameraNote) bits.push(walkArCameraNote);
+      if (!walkArHasOrientation) bits.push("未收到指南針方向，可拖曳畫面轉向。");
+      if (!(gps.kind === "ok" || mockPlaced)) bits.push("未有定位，虛擬樹木會停在目前 3D 位置。");
+      else if (mockGps) bits.push("而家用緊虛擬 GPS。");
+      if (currentPark && (gps.kind === "ok" || mockPlaced)) {
+        const away = metersBetween(playerPos.lat, playerPos.lng, currentPark.lat, currentPark.lng);
+        if (away > 500) bits.push("定位離呢個公園超過 500 米，虛擬樹木會停在目前 3D 位置。");
+      }
+      return bits.join(" ");
+    }
+
+    function lerpHeading(from, to, amount) {
+      const diff = ((to - from + 540) % 360) - 180;
+      return (from + diff * amount + 360) % 360;
+    }
+
+    function headingFromOrientation(event) {
+      if (typeof event.webkitCompassHeading === "number" && Number.isFinite(event.webkitCompassHeading)) {
+        return (event.webkitCompassHeading + 360) % 360;
+      }
+      if (typeof event.alpha === "number" && Number.isFinite(event.alpha)) {
+        return (360 - event.alpha) % 360;
+      }
+      return null;
+    }
+
+    function onWalkArOrientation(event) {
+      if (!walkArOn) return;
+      const heading = headingFromOrientation(event);
+      if (heading == null) return;
+      const firstFix = !walkArHasOrientation;
+      walkArHasOrientation = true;
+      walkArHeading = walkArHeadingReady ? lerpHeading(walkArHeading, heading, 0.18) : heading;
+      walkArHeadingReady = true;
+      if (typeof event.beta === "number" && Number.isFinite(event.beta)) {
+        const pitch = THREE.Math.degToRad(event.beta - 90);
+        walkArPitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
+      }
+      window.clearTimeout(walkArOrientationTimer);
+      if (firstFix) updateChrome();
+    }
+
+    async function requestWalkArOrientation() {
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const state = await DeviceOrientationEvent.requestPermission();
+          if (state !== "granted") return false;
+        } catch (error) {
+          return false;
+        }
+      }
+      return "DeviceOrientationEvent" in window;
+    }
+
+    function bindWalkArOrientation() {
+      window.addEventListener("deviceorientationabsolute", onWalkArOrientation);
+      window.addEventListener("deviceorientation", onWalkArOrientation);
+      window.clearTimeout(walkArOrientationTimer);
+      walkArOrientationTimer = window.setTimeout(() => {
+        if (walkArOn && !walkArHasOrientation) updateChrome();
+      }, 1600);
+    }
+
+    function unbindWalkArOrientation() {
+      window.removeEventListener("deviceorientationabsolute", onWalkArOrientation);
+      window.removeEventListener("deviceorientation", onWalkArOrientation);
+      window.clearTimeout(walkArOrientationTimer);
+    }
+
+    function stopWalkArCamera() {
+      walkArSession += 1;
+      const video = $("walk-ar-video");
+      if (video) {
+        video.pause();
+        video.srcObject = null;
+      }
+      if (walkArStream) {
+        walkArStream.getTracks().forEach((track) => track.stop());
+        walkArStream = null;
+      }
+    }
+
+    async function startWalkArCamera() {
+      const session = ++walkArSession;
+      walkArCameraNote = "正在請求相機權限...";
+      updateChrome();
+      try {
+        if (!window.isSecureContext) {
+          throw Object.assign(new Error("必須使用 HTTPS"), { name: "SecurityError" });
+        }
+        let timedOut = false;
+        const stream = await Promise.race([
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then((opened) => {
+            if (session !== walkArSession || timedOut) opened.getTracks().forEach((track) => track.stop());
+            return opened;
+          }),
+          new Promise((_, reject) => {
+            window.setTimeout(() => {
+              timedOut = true;
+              reject(new DOMException("相機啟動逾時", "TimeoutError"));
+            }, 12000);
+          }),
+        ]);
+        if (session !== walkArSession) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        walkArStream = stream;
+        const video = $("walk-ar-video");
+        video.srcObject = stream;
+        await video.play().catch(() => undefined);
+        walkArCameraNote = "";
+        updateChrome();
+      } catch (error) {
+        if (session !== walkArSession) return;
+        const name = error && error.name ? error.name : "";
+        if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+          walkArCameraNote = "您拒絕了相機權限。仍可用 GPS 同虛擬樹木對位。";
+        } else if (!window.isSecureContext || name === "SecurityError") {
+          walkArCameraNote = "相機需要 HTTPS。仍可用 GPS 同虛擬樹木對位。";
+        } else {
+          walkArCameraNote = "找不到相機或發生錯誤。仍可用 GPS 同虛擬樹木對位。";
+        }
+        updateChrome();
+      }
+    }
+
+    async function startWalkAr() {
+      if (!inPark || !view3d || !sceneApi) return;
+      closeArIdentify();
+      walkArOn = true;
+      walkArHasOrientation = false;
+      walkArHeadingReady = false;
+      walkArHeading = 0;
+      walkArPitch = 0;
+      walkArCameraNote = "";
+      const orientationOk = await requestWalkArOrientation();
+      if (orientationOk) bindWalkArOrientation();
+      if (sceneApi.setWalkArMode) sceneApi.setWalkArMode(true);
+      updateChrome();
+      await startWalkArCamera();
+    }
+
+    function stopWalkAr() {
+      if (!walkArOn && !walkArStream) {
+        unbindWalkArOrientation();
+        return;
+      }
+      walkArOn = false;
+      walkArHasOrientation = false;
+      walkArHeadingReady = false;
+      walkArCameraNote = "";
+      unbindWalkArOrientation();
+      stopWalkArCamera();
+      if (sceneApi && sceneApi.setWalkArMode) sceneApi.setWalkArMode(false);
+      updateChrome();
+    }
+
+    function nudgeWalkArHeading(deltaDeg) {
+      if (!walkArOn) return;
+      if (walkArHasOrientation) walkArHeadingOffset = (walkArHeadingOffset + deltaDeg + 360) % 360;
+      else if (sceneApi && sceneApi.nudgeHeading) sceneApi.nudgeHeading(deltaDeg);
     }
 
     function startGps() {
@@ -2769,6 +3088,11 @@
     });
     switchBtn.addEventListener("click", switchView);
     leaveBtn.addEventListener("click", leavePark);
+    $("walk-ar-btn").addEventListener("click", () => { void startWalkAr(); });
+    $("walk-ar-exit").addEventListener("click", () => stopWalkAr());
+    $("walk-ar-left").addEventListener("click", () => nudgeWalkArHeading(-WALK_AR_NUDGE_DEG));
+    $("walk-ar-right").addEventListener("click", () => nudgeWalkArHeading(WALK_AR_NUDGE_DEG));
+    $("walk-ar-reset").addEventListener("click", () => { walkArHeadingOffset = 0; });
     locateBtn.addEventListener("click", locate);
     menuBtn.addEventListener("click", () => {
       menuOpen = !menuOpen;
