@@ -117,6 +117,16 @@
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
     }
     .settings-btn { top: 12px; border: 2px solid #27ae60; background: rgba(255, 255, 255, 0.95); color: #27ae60; }
+    .home-link {
+      position: absolute; top: 58px; right: 12px; z-index: 1000;
+      padding: 6px 10px; border: 1px solid rgba(36, 75, 55, 0.28); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94); color: #244B37;
+      font-size: 12px; font-weight: 700; line-height: 1.2; text-decoration: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+    .home-link[hidden] { display: none; }
+    .game-root.is-in-park .home-link { top: 108px; }
+    .game-root.is-in-park.is-view-3d .home-link { top: 156px; }
     .switch-view-btn { top: 12px; border: 2px solid #2980b9; background: #3498db; color: #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
     .leave-park-btn { top: 60px; border: 2px solid #c0392b; background: #e74c3c; color: #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
     .settings-panel {
@@ -392,6 +402,7 @@
       .tree-info-panel { top: 156px; width: min(300px, calc(100% - 24px)); min-width: 0; }
       .walk-ar-btn, .walk-ar-exit { top: 108px; }
       .walk-ar-hud { right: 12px; bottom: 132px; }
+      .game-root.is-in-park.is-view-3d .home-link { top: 204px; }
     }
     .ar-view {
       position: fixed; inset: 0; z-index: 2800; display: none;
@@ -509,6 +520,7 @@
     </div>
 
     <button type="button" id="settings-btn" class="settings-btn">⚙️ 設定</button>
+    <a id="home-link" class="home-link" href="./index.html">返回首頁</a>
     <button type="button" id="switch-view-btn" class="switch-view-btn" hidden>🗺️ 2D 樹木分佈</button>
     <button type="button" id="leave-park-btn" class="leave-park-btn" hidden>🚪 離開公園</button>
 
@@ -842,6 +854,7 @@
     const joystickZone = $("joystick");
     const treeInfo = $("tree-info");
     const settingsBtn = $("settings-btn");
+    const homeLink = $("home-link");
     const settingsPanel = $("settings-panel");
     const switchBtn = $("switch-view-btn");
     const leaveBtn = $("leave-park-btn");
@@ -1498,8 +1511,11 @@
     function updateChrome() {
       sceneLayer.classList.toggle("is-on", inPark && view3d);
       cityMap.classList.toggle("is-off", inPark && view3d);
+      document.querySelector(".game-root").classList.toggle("is-in-park", inPark);
+      document.querySelector(".game-root").classList.toggle("is-view-3d", Boolean(inPark && view3d));
       settingsBtn.hidden = inPark;
       settingsPanel.classList.toggle("show", settingsOpen && !inPark);
+      homeLink.hidden = Boolean(settingsOpen && !inPark);
       switchBtn.hidden = !inPark;
       leaveBtn.hidden = !inPark;
       switchBtn.textContent = view3d ? "🗺️ 2D 樹木分佈" : "🚶‍♂️ 3D 虛擬漫遊";
