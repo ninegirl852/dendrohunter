@@ -2,7 +2,7 @@
 
 A Hong Kong park tree-hunting game that runs as a static web page. Walk the map of LCSD major parks, step into a park in 2D or first-person 3D, scan or type a species name, and grow what you collect in a virtual garden.
 
-Play it at [https://ninegirl852.github.io/dendrohunter/](https://ninegirl852.github.io/dendrohunter/).
+The public homepage is [https://ninegirl852.github.io/dendrohunter/](https://ninegirl852.github.io/dendrohunter/). The tree-hunting game itself is at [https://ninegirl852.github.io/dendrohunter/explorer.html](https://ninegirl852.github.io/dendrohunter/explorer.html).
 
 Progress stays in this browser only. Daily check-in is a consecutive streak: miss a calendar day and it starts again at day 1. The seven-day fertilizer cycle is 1, 1, 2, 2, 2, 2, 3, then repeats while the streak keeps counting.
 
@@ -14,7 +14,7 @@ The page loads tree data with a relative URL, so open it through a static server
 python3 -m http.server 51941
 ```
 
-Then visit [http://127.0.0.1:51941/](http://127.0.0.1:51941/).
+Then visit the homepage at [http://127.0.0.1:51941/](http://127.0.0.1:51941/) or the game at [http://127.0.0.1:51941/explorer.html](http://127.0.0.1:51941/explorer.html). `explorer.html?panel=garden` opens the virtual garden after the tree data loads.
 
 Tree locations are in `Trees_Major_Parks_Trees_Major_Parks_converted.geojson`, from the Leisure and Cultural Services Department “Trees (Major Parks)” dataset. Paths are relative, so the same files work at `/dendrohunter/` on GitHub Pages.
 

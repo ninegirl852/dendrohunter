@@ -1,0 +1,185 @@
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("panel") === "garden") {
+    window.location.replace("./explorer.html?panel=garden");
+    return;
+  }
+
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("site-nav");
+  const langBtn = document.getElementById("lang-toggle");
+  const storageKey = "dendro_home_lang";
+
+  function setNav(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  toggle.addEventListener("click", function () {
+    setNav(!nav.classList.contains("is-open"));
+  });
+
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setNav(false); });
+  });
+
+  document.getElementById("brand-home").addEventListener("click", function (event) {
+    if (window.location.pathname.endsWith("index.html") || window.location.pathname.endsWith("/")) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setNav(false);
+    }
+  });
+
+  const copy = {
+    zh: {
+      title: "DendroHunter 城木獵人｜探索每一棵樹，連繫每一個社區",
+      description: "DendroHunter 城木獵人是香港城市樹木教育及社區共創平台。與小紫一起認識香港樹木，透過探索、故事及共同觀察連繫社區。",
+      skip: "跳至主要內容",
+      brand: "DendroHunter 城木獵人",
+      navHome: "首頁",
+      navAcademy: "AI 樹木學堂",
+      navMap: "探索地圖",
+      navStories: "社區故事",
+      navEvents: "社區活動",
+      navGarden: "我的園圃",
+      lang: "EN",
+      kicker: "DISCOVER · LEARN · CONNECT",
+      heroTitle: "探索每一棵樹，<br>連繫每一個社區。",
+      heroLead: "與小紫一起認識香港樹木，透過互動探索、社區故事及共同觀察，發掘城市自然之美。",
+      start: "開始探索",
+      meet: "認識小紫",
+      featuresTitle: "開始你的城木探索旅程",
+      featuresLead: "從認識樹木，到走進社區，一起發現城市自然之美。",
+      cardAcademyTitle: "AI 樹木學堂",
+      cardAcademyText: "跟小紫認識香港常見樹木，學習樹木知識，挑戰趣味問答。",
+      cardMapTitle: "社區探索地圖",
+      cardMapText: "透過互動地圖尋找附近樹木，開啟實地探索旅程。",
+      cardCheckTitle: "打卡與樹木觀察",
+      cardCheckText: "記錄每一次發現，觀察樹木花果、葉片及周邊生態。",
+      cardStoryTitle: "一樹一故事",
+      cardStoryText: "邀請居民及長者分享樹木回憶，保存社區自然故事。",
+      soon: "即將推出",
+      preparing: "功能籌備中",
+      openGame: "進入現有遊戲",
+      checkBadge: "遊戲內可打卡；觀察紀錄籌備中",
+      xiaoziTitle: "認識我們的樹木精靈",
+      xiaoziName: "小紫 — 洋紫荊精靈",
+      xiaoziQuote: "「你好！我是小紫！一起探索香港的綠色之美吧！」",
+      xiaoziText: "小紫是城木獵人的樹木探索夥伴，會帶領大家認識香港的城市樹木，發現自然知識及有趣故事。",
+      learn: "跟小紫學習",
+      communityTitle: "一棵樹，一段回憶，一個社區故事。",
+      communityText: "每一棵樹都見證著社區的點滴。學生、長者及居民可以一起探索樹木、分享回憶、記錄觀察，讓城市自然故事得以延續。",
+      students: "學生：探索及記錄",
+      elders: "長者及居民：分享故事與回憶",
+      partners: "學校及社區伙伴：共同參與活動",
+      communityNote: "故事分享與社區活動仍在籌備，尚未收集居民故事，亦未有已公布的合作機構或已舉辦活動。",
+      shareStory: "分享你的樹木故事",
+      gardenTitle: "讓社區花園一起成長",
+      gardenText: "每一次探索、每一份觀察、每一個故事，都能成為成長的種子。透過收集樹木及完成任務，讓你的虛擬園圃逐漸變得豐富。",
+      enterGarden: "進入我的園圃",
+      footerTitle: "一起發現・一起分享・一起守護",
+      footerText: "學生、長者、居民和學校，都可以成為城木獵人的一分子。",
+      contact: "聯絡資訊",
+      contactText: "公開聯絡方式功能籌備中。",
+      academyTitle: "AI 樹木學堂",
+      academyText: "樹木課程、趣味問答及即時學習對話仍在籌備。現階段可先進入探索地圖，在公園裡認識樹木。",
+      storiesTitle: "社區故事",
+      storiesText: "一樹一故事的分享功能即將推出。這裏不會展示虛構的居民故事。",
+      eventsTitle: "社區活動",
+      eventsText: "社區活動功能籌備中。目前沒有已公布的活動或合作機構名單。",
+      altXiaozi: "樹木精靈小紫，頭戴洋紫荊，張開雙手微笑",
+      altCommunity: "插畫：學生與長者在大樹下一起觀察樹木"
+    },
+    en: {
+      title: "DendroHunter | Discover Trees. Share Stories. Protect Nature.",
+      description: "DendroHunter is a Hong Kong urban-tree education and community platform. Learn with Xiaozi, explore parks, and connect neighbourhoods through observation.",
+      skip: "Skip to main content",
+      brand: "DendroHunter",
+      navHome: "Home",
+      navAcademy: "AI Tree Academy",
+      navMap: "Explore Map",
+      navStories: "Community Stories",
+      navEvents: "Community Events",
+      navGarden: "My Garden",
+      lang: "中文",
+      kicker: "DISCOVER · LEARN · CONNECT",
+      heroTitle: "Discover every tree,<br>connect every community.",
+      heroLead: "Meet Hong Kong trees with Xiaozi through exploration, community stories, and shared observation.",
+      start: "Start exploring",
+      meet: "Meet Xiaozi",
+      featuresTitle: "Begin your urban-tree journey",
+      featuresLead: "From learning about trees to walking into the community.",
+      cardAcademyTitle: "AI Tree Academy",
+      cardAcademyText: "Learn common Hong Kong trees with Xiaozi and try short quizzes.",
+      cardMapTitle: "Community explore map",
+      cardMapText: "Use the interactive map to find nearby trees and start a field walk.",
+      cardCheckTitle: "Check-in and tree observation",
+      cardCheckText: "Record each discovery and notice flowers, fruit, leaves, and nearby life.",
+      cardStoryTitle: "One tree, one story",
+      cardStoryText: "Invite residents and elders to share tree memories and keep local stories.",
+      soon: "Coming soon",
+      preparing: "In preparation",
+      openGame: "Open the current game",
+      checkBadge: "Check-in is in the game; observation notes are in preparation",
+      xiaoziTitle: "Meet our tree spirit",
+      xiaoziName: "Xiaozi — Bauhinia spirit",
+      xiaoziQuote: "“Hello! I am Xiaozi. Let’s explore the green beauty of Hong Kong!”",
+      xiaoziText: "Xiaozi is DendroHunter’s tree-exploration companion, guiding people to Hong Kong’s urban trees, nature notes, and stories.",
+      learn: "Learn with Xiaozi",
+      communityTitle: "One tree, one memory, one community story.",
+      communityText: "Every tree holds neighbourhood moments. Students, elders, and residents can explore, share memories, and record observations together.",
+      students: "Students: explore and record",
+      elders: "Elders and residents: share stories and memories",
+      partners: "Schools and community partners: join activities together",
+      communityNote: "Story sharing and community events are still in preparation. No resident stories, partner organisations, or held events are listed here.",
+      shareStory: "Share your tree story",
+      gardenTitle: "Let the community garden grow together",
+      gardenText: "Each walk, observation, and story can become a seed. Collect trees and finish tasks to grow your virtual garden.",
+      enterGarden: "Enter my garden",
+      footerTitle: "Discover, share, and protect together",
+      footerText: "Students, elders, residents, and schools can all take part in DendroHunter.",
+      contact: "Contact",
+      contactText: "A public contact channel is still in preparation.",
+      academyTitle: "AI Tree Academy",
+      academyText: "Lessons, quizzes, and live learning chat are still in preparation. For now, open the explore map and meet trees in the parks.",
+      storiesTitle: "Community stories",
+      storiesText: "One-tree-one-story sharing is coming soon. This page does not show invented resident stories.",
+      eventsTitle: "Community events",
+      eventsText: "Community events are in preparation. No events or partner organisations are announced yet.",
+      altXiaozi: "Xiaozi the tree spirit, wearing bauhinia flowers and smiling with open arms",
+      altCommunity: "Illustration of students and elders observing a tree together"
+    }
+  };
+
+  function applyLang(lang) {
+    const dict = copy[lang] || copy.zh;
+    document.documentElement.lang = lang === "en" ? "en" : "zh-HK";
+    document.title = dict.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", dict.description);
+    document.querySelectorAll("[data-i18n]").forEach(function (node) {
+      const key = node.getAttribute("data-i18n");
+      if (dict[key]) node.innerHTML = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (node) {
+      const key = node.getAttribute("data-i18n-alt");
+      if (dict[key]) node.setAttribute("alt", dict[key]);
+    });
+    langBtn.setAttribute("aria-label", lang === "en" ? "Switch to Chinese" : "Switch to English");
+    try { localStorage.setItem(storageKey, lang); } catch (error) { /* private mode */ }
+  }
+
+  let lang = "zh";
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === "en" || saved === "zh") lang = saved;
+  } catch (error) { /* private mode */ }
+  applyLang(lang);
+
+  langBtn.addEventListener("click", function () {
+    lang = lang === "en" ? "zh" : "en";
+    applyLang(lang);
+    setNav(false);
+  });
+})();
