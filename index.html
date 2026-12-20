@@ -47,15 +47,20 @@
       pointer-events: none;
     }
     .tree-info-panel {
-      position: absolute; top: 70px; left: 50%; z-index: 1000;
-      min-width: 200px; padding: 12px 24px; border: 2px solid #27ae60;
+      position: absolute; top: 70px; left: 50%; z-index: 1100;
+      min-width: 200px; max-width: calc(100% - 24px); padding: 12px 28px 12px 16px;
+      border: 2px solid #27ae60; box-sizing: border-box;
       border-radius: 12px; background: rgba(255, 255, 255, 0.95);
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); text-align: center;
       transform: translateX(-50%); pointer-events: auto;
     }
     .tree-info-panel[hidden] { display: none; }
     .tree-info-panel h4 { margin: 0 0 5px; color: #27ae60; font-size: 18px; }
-    .tree-info-panel p { margin: 0; color: #555; font-size: 13px; font-style: italic; }
+    .tree-info-panel p { margin: 0; color: #555; font-size: 13px; font-style: italic; overflow-wrap: anywhere; }
+    .tree-info-close {
+      position: absolute; top: 6px; right: 8px; border: 0; background: transparent;
+      color: #7f8c8d; font-size: 16px; line-height: 1; padding: 4px;
+    }
     .stats-panel {
       position: absolute; top: 12px; left: 12px; z-index: 1000;
       display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
@@ -186,6 +191,7 @@
       align-items: center; justify-content: center; padding: 16px;
       background: rgba(0, 0, 0, 0.55);
     }
+    #checkin-spirit-modal { z-index: 3100; }
     .modal-backdrop.show { display: flex; }
     .modal-backdrop.reveal-backdrop { background: rgba(0, 0, 0, 0.72); }
     .game-modal {
@@ -350,6 +356,7 @@
     @media (max-width: 640px) {
       .walk-hint { bottom: 168px; max-width: calc(100% - 32px); }
       .stats-panel { max-width: calc(100% - 132px); }
+      .tree-info-panel { top: 156px; width: min(300px, calc(100% - 24px)); min-width: 0; }
     }
     .ar-view {
       position: fixed; inset: 0; z-index: 2800; display: none;
@@ -441,10 +448,11 @@
       <div class="crosshair"></div>
       <p class="walk-hint">拖曳轉向 · 搖桿或 WASD 步行 · 點一下樹木</p>
       <div id="tree-info" class="tree-info-panel" hidden>
+        <button type="button" id="tree-info-close" class="tree-info-close" aria-label="關閉樹木資料">×</button>
         <h4 id="tree-name"></h4>
         <p id="tree-sci"></p>
         <p id="tree-reach" class="zoom-hint" hidden></p>
-        <button type="button" id="tree-checkin-btn" class="tree-checkin-btn" hidden>簽到這棵樹</button>
+        <button type="button" id="tree-checkin-btn" class="tree-checkin-btn" hidden>打卡</button>
       </div>
     </div>
 
@@ -669,6 +677,22 @@
       <div id="cards-body" class="grid-scroll"></div>
       <div class="modal-actions">
         <button type="button" class="cancel-btn" data-close="cards">關閉圖鑑</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkin-spirit-modal" class="modal-backdrop dialogue-backdrop">
+    <div class="dialogue-box" role="dialog" aria-modal="true" aria-labelledby="checkin-spirit-title">
+      <div class="dialogue-main">
+        <img class="dialogue-portrait" src="./portraits/tree-spirit.svg" alt="" width="112" height="144">
+        <div class="dialogue-body">
+          <p class="dialogue-name" id="checkin-spirit-title">樹木精靈</p>
+          <p id="checkin-spirit-role" class="dialogue-role"></p>
+          <p id="checkin-spirit-copy" class="dialogue-text"></p>
+        </div>
+      </div>
+      <div class="dialogue-choices">
+        <button type="button" class="dialogue-choice" data-close="checkin-spirit">繼續探索</button>
       </div>
     </div>
   </div>
@@ -1282,6 +1306,7 @@
     let view3d = false;
     let currentPark = null;
     let treeTip = null;
+    let pendingCheckinReveal = false;
     let mapBundle = null;
     let virtualPos = { ...HONG_KONG };
     let gpsLocked = false;
@@ -1353,16 +1378,54 @@
       const button = $("tree-checkin-btn");
       const distance = distanceToTree(treeTip);
       reach.hidden = false;
+      const collected = player.collectedSpecies.includes(cleanSpeciesName(treeTip.chinese));
       if (!Number.isFinite(distance)) {
-        reach.textContent = "請先定位，再到樹木 15 公尺內簽到。";
+        reach.textContent = "請先定位，再到樹木 15 公尺內打卡。";
         button.hidden = true;
       } else if (distance <= TREE_REACH_METERS) {
-        reach.textContent = "距離約 " + Math.max(1, Math.round(distance)) + " 公尺，可在小徑上簽到。";
+        reach.textContent = collected
+          ? "距離約 " + Math.max(1, Math.round(distance)) + " 公尺。這棵樹已收集，再打卡可換肥料。"
+          : "距離約 " + Math.max(1, Math.round(distance)) + " 公尺，可在小徑上打卡。";
         button.hidden = false;
+        button.textContent = collected ? "再次打卡" : "打卡";
       } else {
         reach.textContent = "距離約 " + Math.round(distance) + " 公尺，請再靠近到 15 公尺內。";
         button.hidden = true;
       }
+    }
+
+    function showCheckinSpirit(tree, alreadyCollected) {
+      const name = tree.chinese || "未知品種";
+      $("checkin-spirit-role").textContent = tree.scientific || name;
+      $("checkin-spirit-copy").textContent = alreadyCollected
+        ? "打卡成功。這棵「" + name + "」你已經收集過了。"
+        : "打卡成功。我是這棵「" + name + "」的樹木精靈。";
+      openModal("checkin-spirit");
+    }
+
+    function checkInTreeFrom3d(tree) {
+      if (!tree) return false;
+      if (distanceToTree(tree) > TREE_REACH_METERS) {
+        showToast("這棵樹超過 15 公尺，請沿小徑再靠近一點。");
+        renderTreeTip();
+        return false;
+      }
+      const already = player.collectedSpecies.includes(cleanSpeciesName(tree.chinese));
+      const ok = collect(tree.chinese);
+      if (!ok) return false;
+      pendingCheckinReveal = $("reveal-modal").classList.contains("show");
+      if (pendingCheckinReveal) closeModal("reveal");
+      showCheckinSpirit(tree, already);
+      showToast("打卡成功");
+      renderTreeTip();
+      return true;
+    }
+
+    function finishCheckinSpirit() {
+      closeModal("checkin-spirit");
+      if (!pendingCheckinReveal) return;
+      pendingCheckinReveal = false;
+      openModal("reveal");
     }
 
     function updateChrome() {
@@ -1583,7 +1646,6 @@
           window.clearTimeout(tipTimer);
           treeTip = chinese ? { chinese, scientific: scientific || "", lat, lng } : null;
           renderTreeTip();
-          if (chinese) tipTimer = window.setTimeout(() => { treeTip = null; renderTreeTip(); }, 3000);
         };
         const pickTree = (clientX, clientY) => {
           const rect = sceneCanvas.getBoundingClientRect();
@@ -1623,7 +1685,7 @@
         let previous = { x: 0, y: 0 };
         let start = { x: 0, y: 0, t: 0 };
         const onPointerDown = (event) => {
-          if (event.target && event.target.closest && event.target.closest(".joystick-zone")) return;
+          if (event.target && event.target.closest && event.target.closest(".joystick-zone, #tree-info, #switch-view-btn, #leave-park-btn")) return;
           dragging = true;
           previous = { x: event.clientX, y: event.clientY };
           start = { x: event.clientX, y: event.clientY, t: Date.now() };
@@ -1639,7 +1701,7 @@
           if (!dragging) return;
           dragging = false;
           const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
-          if (moved < 15 && Date.now() - start.t < 350) pickTree(event.clientX, event.clientY);
+          if (moved < 18 && Date.now() - start.t < 550) pickTree(event.clientX, event.clientY);
         };
         const loop = () => {
           frame = window.requestAnimationFrame(loop);
@@ -2776,17 +2838,25 @@
       applyCameraZoom(Number($("zoom-slider").value));
     });
     $("tree-checkin-btn").addEventListener("click", () => {
-      if (treeTip) checkInTree(treeTip);
+      if (treeTip) checkInTreeFrom3d(treeTip);
+    });
+    $("tree-info-close").addEventListener("click", () => {
+      treeTip = null;
+      renderTreeTip();
     });
     retryBtn.addEventListener("click", () => { void loadData(); });
     document.querySelectorAll("[data-close]").forEach((button) => {
-      button.addEventListener("click", () => closeModal(button.dataset.close));
+      button.addEventListener("click", () => {
+        if (button.dataset.close === "checkin-spirit") finishCheckinSpirit();
+        else closeModal(button.dataset.close);
+      });
     });
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (event) => {
         if (event.target !== backdrop) return;
         const name = backdrop.id.replace("-modal", "");
-        closeModal(name);
+        if (name === "checkin-spirit") finishCheckinSpirit();
+        else closeModal(name);
       });
     });
 
