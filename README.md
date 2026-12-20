@@ -14,7 +14,9 @@ The page loads tree data with a relative URL, so open it through a static server
 python3 -m http.server 51941
 ```
 
-Then visit the homepage at [http://127.0.0.1:51941/](http://127.0.0.1:51941/) or the game at [http://127.0.0.1:51941/explorer.html](http://127.0.0.1:51941/explorer.html). `explorer.html?panel=garden` opens the virtual garden after the tree data loads.
+Then visit the homepage at [http://127.0.0.1:51941/](http://127.0.0.1:51941/) or the game at [http://127.0.0.1:51941/explorer.html](http://127.0.0.1:51941/explorer.html). `explorer.html?panel=garden` opens the virtual garden after the tree data loads. `explorer.html?park=香港公園` moves the map to that park.
+
+Community stories are at [stories.html](./stories.html). Public submission stays closed until `assets/js/config.js` contains the Supabase URL, anon key, and Turnstile site key. Never put the service role key in that file.
 
 Tree locations are in `Trees_Major_Parks_Trees_Major_Parks_converted.geojson`, from the Leisure and Cultural Services Department “Trees (Major Parks)” dataset. Paths are relative, so the same files work at `/dendrohunter/` on GitHub Pages.
 

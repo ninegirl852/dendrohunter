@@ -1207,6 +1207,20 @@
       openModal("garden");
     }
 
+    function openParkFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("panel") === "garden") return;
+      const parkName = params.get("park");
+      if (!parkName || !mapBundle) return;
+      const park = parks.find((item) => item.name === parkName);
+      if (!park) return;
+      closeModal("greet");
+      appliedLock = true;
+      mapBundle.map.invalidateSize();
+      mapBundle.map.setView([park.lat, park.lng], 16);
+      showToast("已在地圖顯示「" + park.name + "」");
+    }
+
     function showRanger(fly) {
       puzzle.started = true;
       savePuzzle();
@@ -1683,6 +1697,7 @@
         showToast("載入完成，點擊地圖上的公園標記進入");
         showGreeting();
         openGardenFromQuery();
+        openParkFromQuery();
       } catch (error) {
         console.error(error);
         setPhase("error");

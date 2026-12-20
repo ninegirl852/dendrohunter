@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一樹一故事｜DendroHunter 城木獵人</title>
+  <meta name="description" content="每一棵樹，都承載著一段社區記憶。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/stories.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span aria-hidden="true">🌳</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">☰</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./index.html#academy">AI 樹木學堂</a>
+        <a href="./explorer.html">探索地圖</a>
+        <a href="./stories.html" aria-current="page">社區故事</a>
+        <a href="./index.html#events">社區活動</a>
+        <a href="./explorer.html?panel=garden">我的園圃</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="stories-hero">
+      <div class="stories-hero-inner">
+        <p class="kicker">一樹一故事</p>
+        <h1>一樹一故事</h1>
+        <p class="lead">每一棵樹，都承載著一段社區記憶。</p>
+        <div class="section-actions">
+          <a class="btn btn-primary" href="./story-submit.html">分享我的故事</a>
+        </div>
+      </div>
+    </section>
+    <p class="setup-banner" id="setup-banner" hidden></p>
+    <div class="stories-main">
+      <form class="stories-toolbar" id="story-filters">
+        <label>搜尋故事
+          <input id="story-search" type="search" placeholder="搜尋標題、樹木或地點">
+        </label>
+        <label>樹木
+          <select id="filter-tree"></select>
+        </label>
+        <label>社區或地點
+          <select id="filter-location"></select>
+        </label>
+        <label>故事類型
+          <select id="filter-type"></select>
+        </label>
+      </form>
+      <p class="empty-state" id="story-empty" hidden></p>
+      <div class="story-grid" id="story-grid"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="section-inner footer-grid">
+      <div>
+        <h2>一起發現・一起分享・一起守護</h2>
+        <div class="footer-links">
+          <a href="./index.html">首頁</a>
+          <a href="./stories.html">社區故事</a>
+          <a href="./admin.html">管理員</a>
+        </div>
+      </div>
+      <div>
+        <p><strong>DendroHunter 城木獵人</strong></p>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/youtube.js"></script>
+  <script src="./assets/js/demo-stories.js"></script>
+  <script src="./assets/js/stories-common.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/stories-list.js"></script>
+</body>
+</html>

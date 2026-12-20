@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>故事審核｜一樹一故事</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/stories.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span aria-hidden="true">🌳</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">☰</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./stories.html">社區故事</a>
+        <a href="./admin.html" aria-current="page">管理員</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="stories-main">
+    <section class="stories-hero">
+      <h1>故事審核</h1>
+      <p class="lead">只有列入管理員名單並成功登入的人，才能查看待審投稿。單靠知道這個網址並不足夠。</p>
+    </section>
+    <p class="setup-banner" id="setup-banner" hidden>投稿功能設定中</p>
+    <form class="story-form" id="login-panel">
+      <h2>管理員登入</h2>
+      <label>電郵
+        <input id="admin-email" type="email" autocomplete="username" required>
+      </label>
+      <label>密碼
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">登入</button>
+    </form>
+    <section class="admin-panel" id="admin-panel" hidden>
+      <div class="admin-actions">
+        <button class="btn btn-secondary" id="logout-btn" type="button">登出</button>
+      </div>
+      <div class="admin-list" id="admin-list"></div>
+    </section>
+    <p class="status-line" id="admin-status" role="status"></p>
+  </main>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/stories-common.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/admin.js"></script>
+</body>
+</html>

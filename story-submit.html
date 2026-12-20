@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分享我的故事｜一樹一故事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/stories.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span aria-hidden="true">🌳</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">☰</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./stories.html">社區故事</a>
+        <a href="./explorer.html">探索地圖</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="stories-main">
+    <section class="stories-hero">
+      <h1>分享我的故事</h1>
+      <p class="lead">居民可以自己投稿，學生也可以把訪問整理後再投稿。請不要填寫電話、住址或其他私人資料。</p>
+    </section>
+    <p class="setup-banner" id="setup-banner" hidden>投稿功能設定中</p>
+    <form class="story-form" id="story-form" novalidate>
+      <label>故事標題（必填）
+        <input id="title-input" name="title" maxlength="80" required>
+        <span class="field-error" id="title-error" hidden></span>
+      </label>
+      <label>公園
+        <select id="park-select"></select>
+      </label>
+      <label>相關樹木（必填）
+        <select id="tree-select"></select>
+        <span class="field-error" id="tree-error" hidden></span>
+      </label>
+      <label id="tree-other-wrap" hidden>其他樹木名稱
+        <input id="tree-other" maxlength="40">
+      </label>
+      <label>故事地點
+        <input id="location-other" maxlength="80" placeholder="可自行輸入地區或地點；若不填，會使用上面選擇的公園">
+        <span class="field-error" id="location-error" hidden></span>
+      </label>
+      <label>故事內容（必填）
+        <textarea id="content-input" maxlength="4000" required placeholder="可以分享童年回憶、社區歷史、個人經歷、樹木觀察或環境保育故事。"></textarea>
+        <span class="field-error" id="content-error" hidden></span>
+      </label>
+      <label>投稿者身份
+        <select id="role-select">
+          <option>居民／街坊</option>
+          <option>長者</option>
+          <option>學生</option>
+          <option>學生代受訪者整理故事</option>
+          <option>其他</option>
+        </select>
+      </label>
+      <label>顯示名稱
+        <input id="name-input" maxlength="30" placeholder="可用暱稱，不需要真實姓名">
+        <span class="field-error" id="name-error" hidden></span>
+      </label>
+      <label>故事類型
+        <select id="type-select">
+          <option>童年回憶</option>
+          <option>社區歷史</option>
+          <option>個人經歷</option>
+          <option>樹木觀察</option>
+          <option>環境保育故事</option>
+          <option>其他社區故事</option>
+        </select>
+      </label>
+      <label>照片（選填）
+        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp">
+        <span class="hint">只接受 JPG、PNG 或 WebP，最大 2 MB。</span>
+        <span class="field-error" id="photo-error" hidden></span>
+      </label>
+      <label>YouTube 影片連結
+        <input id="youtube-input" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        <span class="hint">可以分享街坊訪問、長者回憶、樹木介紹或社區故事影片。</span>
+        <span class="field-error" id="youtube-error" hidden></span>
+      </label>
+      <label>影片類型（選填）
+        <select id="video-type-select">
+          <option value="">不選擇</option>
+          <option>人物訪問／街坊分享</option>
+          <option>社區回憶／歷史故事</option>
+          <option>樹木介紹／自然觀察</option>
+          <option>其他</option>
+        </select>
+      </label>
+      <div class="consent">
+        <label><input id="consent-rights" type="checkbox"> 本人有權提交相關文字及照片。</label>
+        <label><input id="consent-people" type="checkbox"> 如影片包含其他人物，已取得對方同意公開。</label>
+        <label><input id="consent-review" type="checkbox"> 同意管理員審核內容後才公開。</label>
+        <label><input id="consent-privacy" type="checkbox"> 不會提交他人的私人資料。</label>
+        <span class="field-error" id="consent-error" hidden></span>
+      </div>
+      <div id="turnstile-box" hidden>
+        <div id="turnstile-widget"></div>
+      </div>
+      <button class="btn btn-primary" id="submit-btn" type="submit">送交審核</button>
+      <p class="status-line" id="submit-status" role="status"></p>
+    </form>
+  </main>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/youtube.js"></script>
+  <script src="./assets/js/stories-common.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/story-submit.js"></script>
+</body>
+</html>
