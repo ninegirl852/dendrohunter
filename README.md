@@ -18,6 +18,8 @@ Then visit [http://127.0.0.1:51941/](http://127.0.0.1:51941/).
 
 Tree locations are in `Trees_Major_Parks_Trees_Major_Parks_converted.geojson`, from the Leisure and Cultural Services Department “Trees (Major Parks)” dataset. Paths are relative, so the same files work at `/dendrohunter/` on GitHub Pages.
 
-Inside the game, open **⚙️ 設定**, turn on **啟用虛擬 GPS (開發模式)**, choose a park, then tap its map marker and **進入公園**. Drag to look around, use the joystick or WASD to walk, and tap a tree to read its name. **🎒 行動選單** holds daily check-in, the garden, the card album, camera QR scan, and manual species entry.
+Inside the game, open **⚙️ 設定**, turn on **啟用虛擬 GPS (開發模式)**, choose a park, then tap its map marker and **進入公園**. Drag to look around, use the joystick or WASD to walk, and tap a tree to read its name. **🎒 行動選單** holds daily check-in, the garden, the card album, **AR樹木辨識**, camera QR scan, and manual species entry.
+
+**AR樹木辨識** opens the camera and uses GPS to match the nearest tree within 15 metres. If several trees are similarly close, it shows a short list. Hong Kong Park trees also show species notes from `hong-kong-park-tree-info.json`. If the camera is denied, GPS matching still works. Virtual GPS can demo this indoors.
 
 Camera QR scanning needs HTTPS (GitHub Pages provides that). A QR code that is a plain species name is collected directly. A QR code that is a web address is looked up through the existing Dendro-Hunter helper; if that page cannot be read, type the Chinese name yourself.

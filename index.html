@@ -157,6 +157,7 @@
     .collection-btn { background: linear-gradient(135deg, #f39c12, #d35400); }
     .scan-btn { background: linear-gradient(135deg, #2980b9, #3498db); }
     .real-scan-btn { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+    .ar-btn { background: linear-gradient(135deg, #0e6655, #148f77); }
     .checkin-streak { margin: 0 0 8px; color: #1e8449; font-size: 15px; font-weight: 700; text-align: center; }
     .checkin-note { margin: 0 0 8px; color: #e67e22; font-size: 13px; text-align: center; }
     .checkin-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
@@ -350,6 +351,85 @@
       .walk-hint { bottom: 168px; max-width: calc(100% - 32px); }
       .stats-panel { max-width: calc(100% - 132px); }
     }
+    .ar-view {
+      position: fixed; inset: 0; z-index: 2800; display: none;
+      background: #102018; color: #f7f1df;
+    }
+    .ar-view.is-on { display: block; }
+    .ar-video, .ar-fallback {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; background: #102018;
+    }
+    .ar-fallback {
+      display: none; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; color: #d5f5e3; font-size: 15px;
+    }
+    .ar-view.is-fallback .ar-video { display: none; }
+    .ar-view.is-fallback .ar-fallback { display: flex; }
+    .ar-top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      background: linear-gradient(180deg, rgba(8, 16, 12, 0.72), transparent);
+    }
+    .ar-top h2 { margin: 0; font-size: 16px; }
+    .ar-close {
+      border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.92);
+      padding: 8px 12px; color: #1e3a2f; font-weight: 700;
+    }
+    .ar-reticle {
+      position: absolute; top: 42%; left: 50%; z-index: 1;
+      width: 86px; height: 86px; border: 2px solid rgba(246, 226, 122, 0.9);
+      border-radius: 18px; transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 999px rgba(8, 16, 12, 0.12);
+      pointer-events: none;
+    }
+    .ar-zoom {
+      position: absolute; top: 72px; left: 12px; right: 12px; z-index: 2;
+      padding: 8px 10px; border-radius: 12px; background: rgba(8, 16, 12, 0.55);
+    }
+    .ar-zoom label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; }
+    .ar-zoom input { width: 100%; accent-color: #f6e27a; }
+    .ar-status {
+      position: absolute; left: 12px; right: 12px; bottom: calc(168px + env(safe-area-inset-bottom));
+      z-index: 2; margin: 0; text-align: center; font-size: 13px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    }
+    .ar-overlay {
+      position: absolute; left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 3; display: none; width: auto; border: 2px solid #f3e6c0; border-radius: 16px;
+      background: rgba(26, 38, 28, 0.92); padding: 12px 14px; color: #f7f1df; text-align: left;
+    }
+    .ar-overlay.is-on { display: block; }
+    .ar-overlay strong { display: block; color: #f6e27a; font-size: 20px; }
+    .ar-overlay small { display: block; margin-top: 2px; color: #c9b896; font-style: italic; }
+    .ar-overlay p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+    .ar-choices { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .ar-choice {
+      width: 100%; border: 2px solid #f6e27a; border-radius: 10px;
+      background: rgba(246, 226, 122, 0.12); padding: 10px 12px;
+      color: #f7f1df; font-size: 14px; font-weight: 700; text-align: left;
+    }
+    .ar-detail {
+      position: absolute; inset: 0; z-index: 4; display: none;
+      align-items: flex-end; justify-content: center;
+      background: rgba(8, 16, 12, 0.45);
+    }
+    .ar-detail.is-on { display: flex; }
+    .ar-detail-card {
+      width: min(640px, 100%); max-height: 78vh; overflow: auto;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      border-radius: 18px 18px 0 0; background: #1a261c; color: #f7f1df;
+    }
+    .ar-detail-card h3 { margin: 0; color: #f6e27a; font-size: 22px; }
+    .ar-detail-card .sci { margin: 4px 0 0; color: #c9b896; font-style: italic; }
+    .ar-detail-row { margin-top: 10px; }
+    .ar-detail-row b { display: block; color: #8ee0a8; font-size: 12px; }
+    .ar-detail-row span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; }
+    .ar-detail-close {
+      width: 100%; margin-top: 14px; border: 0; border-radius: 10px;
+      background: #f6e27a; padding: 12px; color: #1a261c; font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -408,10 +488,35 @@
       <button type="button" id="checkin-menu-btn" class="checkin-btn">每日簽到</button>
       <button type="button" id="garden-menu-btn" class="garden-btn">🏡 虛擬園圃</button>
       <button type="button" id="cards-menu-btn" class="collection-btn">📖 我的卡牌</button>
+      <button type="button" id="ar-menu-btn" class="ar-btn">📷 AR樹木辨識</button>
       <button type="button" id="real-scan-btn" class="real-scan-btn">真實掃描 QR</button>
       <button type="button" id="manual-scan-btn" class="scan-btn">模擬掃描</button>
       <button type="button" id="puzzle-menu-btn" class="puzzle-btn">🌳 公園謎題</button>
       <button type="button" id="spirit-menu-btn" class="puzzle-btn">✨ 跟樹靈說話</button>
+    </div>
+
+    <div id="ar-view" class="ar-view" hidden>
+      <video id="ar-video" class="ar-video" playsinline muted autoplay></video>
+      <div id="ar-fallback" class="ar-fallback">相機未開啟。仍可用 GPS 辨識附近樹木。</div>
+      <div class="ar-reticle" aria-hidden="true"></div>
+      <div class="ar-top">
+        <h2>AR樹木辨識</h2>
+        <button type="button" id="ar-close-btn" class="ar-close">關閉</button>
+      </div>
+      <div id="ar-zoom" class="ar-zoom">
+        <label for="ar-zoom-slider">🔍 鏡頭縮放 <span id="ar-zoom-readout">1×</span> / <span id="ar-zoom-max">30×</span></label>
+        <input id="ar-zoom-slider" type="range" min="1" max="30" step="0.1" value="1">
+      </div>
+      <p id="ar-status" class="ar-status">把鏡頭對準樹木，系統會用 GPS 配對附近樹木。</p>
+      <button type="button" id="ar-overlay" class="ar-overlay"></button>
+      <div id="ar-detail" class="ar-detail">
+        <div class="ar-detail-card" role="dialog" aria-modal="true" aria-labelledby="ar-detail-title">
+          <h3 id="ar-detail-title"></h3>
+          <p id="ar-detail-sci" class="sci"></p>
+          <div id="ar-detail-body"></div>
+          <button type="button" id="ar-detail-close" class="ar-detail-close">返回鏡頭</button>
+        </div>
+      </div>
     </div>
 
     <div id="loading" class="loading-overlay">
@@ -601,6 +706,8 @@
   <script>
     const STORAGE_KEY = "dendro_hunter_save";
     const TREE_DATA_URL = "./Trees_Major_Parks_Trees_Major_Parks_converted.geojson";
+    const HK_PARK_INFO_URL = "./hong-kong-park-tree-info.json";
+    const HK_PARK_NAME = "香港公園";
     const TREE_API = "https://dendro-hunter.vercel.app/api/get-tree?url=";
     const CHECKIN_REWARDS = [1, 1, 2, 2, 2, 2, 3];
     const CAMERA_ZOOM_MAX = 30;
@@ -894,7 +1001,7 @@
           origins.forEach((origin) => {
             best = Math.min(best, metersBetween(origin.lat, origin.lng, tree.lat, tree.lng));
           });
-          if (best <= TREE_REACH_METERS) found.push({ tree, distance: best });
+          if (best <= TREE_REACH_METERS) found.push({ tree, distance: best, park: park.name });
         });
       });
       found.sort((a, b) => a.distance - b.distance);
@@ -1143,7 +1250,8 @@
     }
 
     function scheduleNearby() {
-      if (!$("scan-modal").classList.contains("show") && treeInfo.hidden) return;
+      const arOpen = $("ar-view") && !$("ar-view").hidden;
+      if (!$("scan-modal").classList.contains("show") && treeInfo.hidden && !arOpen) return;
       window.clearTimeout(nearbyTimer);
       nearbyTimer = window.setTimeout(() => {
         if ($("scan-modal").classList.contains("show")) {
@@ -1151,6 +1259,7 @@
           renderSpiritPrompt();
         }
         if (treeTip) renderTreeTip();
+        if (arOpen) renderArMatch();
       }, 250);
     }
 
@@ -1196,6 +1305,14 @@
     let nearbyTimer = 0;
     let puzzleCircle = null;
     let puzzle = loadPuzzle();
+    let hkParkInfo = { aliases: {}, byChinese: new Map(), byClean: new Map(), byScientific: new Map() };
+    let arSession = 0;
+    let arStream = null;
+    let arVideoTrack = null;
+    let arHardwareZoom = null;
+    let arHardwareLive = true;
+    let arSelected = null;
+    let arLockedKey = "";
 
     function showToast(message) {
       const toast = $("toast");
@@ -1285,6 +1402,7 @@
     function movePlayer(lat, lng) {
       playerPos = { lat, lng };
       if (mapBundle) mapBundle.playerMarker.setLatLng([lat, lng]);
+      scheduleNearby();
     }
 
     function paintTrees(park) {
@@ -1398,6 +1516,7 @@
         if (!response.ok) throw new Error("無法載入檔案");
         parks = groupParks(await response.json());
         if (!parks.length) throw new Error("empty");
+        await loadHkParkInfo();
         fillParkSelect();
         ensureMap();
         setPhase("ready");
@@ -1910,6 +2029,335 @@
       showToast("🗑️ 遊戲資料已完全重設");
     }
 
+    async function loadHkParkInfo() {
+      try {
+        const response = await fetch(HK_PARK_INFO_URL);
+        if (!response.ok) return;
+        const data = await response.json();
+        const aliases = data && data.aliases && typeof data.aliases === "object" ? data.aliases : {};
+        const byChinese = new Map();
+        const byClean = new Map();
+        const byScientific = new Map();
+        (Array.isArray(data && data.species) ? data.species : []).forEach((item) => {
+          if (!item || !item.chinese) return;
+          byChinese.set(item.chinese, item);
+          byClean.set(cleanSpeciesName(item.chinese), item);
+          if (item.scientific) byScientific.set(item.scientific, item);
+        });
+        hkParkInfo = { aliases, byChinese, byClean, byScientific };
+      } catch (error) {
+        console.warn("香港公園樹木資料載入失敗:", error);
+      }
+    }
+
+    function lookupHkSpecies(tree) {
+      if (!tree) return null;
+      const alias = hkParkInfo.aliases[tree.chinese] || tree.chinese;
+      return hkParkInfo.byChinese.get(alias)
+        || hkParkInfo.byClean.get(cleanSpeciesName(alias))
+        || (tree.scientific ? hkParkInfo.byScientific.get(tree.scientific) : null)
+        || null;
+    }
+
+    function treeInfoKey(item) {
+      if (!item || !item.tree) return "";
+      return [item.park || "", item.tree.chinese, item.tree.lat, item.tree.lng].join("|");
+    }
+
+    function nearestTrees(limit) {
+      const origins = reachOrigins();
+      if (!origins.length) return [];
+      const groups = inPark && currentPark ? [currentPark] : parks;
+      const found = [];
+      groups.forEach((park) => {
+        park.trees.forEach((tree) => {
+          let best = Infinity;
+          origins.forEach((origin) => {
+            best = Math.min(best, metersBetween(origin.lat, origin.lng, tree.lat, tree.lng));
+          });
+          if (Number.isFinite(best)) found.push({ tree, distance: best, park: park.name });
+        });
+      });
+      found.sort((a, b) => a.distance - b.distance);
+      return found.slice(0, limit);
+    }
+
+    function shortFeature(info, tree) {
+      if (info && info.leaf) return "葉：" + info.leaf;
+      if (info && info.flower) return "花：" + info.flower;
+      if (info && info.treeForm) return info.treeForm;
+      if (tree && tree.scientific) return tree.scientific;
+      return "";
+    }
+
+    function fillArOverlay(item, ambiguousList) {
+      const overlay = $("ar-overlay");
+      overlay.replaceChildren();
+      overlay.classList.add("is-on");
+      if (ambiguousList && ambiguousList.length) {
+        const title = document.createElement("strong");
+        title.textContent = "附近有幾棵樹";
+        const hint = document.createElement("p");
+        hint.textContent = "距離接近，請選你對準的那一棵。";
+        overlay.append(title, hint);
+        const list = document.createElement("div");
+        list.className = "ar-choices";
+        ambiguousList.forEach((choice) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "ar-choice";
+          button.textContent = choice.tree.chinese + " · " + Math.max(1, Math.round(choice.distance)) + " 公尺";
+          button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            arSelected = choice;
+            arLockedKey = treeInfoKey(choice);
+            fillArOverlay(choice);
+            $("ar-status").textContent = "已選取這棵樹。點一下資料卡可看詳細資料。";
+          });
+          list.appendChild(button);
+        });
+        overlay.appendChild(list);
+        return;
+      }
+      const info = item.park === HK_PARK_NAME ? lookupHkSpecies(item.tree) : null;
+      const name = document.createElement("strong");
+      name.textContent = (info && info.chinese) || item.tree.chinese || "未知品種";
+      overlay.appendChild(name);
+      const scientific = (info && info.scientific) || item.tree.scientific;
+      if (scientific) {
+        const sci = document.createElement("small");
+        sci.textContent = scientific;
+        overlay.appendChild(sci);
+      }
+      const bits = [];
+      if (info && info.family) bits.push(info.family);
+      if (info && info.localStatus) bits.push(info.localStatus);
+      bits.push("約 " + Math.max(1, Math.round(item.distance)) + " 公尺");
+      const meta = document.createElement("p");
+      meta.textContent = bits.join(" · ");
+      overlay.appendChild(meta);
+      const feature = shortFeature(info, item.tree);
+      if (feature) {
+        const line = document.createElement("p");
+        line.textContent = feature;
+        overlay.appendChild(line);
+      }
+      const tap = document.createElement("p");
+      tap.textContent = "點一下看詳細資料";
+      overlay.appendChild(tap);
+    }
+
+    function addDetailRow(body, label, value) {
+      const text = Array.isArray(value) ? value.filter(Boolean).join(" ") : String(value || "").trim();
+      if (!text) return;
+      const row = document.createElement("div");
+      row.className = "ar-detail-row";
+      const title = document.createElement("b");
+      title.textContent = label;
+      const copy = document.createElement("span");
+      copy.textContent = text;
+      row.append(title, copy);
+      body.appendChild(row);
+    }
+
+    function openArDetail() {
+      if (!arSelected) return;
+      const info = arSelected.park === HK_PARK_NAME ? lookupHkSpecies(arSelected.tree) : null;
+      $("ar-detail-title").textContent = (info && info.chinese) || arSelected.tree.chinese || "未知品種";
+      $("ar-detail-sci").textContent = (info && info.scientific) || arSelected.tree.scientific || "";
+      $("ar-detail-sci").hidden = !$("ar-detail-sci").textContent;
+      const body = $("ar-detail-body");
+      body.replaceChildren();
+      addDetailRow(body, "公園", arSelected.park);
+      addDetailRow(body, "距離", "約 " + Math.max(1, Math.round(arSelected.distance)) + " 公尺");
+      if (info) {
+        addDetailRow(body, "科", info.family);
+        addDetailRow(body, "屬", info.genus);
+        addDetailRow(body, "本地狀況", info.localStatus);
+        if (info.floralEmblem) addDetailRow(body, "香港區花", "是");
+        addDetailRow(body, "樹形", info.treeForm);
+        addDetailRow(body, "葉", info.leaf);
+        addDetailRow(body, "花", info.flower);
+        addDetailRow(body, "樹皮", info.bark);
+        addDetailRow(body, "果", info.fruit);
+        addDetailRow(body, "花期", info.flowering);
+        addDetailRow(body, "果期", info.fruiting);
+        addDetailRow(body, "生境", info.habitat);
+        addDetailRow(body, "原產", info.origin);
+        addDetailRow(body, "在香港", info.hongKong);
+        addDetailRow(body, "文化", info.culture);
+        (info.funFacts || []).slice(0, 3).forEach((fact, index) => addDetailRow(body, index ? "" : "小知識", fact));
+      }
+      $("ar-detail").classList.add("is-on");
+    }
+
+    function closeArDetail() {
+      $("ar-detail").classList.remove("is-on");
+    }
+
+    function renderArMatch() {
+      const overlay = $("ar-overlay");
+      const status = $("ar-status");
+      if (!overlay || $("ar-view").hidden) return;
+      if ($("ar-detail").classList.contains("is-on") && arSelected) return;
+      if (!reachOrigins().length) {
+        arSelected = null;
+        overlay.classList.remove("is-on");
+        status.textContent = "請先允許定位，或在設定開啟虛擬 GPS，再靠近樹木。";
+        return;
+      }
+      const nearby = treesInReach();
+      if (!nearby.length) {
+        arSelected = null;
+        overlay.classList.remove("is-on");
+        const hints = nearestTrees(3);
+        status.textContent = hints.length
+          ? "15 公尺內沒有樹木。最近的是「" + hints[0].tree.chinese + "」，約 " + Math.round(hints[0].distance) + " 公尺。"
+          : "附近找不到樹木資料。";
+        return;
+      }
+      const locked = nearby.find((item) => treeInfoKey(item) === arLockedKey);
+      if (locked) {
+        arSelected = locked;
+        fillArOverlay(locked);
+        status.textContent = "已用 GPS 配對附近樹木。點一下資料卡可看詳細資料。";
+        return;
+      }
+      const ambiguous = nearby.length > 1 && (nearby[1].distance - nearby[0].distance) < 4;
+      if (ambiguous) {
+        arSelected = null;
+        arLockedKey = "";
+        fillArOverlay(null, nearby.slice(0, 5));
+        status.textContent = "附近樹木距離接近，請選一棵。";
+        return;
+      }
+      arSelected = nearby[0];
+      arLockedKey = treeInfoKey(nearby[0]);
+      fillArOverlay(nearby[0]);
+      status.textContent = "已用 GPS 配對最近的樹木。點一下資料卡可看詳細資料。";
+    }
+
+    function applyArCameraZoom(value) {
+      const split = zoomSplit(value, { track: arVideoTrack, hardwareZoom: arHardwareZoom, live: arHardwareLive });
+      $("ar-zoom-readout").textContent = split.zoom.toFixed(1).replace(/\.0$/, "") + "×";
+      $("ar-zoom-max").textContent = CAMERA_ZOOM_MAX + "×";
+      if (arVideoTrack && arHardwareZoom && arHardwareLive) {
+        arVideoTrack.applyConstraints({ advanced: [{ zoom: split.hardware }] }).catch((error) => {
+          console.warn("無法應用縮放:", error);
+          if (!arHardwareLive || Number($("ar-zoom-slider").value) !== split.zoom) return;
+          arHardwareLive = false;
+          applyArCameraZoom(split.zoom);
+        });
+      }
+      const video = $("ar-video");
+      video.style.transformOrigin = "center center";
+      video.style.imageRendering = split.digital > 1.01 ? "pixelated" : "";
+      video.style.transform = split.digital > 1.01 ? "scale(" + split.digital + ")" : "";
+    }
+
+    function stopArCamera() {
+      arSession += 1;
+      arVideoTrack = null;
+      arHardwareZoom = null;
+      arHardwareLive = true;
+      const video = $("ar-video");
+      if (video) {
+        video.pause();
+        video.srcObject = null;
+        video.style.transform = "";
+      }
+      if (arStream) {
+        arStream.getTracks().forEach((track) => track.stop());
+        arStream = null;
+      }
+    }
+
+    async function startArCamera() {
+      const session = ++arSession;
+      const view = $("ar-view");
+      view.classList.remove("is-fallback");
+      $("ar-zoom").hidden = false;
+      $("ar-zoom-slider").value = "1";
+      applyArCameraZoom(1);
+      $("ar-status").textContent = "正在請求相機權限...";
+      try {
+        if (!window.isSecureContext) {
+          throw Object.assign(new Error("必須使用 HTTPS"), { name: "SecurityError" });
+        }
+        let timedOut = false;
+        const stream = await Promise.race([
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then((opened) => {
+            if (session !== arSession || timedOut) opened.getTracks().forEach((track) => track.stop());
+            return opened;
+          }),
+          new Promise((_, reject) => {
+            window.setTimeout(() => {
+              timedOut = true;
+              reject(new DOMException("相機啟動逾時", "TimeoutError"));
+            }, 12000);
+          }),
+        ]);
+        if (session !== arSession) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        arStream = stream;
+        const video = $("ar-video");
+        video.srcObject = stream;
+        await video.play().catch(() => undefined);
+        const track = stream.getVideoTracks()[0];
+        const capabilities = track && track.getCapabilities ? track.getCapabilities() : null;
+        if (track && capabilities && capabilities.zoom) {
+          arVideoTrack = track;
+          arHardwareZoom = {
+            min: Number(capabilities.zoom.min) || 1,
+            max: Number(capabilities.zoom.max) || CAMERA_ZOOM_MAX,
+            step: Number(capabilities.zoom.step) || 0.1,
+          };
+        } else if (track) {
+          arVideoTrack = track;
+          arHardwareZoom = null;
+        }
+        applyArCameraZoom(Number($("ar-zoom-slider").value) || 1);
+        renderArMatch();
+      } catch (error) {
+        if (session !== arSession) return;
+        view.classList.add("is-fallback");
+        $("ar-zoom").hidden = true;
+        const name = error && error.name ? error.name : "";
+        if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+          $("ar-fallback").textContent = "您拒絕了相機權限。仍可用 GPS 辨識附近樹木。";
+        } else if (!window.isSecureContext || name === "SecurityError") {
+          $("ar-fallback").textContent = "相機需要 HTTPS。仍可用 GPS 辨識附近樹木。";
+        } else {
+          $("ar-fallback").textContent = "找不到相機或發生錯誤。仍可用 GPS 辨識附近樹木。";
+        }
+        renderArMatch();
+      }
+    }
+
+    function openArIdentify() {
+      menuOpen = false;
+      settingsOpen = false;
+      arSelected = null;
+      arLockedKey = "";
+      closeArDetail();
+      $("ar-overlay").classList.remove("is-on");
+      $("ar-view").hidden = false;
+      $("ar-view").classList.add("is-on");
+      updateChrome();
+      renderArMatch();
+      void startArCamera();
+    }
+
+    function closeArIdentify() {
+      closeArDetail();
+      stopArCamera();
+      $("ar-view").classList.remove("is-on", "is-fallback");
+      $("ar-view").hidden = true;
+      $("ar-overlay").classList.remove("is-on");
+    }
+
     function startGps() {
       if (watchId != null && navigator.geolocation) {
         navigator.geolocation.clearWatch(watchId);
@@ -2142,11 +2590,14 @@
       }
     }
 
-    function zoomSplit(value) {
+    function zoomSplit(value, trackState) {
       const zoom = Math.max(1, Math.min(CAMERA_ZOOM_MAX, Number(value) || 1));
+      const track = trackState ? trackState.track : videoTrack;
+      const zoomCaps = trackState ? trackState.hardwareZoom : hardwareZoom;
+      const live = trackState ? trackState.live : hardwareLive;
       let hardware = 1;
-      if (videoTrack && hardwareZoom && hardwareLive) {
-        hardware = Math.max(hardwareZoom.min, Math.min(hardwareZoom.max, zoom));
+      if (track && zoomCaps && live) {
+        hardware = Math.max(zoomCaps.min, Math.min(zoomCaps.max, zoom));
       }
       return { zoom, hardware, digital: hardware > 0 ? zoom / hardware : zoom };
     }
@@ -2290,6 +2741,19 @@
       onUpgrade(button.dataset.species);
     });
     $("cards-menu-btn").addEventListener("click", () => { renderCards(); openModal("cards"); });
+    $("ar-menu-btn").addEventListener("click", openArIdentify);
+    $("ar-close-btn").addEventListener("click", closeArIdentify);
+    $("ar-overlay").addEventListener("click", () => {
+      if (!arSelected) return;
+      openArDetail();
+    });
+    $("ar-detail-close").addEventListener("click", closeArDetail);
+    $("ar-detail").addEventListener("click", (event) => {
+      if (event.target === $("ar-detail")) closeArDetail();
+    });
+    $("ar-zoom-slider").addEventListener("input", () => {
+      applyArCameraZoom(Number($("ar-zoom-slider").value));
+    });
     $("real-scan-btn").addEventListener("click", () => { openModal("scan"); void startScan(); });
     $("manual-scan-btn").addEventListener("click", openManual);
     $("puzzle-menu-btn").addEventListener("click", () => showRanger(true));
