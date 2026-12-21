@@ -60,10 +60,10 @@
       }
       const body = document.createElement("div");
       body.className = "story-card-body";
-      if (story.demo) {
+      if (story.demo || story.localDemo) {
         const badge = document.createElement("span");
         badge.className = "demo-badge";
-        badge.textContent = "示範";
+        badge.textContent = story.localDemo ? "示範模式" : "示範";
         body.appendChild(badge);
       }
       const title = document.createElement("h2");
@@ -88,14 +88,26 @@
   }
 
   async function load() {
-    if (!S.isConfigured()) {
+    if (S.isDemoMode()) {
+      banner.hidden = false;
+      S.text(banner, "示範模式：投稿只儲存在此裝置");
+    } else if (!S.isConfigured()) {
       banner.hidden = false;
       S.text(banner, "投稿功能設定中。現在可以先閱讀清楚標示的示範故事。");
     } else {
       banner.hidden = true;
     }
     let approved = [];
-    if (S.config().supabaseUrl && S.config().supabaseAnonKey) {
+    if (S.isDemoMode() && window.DendroDemoStore) {
+      try {
+        approved = (await window.DendroDemoStore.listByStatus("approved")).map(function (story) {
+          story.photo_url = window.DendroDemoStore.photoUrl(story);
+          return story;
+        });
+      } catch (error) {
+        approved = [];
+      }
+    } else if (S.config().supabaseUrl && S.config().supabaseAnonKey) {
       try {
         approved = await S.fetchApprovedStories();
       } catch (error) {

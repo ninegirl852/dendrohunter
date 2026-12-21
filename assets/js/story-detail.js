@@ -16,11 +16,14 @@
     S.clear(root);
     root.hidden = false;
     missing.hidden = true;
-    if (story.demo) addText(root, "p", "示範", "demo-badge");
+    if (story.localDemo) addText(root, "p", "示範模式", "demo-badge");
+    else if (story.demo) addText(root, "p", "示範", "demo-badge");
     addText(root, "h1", story.title);
     addText(root, "p", [story.tree_name, story.location].filter(Boolean).join(" · "), "story-meta");
     addText(root, "p", [story.contributor_name, story.contributor_role, S.formatDate(story.created_at)].filter(Boolean).join(" · "), "story-meta");
-    if (story.demo) {
+    if (story.localDemo) {
+      addText(root, "p", "這是示範模式的故事，只儲存在此裝置，不會公開到網上。", "status-line");
+    } else if (story.demo) {
       addText(root, "p", "這是示範故事，不是真實居民投稿，內容純屬虛構。", "status-line");
     }
     const photo = S.publicPhotoUrl(story);
@@ -28,7 +31,7 @@
       const img = document.createElement("img");
       img.className = "story-photo";
       img.src = photo;
-      img.alt = story.demo ? "示範故事配圖" : "故事照片";
+      img.alt = story.demo || story.localDemo ? "示範故事配圖" : "故事照片";
       root.appendChild(img);
     }
     addText(root, "p", story.content, "story-body");
@@ -52,7 +55,9 @@
     back.href = "./stories.html";
     back.textContent = "返回故事列表";
     actions.appendChild(back);
-    const park = story.demo ? (story.location === "香港公園" ? "香港公園" : "") : S.parkFromStory(story);
+    const park = story.demo || story.localDemo
+      ? (story.location === "香港公園" ? "香港公園" : S.parkFromStory(story))
+      : S.parkFromStory(story);
     if (park) {
       const map = document.createElement("a");
       map.className = "btn btn-primary";
@@ -68,7 +73,9 @@
     const demo = S.demoById(id);
     if (demo) {
       let approved = [];
-      if (S.config().supabaseUrl && S.config().supabaseAnonKey) {
+      if (S.isDemoMode() && window.DendroDemoStore) {
+        try { approved = await window.DendroDemoStore.listByStatus("approved"); } catch (error) { approved = []; }
+      } else if (S.config().supabaseUrl && S.config().supabaseAnonKey) {
         try { approved = await S.fetchApprovedStories(); } catch (error) { approved = []; }
       }
       if (approved.length) {
@@ -79,6 +86,25 @@
       }
       render(demo);
       return;
+    }
+    if (S.isDemoMode() && window.DendroDemoStore && id) {
+      try {
+        const local = await window.DendroDemoStore.getStory(id);
+        if (local && local.status === "approved") {
+          local.photo_url = window.DendroDemoStore.photoUrl(local);
+          render(local);
+          return;
+        }
+        root.hidden = true;
+        missing.hidden = false;
+        S.text(missing, local ? "這個故事尚未通過此裝置的審核。" : "找不到這個故事。");
+        return;
+      } catch (error) {
+        root.hidden = true;
+        missing.hidden = false;
+        S.text(missing, "暫時未能讀取此裝置的故事。");
+        return;
+      }
     }
     if (!id || !S.config().supabaseUrl || !S.config().supabaseAnonKey) {
       root.hidden = true;

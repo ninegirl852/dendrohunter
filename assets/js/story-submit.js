@@ -146,6 +146,36 @@
     event.preventDefault();
     S.text(status, "");
     if (!validate()) return;
+    if (S.isDemoMode()) {
+      submitBtn.disabled = true;
+      try {
+        if (!window.DendroDemoStore) throw new Error("未能使用此裝置的示範儲存。");
+        const photoFile = document.getElementById("photo-input").files[0];
+        const photoBlob = photoFile ? await window.DendroDemoStore.compressPhoto(photoFile) : null;
+        const youtube = YT.parseYouTube(document.getElementById("youtube-input").value);
+        const treeName = selectedTreeName();
+        const park = parkSelect.value;
+        await window.DendroDemoStore.addPending({
+          title: document.getElementById("title-input").value.trim(),
+          content: document.getElementById("content-input").value.trim(),
+          tree_name: treeName,
+          tree_key: park && treeSelect.value !== "__other__" ? park + "|" + treeName : "",
+          location: selectedLocation(),
+          contributor_name: document.getElementById("name-input").value.trim(),
+          contributor_role: document.getElementById("role-select").value,
+          story_type: document.getElementById("type-select").value,
+          youtube_url: youtube.empty ? "" : youtube.url,
+          youtube_video_id: youtube.empty ? "" : youtube.videoId,
+          video_type: document.getElementById("video-type-select").value
+        }, photoBlob);
+        form.hidden = true;
+        S.text(status, "謝謝你分享故事！（示範模式）投稿已送交此裝置的審核區。");
+      } catch (error) {
+        S.text(status, error.message || "投稿未能儲存在此裝置。");
+        submitBtn.disabled = false;
+      }
+      return;
+    }
     if (!S.isConfigured()) {
       S.text(status, "投稿功能設定中");
       return;
@@ -204,7 +234,10 @@
     treeOtherWrap.hidden = treeSelect.value !== "__other__";
   });
 
-  if (!S.isConfigured()) {
+  if (S.isDemoMode()) {
+    banner.hidden = false;
+    S.text(banner, "示範模式：投稿只儲存在此裝置");
+  } else if (!S.isConfigured()) {
     banner.hidden = false;
     S.text(banner, "投稿功能設定中");
   } else {

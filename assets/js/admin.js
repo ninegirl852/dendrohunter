@@ -169,7 +169,145 @@
     show("已登出。");
   });
 
+  function renderLocalStory(story) {
+    const item = document.createElement("article");
+    item.className = "admin-item";
+    const badge = document.createElement("span");
+    badge.className = "demo-badge";
+    badge.textContent = "示範模式";
+    item.appendChild(badge);
+    const title = document.createElement("h2");
+    S.text(title, story.title);
+    item.appendChild(title);
+    item.appendChild(field("樹木：", story.tree_name));
+    item.appendChild(field("地點：", story.location));
+    item.appendChild(field("投稿者：", story.contributor_name + " · " + story.contributor_role));
+    const titleInput = document.createElement("input");
+    titleInput.value = story.title;
+    titleInput.setAttribute("aria-label", "故事標題");
+    item.appendChild(titleInput);
+    const body = document.createElement("textarea");
+    body.value = story.content;
+    body.setAttribute("aria-label", "故事內容");
+    item.appendChild(body);
+    if (story.photo_blob) {
+      const img = document.createElement("img");
+      img.className = "story-photo";
+      img.src = window.DendroDemoStore.photoUrl(story);
+      img.alt = "待審照片";
+      item.appendChild(img);
+    }
+    if (story.youtube_url) item.appendChild(field("YouTube：", story.youtube_url));
+    const actions = document.createElement("div");
+    actions.className = "admin-actions";
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "btn btn-secondary";
+    save.textContent = "儲存文字";
+    save.addEventListener("click", async function () {
+      try {
+        await window.DendroDemoStore.updateStory(story.id, {
+          title: titleInput.value.trim(),
+          content: body.value.trim()
+        });
+        show("已儲存文字。這只改動此裝置上的示範資料。");
+      } catch (error) {
+        show("未能儲存文字。");
+      }
+    });
+    const approve = document.createElement("button");
+    approve.type = "button";
+    approve.className = "btn btn-primary";
+    approve.textContent = "通過";
+    approve.addEventListener("click", async function () {
+      try {
+        await window.DendroDemoStore.updateStory(story.id, {
+          status: "approved",
+          title: titleInput.value.trim(),
+          content: body.value.trim()
+        });
+        await loadLocalPending();
+      } catch (error) {
+        show("未能通過這則示範投稿。");
+      }
+    });
+    const reject = document.createElement("button");
+    reject.type = "button";
+    reject.className = "btn btn-secondary";
+    reject.textContent = "拒絕";
+    reject.addEventListener("click", async function () {
+      try {
+        await window.DendroDemoStore.updateStory(story.id, { status: "rejected" });
+        await loadLocalPending();
+      } catch (error) {
+        show("未能拒絕這則示範投稿。");
+      }
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-danger";
+    remove.textContent = "刪除";
+    remove.addEventListener("click", async function () {
+      try {
+        await window.DendroDemoStore.deleteStory(story.id);
+        await loadLocalPending();
+      } catch (error) {
+        show("未能刪除這則示範投稿。");
+      }
+    });
+    actions.appendChild(save);
+    actions.appendChild(approve);
+    actions.appendChild(reject);
+    actions.appendChild(remove);
+    item.appendChild(actions);
+    return item;
+  }
+
+  async function loadLocalPending() {
+    S.clear(list);
+    const pending = await window.DendroDemoStore.listByStatus("pending");
+    if (!pending.length) {
+      show("目前沒有待審的示範投稿。");
+      return;
+    }
+    show("");
+    pending.forEach(function (story) {
+      list.appendChild(renderLocalStory(story));
+    });
+  }
+
+  async function startDemo() {
+    banner.hidden = false;
+    S.text(banner, "示範模式：投稿只儲存在此裝置");
+    S.text(document.getElementById("admin-lead"), "這是模擬審核，沒有真正的登入保護。資料只存在此裝置，不會送到網上。");
+    document.getElementById("demo-admin-note").hidden = false;
+    document.getElementById("logout-btn").hidden = true;
+    document.getElementById("reset-demo-btn").hidden = false;
+    loginPanel.hidden = true;
+    adminPanel.hidden = false;
+    document.getElementById("reset-demo-btn").addEventListener("click", async function () {
+      const ok = window.confirm("這會清除此裝置上的示範投稿，並還原預設待審故事。遊戲進度不會受影響。");
+      if (!ok) return;
+      try {
+        await window.DendroDemoStore.resetDemo();
+        await loadLocalPending();
+        show("已重設示範資料。");
+      } catch (error) {
+        show("未能重設示範資料。");
+      }
+    });
+    try {
+      await loadLocalPending();
+    } catch (error) {
+      show("未能讀取此裝置的示範投稿。");
+    }
+  }
+
   async function start() {
+    if (S.isDemoMode()) {
+      await startDemo();
+      return;
+    }
     const cfg = S.config();
     if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
       banner.hidden = false;

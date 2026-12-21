@@ -19,6 +19,11 @@
     return Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey && cfg.turnstileSiteKey);
   }
 
+  function isDemoMode() {
+    const cfg = config();
+    return !(cfg.supabaseUrl && cfg.supabaseAnonKey);
+  }
+
   function text(node, value) {
     if (node) node.textContent = value == null ? "" : String(value);
   }
@@ -46,7 +51,7 @@
 
   function publicPhotoUrl(story) {
     if (!story) return "";
-    if (story.demo && story.photo_url) return story.photo_url;
+    if ((story.demo || story.localDemo) && story.photo_url) return story.photo_url;
     const cfg = config();
     if (!story.photo_path || !cfg.supabaseUrl) return "";
     if (story.photo_path.indexOf("approved/") !== 0) return "";
@@ -95,6 +100,7 @@
     LIMITS: LIMITS,
     config: config,
     isConfigured: isConfigured,
+    isDemoMode: isDemoMode,
     text: text,
     clear: clear,
     formatDate: formatDate,

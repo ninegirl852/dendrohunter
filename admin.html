@@ -27,7 +27,7 @@
   <main id="main" class="stories-main">
     <section class="stories-hero">
       <h1>故事審核</h1>
-      <p class="lead">只有列入管理員名單並成功登入的人，才能查看待審投稿。單靠知道這個網址並不足夠。</p>
+      <p class="lead" id="admin-lead">只有列入管理員名單並成功登入的人，才能查看待審投稿。單靠知道這個網址並不足夠。</p>
     </section>
     <p class="setup-banner" id="setup-banner" hidden>投稿功能設定中</p>
     <form class="story-form" id="login-panel">
@@ -41,14 +41,17 @@
       <button class="btn btn-primary" type="submit">登入</button>
     </form>
     <section class="admin-panel" id="admin-panel" hidden>
+      <p class="status-line" id="demo-admin-note" hidden>這是模擬審核，沒有真正的登入保護。任何打開此頁的人都可以查看和處理此裝置上的示範投稿。</p>
       <div class="admin-actions">
         <button class="btn btn-secondary" id="logout-btn" type="button">登出</button>
+        <button class="btn btn-secondary" id="reset-demo-btn" type="button" hidden>重設示範資料</button>
       </div>
       <div class="admin-list" id="admin-list"></div>
     </section>
     <p class="status-line" id="admin-status" role="status"></p>
   </main>
   <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/demo-store.js"></script>
   <script src="./assets/js/stories-common.js"></script>
   <script src="./assets/js/stories-nav.js"></script>
   <script src="./assets/js/admin.js"></script>
