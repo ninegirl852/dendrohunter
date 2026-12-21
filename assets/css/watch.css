@@ -10,6 +10,27 @@
 .watch-hero h1 { margin-bottom: 8px; color: var(--on-forest); }
 .watch-hero p:not(.kicker) { color: var(--on-forest-soft); }
 .watch-hero .kicker { color: var(--sun); }
+.watch-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: 24px;
+  align-items: center;
+}
+.watch-hero-scene {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--leaf);
+  box-shadow: var(--shadow);
+}
+.watch-hero-scene img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: 46% 48%;
+}
 .watch-slogan {
   margin: 10px 0 0;
   color: var(--sun);
@@ -267,6 +288,10 @@
 }
 @media (max-width: 980px) {
   .watch-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 800px) {
+  .watch-hero-layout { grid-template-columns: 1fr; }
+  .watch-hero-scene img { height: 210px; object-position: 44% 50%; }
 }
 @media (max-width: 760px) {
   .watch-cards, .watch-grid, .watch-stats { grid-template-columns: 1fr; }

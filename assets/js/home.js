@@ -98,6 +98,7 @@
       altHeroBridge: "插畫：小紫在木橋上揮手，身後是洋紫荊、涼亭和城市天際線",
       altMap: "插畫：兩名孩子在公園用放大鏡和手機探索樹木，小紫在洋紫荊樹旁",
       altStories: "插畫：大榕樹下，長者和孩子一起講古，學生、居民和樹靈在旁邊",
+      altWatch: "插畫：公園裡眾人拍攝和觀察開紅花的樹木，小紫在旁邊揮手",
       altGarden: "浮島上的小樹旁放着金色澆水壺"
     },
     en: {
@@ -165,6 +166,7 @@
       altHeroBridge: "Illustration of Xiaozi waving on a wooden bridge, with bauhinia trees, a pavilion, and the city skyline behind her",
       altMap: "Illustration of two children exploring park trees with a magnifying glass and a phone, with Xiaozi beside a bauhinia tree",
       altStories: "Illustration of an elder telling stories with children under a banyan tree, with students, residents, and tree spirits nearby",
+      altWatch: "Illustration of people photographing and observing a red-flowering tree in a park, with Xiaozi waving nearby",
       altGarden: "A small tree on a floating island beside a golden watering can"
     }
   };
