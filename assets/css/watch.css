@@ -15,29 +15,6 @@
   color: var(--sun);
   font-weight: var(--weight-bold);
 }
-.watch-hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-  gap: 22px;
-  align-items: center;
-}
-.watch-hero-art {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow);
-  background: var(--leaf);
-}
-.watch-hero-art img {
-  display: block;
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  object-position: 42% 38%;
-}
 .watch-banner,
 .watch-main > .watch-banner {
   margin: 18px auto 0;
@@ -292,8 +269,6 @@
   .watch-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
-  .watch-hero-layout { grid-template-columns: 1fr; }
-  .watch-hero-art img { height: 200px; object-position: 38% 34%; }
   .watch-cards, .watch-grid, .watch-stats { grid-template-columns: 1fr; }
   .watch-card img, .watch-record img { height: 180px; }
   #watch-map { height: 300px; }

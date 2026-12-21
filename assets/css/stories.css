@@ -19,7 +19,7 @@
 .stories-hero .kicker { color: var(--sun); }
 .stories-hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
   gap: 20px;
   align-items: center;
 }
@@ -33,9 +33,24 @@
   box-shadow: var(--shadow);
 }
 .stories-hero-art img { width: 100%; height: auto; object-fit: contain; }
+.stories-hero-scene {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--leaf);
+}
+.stories-hero-scene img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: 46% 52%;
+}
 @media (max-width: 760px) {
   .stories-hero-layout { grid-template-columns: 1fr; }
   .stories-hero-art { width: 148px; }
+  .stories-hero-scene { width: 100%; }
+  .stories-hero-scene img { height: 200px; object-position: 44% 50%; }
 }
 .stories-toolbar, .story-form, .story-detail, .admin-panel, .setup-banner {
   background: var(--card);
