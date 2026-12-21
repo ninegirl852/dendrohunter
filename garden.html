@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的園圃｜DendroHunter 城木獵人</title>
+  <meta name="description" content="用肥料培育已收集的樹木。園圃讀寫原本的遊戲紀錄。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/journal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">木</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">選單</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./school.html">AI 樹木學堂</a>
+        <a href="./explorer.html">探索地圖</a>
+        <a href="./stories.html">榕樹頭講古</a>
+        <a href="./watch.html">樹木觀察</a>
+        <a href="./index.html#events">社區活動</a>
+        <a href="./journal.html">我的觀察日誌</a>
+        <a href="./garden.html" aria-current="page">我的園圃</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="journal-main">
+    <section class="journal-hero">
+      <div>
+        <p class="kicker">MY GARDEN</p>
+        <h1>我的園圃</h1>
+        <p class="lead">小紫陪你照顧已收集的樹木。升級消耗 1 袋肥料，最高 Lv.5。紀錄仍是原本的遊戲存檔。</p>
+      </div>
+      <picture>
+        <source srcset="./assets/images/feature-garden.webp" type="image/webp">
+        <img class="journal-xiaozi" src="./assets/images/feature-garden.png" width="92" height="92" alt="浮島上的小樹旁放着金色澆水壺">
+      </picture>
+    </section>
+    <p class="garden-back"><a href="./journal.html">返回我的觀察日誌</a></p>
+    <section class="journal-section" id="garden">
+      <h2>園圃植物</h2>
+      <p class="section-lead">植物多了也會自動排成多欄，手機則改為單欄。</p>
+      <p class="journal-fertilizer" id="garden-fertilizer">肥料：0</p>
+      <p class="journal-fertilizer" id="garden-count">植物：0</p>
+      <div class="garden-plant-grid" id="garden-grid"></div>
+      <p class="journal-empty" id="garden-empty" hidden></p>
+      <p class="journal-status" id="garden-status" hidden></p>
+    </section>
+  </main>
+  <script src="./assets/js/journal-store.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/garden.js"></script>
+</body>
+</html>

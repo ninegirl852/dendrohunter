@@ -1,7 +1,7 @@
 (function () {
   const params = new URLSearchParams(window.location.search);
   if (params.get("panel") === "garden") {
-    window.location.replace("./journal.html");
+    window.location.replace("./garden.html");
     return;
   }
 
@@ -81,7 +81,7 @@
       shareStory: "分享你的樹木故事",
       gardenTitle: "讓社區花園一起成長",
       gardenText: "每一次探索、每一份觀察、每一個故事，都能成為成長的種子。透過收集樹木及完成任務，讓你的虛擬園圃逐漸變得豐富。",
-      enterGarden: "打開我的觀察日誌",
+      enterGarden: "進入我的園圃",
       footerTitle: "一起發現・一起分享・一起守護",
       footerText: "學生、長者、居民和學校，都可以成為城木獵人的一分子。",
       contact: "聯絡資訊",
@@ -147,7 +147,7 @@
       shareStory: "Share your tree story",
       gardenTitle: "Let the community garden grow together",
       gardenText: "Each walk, observation, and story can become a seed. Collect trees and finish tasks to grow your virtual garden.",
-      enterGarden: "Open my journal",
+      enterGarden: "Enter my garden",
       footerTitle: "Discover, share, and protect together",
       footerText: "Students, elders, residents, and schools can all take part in DendroHunter.",
       contact: "Contact",

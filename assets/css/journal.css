@@ -47,6 +47,14 @@
 .quest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .journal-card-grid, .journal-garden-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.garden-plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.garden-back { margin: 0 0 16px; }
+.garden-back a { color: var(--sun); font-weight: var(--weight-bold); }
+.garden-summary { margin-bottom: 14px; }
 .quest-card, .overview-card, .journal-tree-card, .submit-card {
   border: 1px solid rgba(36, 75, 55, 0.12);
   border-radius: var(--radius-md);
@@ -98,5 +106,6 @@
   .journal-hero { grid-template-columns: minmax(0, 1fr); }
   .journal-xiaozi { width: 72px; height: 72px; }
   .quest-grid, .overview-grid, .journal-card-grid, .journal-garden-grid, .journal-filters { grid-template-columns: minmax(0, 1fr); }
+  .garden-plant-grid { grid-template-columns: minmax(0, 1fr); }
   .journal-section { padding: 16px; }
 }

@@ -130,15 +130,23 @@
 
   function renderGarden() {
     const player = J.loadPlayer();
-    text(document.getElementById("garden-fertilizer"), "肥料：" + player.fertilizer);
-    const grid = document.getElementById("garden-grid");
-    const empty = document.getElementById("garden-empty");
-    clear(grid);
-    empty.hidden = player.collectedSpecies.length > 0;
-    text(empty, "尚未收集任何樹木，先去探索地圖吧。");
-    player.collectedSpecies.forEach(function (species) {
+    const box = document.getElementById("garden-summary");
+    clear(box);
+    const stats = document.createElement("p");
+    stats.className = "journal-fertilizer";
+    stats.textContent = "肥料 " + player.fertilizer + " 袋 · 植物 " + player.collectedSpecies.length + " 棵";
+    box.appendChild(stats);
+    if (!player.collectedSpecies.length) {
+      const empty = document.createElement("p");
+      empty.className = "journal-empty";
+      empty.textContent = "尚未收集任何樹木，先去探索地圖吧。";
+      box.appendChild(empty);
+      return;
+    }
+    const grid = document.createElement("div");
+    grid.className = "journal-garden-grid";
+    player.collectedSpecies.slice(0, 4).forEach(function (species) {
       const level = player.treeLevels[species] || 1;
-      const maxed = level >= 5;
       const card = document.createElement("article");
       card.className = "journal-tree-card";
       const icon = document.createElement("div");
@@ -148,27 +156,16 @@
       title.textContent = species;
       const levelText = document.createElement("p");
       levelText.textContent = "Lv." + level + " · " + (J.STAGE_NAMES[level - 1] || J.STAGE_NAMES[0]);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "btn btn-primary";
-      button.disabled = maxed;
-      button.textContent = maxed ? "已達最高級" : "升級（消耗 1 肥料）";
-      button.addEventListener("click", function () { upgrade(species); });
-      card.append(icon, title, levelText, button);
+      card.append(icon, title, levelText);
       grid.appendChild(card);
     });
-  }
-
-  function upgrade(species) {
-    const outcome = J.upgradeTree(J.loadPlayer(), species);
-    if (!outcome.ok && outcome.reason === "max") showStatus("garden-status", "這棵樹已經長到最大。");
-    else if (!outcome.ok) showStatus("garden-status", "肥料不足。可先完成任務、簽到或掃描樹木。");
-    else {
-      J.savePlayer(outcome.player);
-      showStatus("garden-status", species + " 長大成為「" + outcome.stage + "」。");
+    box.appendChild(grid);
+    if (player.collectedSpecies.length > 4) {
+      const more = document.createElement("p");
+      more.className = "journal-empty";
+      more.textContent = "還有 " + (player.collectedSpecies.length - 4) + " 棵，請到園圃頁查看。";
+      box.appendChild(more);
     }
-    renderGarden();
-    void renderOverview();
   }
 
   async function renderSubmissions() {

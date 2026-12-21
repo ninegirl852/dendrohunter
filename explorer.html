@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <script>
     if (new URLSearchParams(location.search).get("panel") === "garden") {
-      location.replace("./journal.html");
+      location.replace("./garden.html");
     }
   </script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -568,7 +568,8 @@
     <button type="button" id="menu-btn" class="action-menu-btn">行動選單</button>
     <div id="action-menu" class="action-menu">
       <button type="button" id="checkin-menu-btn" class="checkin-btn">每日簽到</button>
-      <a id="garden-menu-btn" class="garden-btn" href="./journal.html#garden">我的觀察日誌</a>
+      <a id="journal-menu-btn" class="garden-btn" href="./journal.html">我的觀察日誌</a>
+      <a id="garden-menu-btn" class="garden-btn" href="./garden.html">我的園圃</a>
       <button type="button" id="cards-menu-btn" class="collection-btn">我的卡牌</button>
       <button type="button" id="ar-menu-btn" class="ar-btn">AR樹木辨識</button>
       <button type="button" id="real-scan-btn" class="real-scan-btn">真實掃描 QR</button>
@@ -1227,7 +1228,7 @@
     function openGardenFromQuery() {
       const panel = new URLSearchParams(window.location.search).get("panel");
       if (panel !== "garden") return;
-      window.location.replace("./journal.html");
+      window.location.replace("./garden.html");
     }
 
     function refreshJournalChip() {
@@ -3263,7 +3264,7 @@
     $("reset-confirm").addEventListener("click", resetGame);
     checkinMenuBtn.addEventListener("click", () => { renderCheckin(); openModal("checkin"); });
     $("checkin-confirm").addEventListener("click", onCheckIn);
-    $("garden-menu-btn").addEventListener("click", () => { window.location.href = "./journal.html#garden"; });
+    $("garden-menu-btn").addEventListener("click", () => { window.location.href = "./garden.html"; });
     $("garden-body").addEventListener("click", (event) => {
       const button = event.target.closest(".upgrade-btn");
       if (!button || !button.dataset.species) return;
