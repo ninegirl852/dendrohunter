@@ -248,6 +248,8 @@
     .modal-desc { margin: 0 0 12px; color: #666; font-size: 14px; }
     .center-copy, .center-copy .modal-desc { text-align: center; }
     .garden-title { color: #16a085; }
+    .garden-entry-art { display: block; width: 112px; margin: 0 auto 8px; }
+    .garden-entry-art img { width: 100%; height: auto; object-fit: contain; }
     .collection-title { color: #27ae60; }
     .qr-reader { width: 100%; min-height: 260px; overflow: hidden; border-radius: 10px; background: #111; }
     .scan-message, .field-error { margin: 10px 0 0; font-size: 13px; text-align: center; }
@@ -716,6 +718,10 @@
   <div id="garden-modal" class="modal-backdrop">
     <div class="game-modal garden-modal" role="dialog" aria-modal="true" aria-labelledby="garden-title">
       <div class="center-copy">
+        <picture class="garden-entry-art">
+          <source srcset="./assets/images/feature-garden.webp" type="image/webp">
+          <img src="./assets/images/feature-garden.png" width="440" height="440" alt="浮島上的小樹旁放着金色澆水壺">
+        </picture>
         <h2 id="garden-title" class="garden-title">🏡 我的虛擬園圃</h2>
         <p class="modal-desc">消耗肥料讓你的樹苗成長茁壯！</p>
       </div>

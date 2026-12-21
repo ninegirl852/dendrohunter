@@ -9,6 +9,15 @@
 .school-main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
 .school-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
 .school-hero img { width: min(280px, 100%); margin: 0 auto; }
+.school-hero-art {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.school-hero-art img { object-fit: contain; }
+.school-feature-art { width: min(140px, 100%); }
 .school-kicker { margin: 0 0 8px; color: var(--pink); font-weight: 700; }
 .school-hero h1, .school-main h1 { margin: 0 0 10px; color: var(--forest); }
 .school-lead { margin: 0; color: var(--muted); }
@@ -82,4 +91,5 @@
 .school-nav a { text-decoration: none; }
 @media (max-width: 800px) {
   .school-hero, .school-grid, .toolbar, .tree-grid, .ask-form { grid-template-columns: 1fr; }
+  .school-hero-art { grid-template-columns: 1fr; justify-items: center; }
 }

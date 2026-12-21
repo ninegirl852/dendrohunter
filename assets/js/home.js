@@ -91,7 +91,11 @@
       eventsTitle: "社區活動",
       eventsText: "社區活動功能籌備中。目前沒有已公布的活動或合作機構名單。",
       altXiaozi: "樹木精靈小紫，頭戴洋紫荊，張開雙手微笑",
-      altCommunity: "插畫：學生與長者在大樹下一起觀察樹木"
+      altCommunity: "插畫：學生與長者在大樹下一起觀察樹木",
+      altSchool: "打開的書本上長出幼苗，並開出洋紫荊",
+      altMap: "展開的地圖上有大樹、指南針和葉子地圖標記",
+      altStories: "大樹旁有心形對話框，樹枝下掛着一盞燈籠",
+      altGarden: "浮島上的小樹旁放着金色澆水壺"
     },
     en: {
       title: "DendroHunter | Discover Trees. Share Stories. Protect Nature.",
@@ -152,7 +156,11 @@
       eventsTitle: "Community events",
       eventsText: "Community events are in preparation. No events or partner organisations are announced yet.",
       altXiaozi: "Xiaozi the tree spirit, wearing bauhinia flowers and smiling with open arms",
-      altCommunity: "Illustration of students and elders observing a tree together"
+      altCommunity: "Illustration of students and elders observing a tree together",
+      altSchool: "An open book with a sprout and a bauhinia flower",
+      altMap: "An open map with a tree, a compass, and a leaf map pin",
+      altStories: "A tree with heart-shaped speech bubbles and a hanging lantern",
+      altGarden: "A small tree on a floating island beside a golden watering can"
     }
   };
 
