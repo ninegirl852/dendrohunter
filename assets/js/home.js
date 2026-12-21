@@ -95,7 +95,8 @@
       altXiaozi: "樹木精靈小紫，頭戴洋紫荊，張開雙手微笑",
       altCommunity: "插畫：學生與長者在大樹下一起觀察樹木",
       altSchool: "打開的書本上長出幼苗，並開出洋紫荊",
-      altMap: "展開的地圖上有大樹、指南針和葉子地圖標記",
+      altHeroBridge: "插畫：小紫在木橋上揮手，身後是洋紫荊、涼亭和城市天際線",
+      altMap: "插畫：兩名孩子在公園用放大鏡和手機探索樹木，小紫在洋紫荊樹旁",
       altStories: "大樹旁有心形對話框，樹枝下掛着一盞燈籠",
       altGarden: "浮島上的小樹旁放着金色澆水壺"
     },
@@ -161,7 +162,8 @@
       altXiaozi: "Xiaozi the tree spirit, wearing bauhinia flowers and smiling with open arms",
       altCommunity: "Illustration of students and elders observing a tree together",
       altSchool: "An open book with a sprout and a bauhinia flower",
-      altMap: "An open map with a tree, a compass, and a leaf map pin",
+      altHeroBridge: "Illustration of Xiaozi waving on a wooden bridge, with bauhinia trees, a pavilion, and the city skyline behind her",
+      altMap: "Illustration of two children exploring park trees with a magnifying glass and a phone, with Xiaozi beside a bauhinia tree",
       altStories: "A tree with heart-shaped speech bubbles and a hanging lantern",
       altGarden: "A small tree on a floating island beside a golden watering can"
     }
