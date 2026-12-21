@@ -67,9 +67,9 @@
   function renderMap() {
     if (!window.L) return;
     if (!map) {
-      map = L.map("watch-map", { scrollWheelZoom: false }).setView([22.32, 114.17], 11);
+      map = L.map("watch-map", { scrollWheelZoom: false, maxZoom: 15 }).setView([22.32, 114.17], 11);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
+        maxZoom: 15,
         attribution: "&copy; OpenStreetMap"
       }).addTo(map);
     }
@@ -99,9 +99,11 @@
       marker.bindPopup(popup);
       markers.push(marker);
     });
-    if (mapped.length) {
+    if (mapped.length === 1) {
+      map.setView([mapped[0].lat, mapped[0].lng], 14);
+    } else if (mapped.length > 1) {
       const bounds = L.latLngBounds(mapped.map(function (record) { return [record.lat, record.lng]; }));
-      map.fitBounds(bounds.pad(0.2));
+      map.fitBounds(bounds.pad(0.35), { maxZoom: 14 });
     }
     setTimeout(function () { map.invalidateSize(); }, 50);
   }
