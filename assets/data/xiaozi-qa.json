@@ -4,31 +4,30 @@
   "unknown": "資料不足。我現在只根據已核實的樹木資料回答，這個問題還沒有足夠資料。你可以改問洋紫荊、細葉榕、木棉、樟、鳳凰木或黃槐的已收錄特徵。",
   "entries": [
     {
-      "id": "kapok-red-flower",
+      "id": "kapok-flower-colour",
       "triggers": [
-        "木棉",
-        "紅花",
-        "開紅花",
-        "為甚麼木棉"
+        "木棉的花是甚麼顏色",
+        "木棉花色",
+        "木棉的花"
       ],
-      "answer": "資料寫明：木棉的花多為紅色，亦有橙紅色和黃色。木棉通常開紅色花，但亦有零星植株開橙紅或黃色花；紅花和黃花植株屬同一品種，花色不同僅為基因變異。至於「為甚麼多數開紅花」的其他原因，現有資料沒有說明，這部分資料不足。",
+      "answer": "木棉的花多為紅色，也有橙紅色和黃色。資料寫明，木棉通常開紅色花，少數植株會開橙紅或黃色花。紅花和黃花的木棉是同一品種，花色不同只是基因變異。花期在本港是3月至4月。",
       "followups": [
-        "木棉的葉子是甚麼形狀？",
-        "木棉的花期是甚麼時候？"
+        "木棉的葉子是甚麼形狀？"
       ],
       "species": [
         "木棉"
       ],
       "fields": [
         "flower",
+        "flowering",
         "funFacts"
       ],
       "sources": [
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4526",
-        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
-        "https://hkp.lcsd.gov.hk/tc/plants",
-        "https://hkp.lcsd.gov.hk/tc/facilities/aviary"
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
+          "title": "發展局綠化網站：木棉樹木標籤",
+          "verified_date": "2026-12-21"
+        }
       ]
     },
     {
@@ -38,10 +37,9 @@
         "市花",
         "有甚麼特別"
       ],
-      "answer": "資料寫明：洋紫荊是香港的市花，亦是香港特別行政區區旗及區徽上的花。它的葉端兩淺裂，形狀像羊蹄。花瓣5片，紫紅色。洋紫荊通常不能結果，不育，需透過嫁接等人工手法繁殖。現代分子生物學研究顯示，洋紫荊是雜交種，母本為紅花羊蹄甲，父本為宮粉羊蹄甲。",
+      "answer": "洋紫荊是香港的市花，也是香港特別行政區區旗和區徽上的花。它的葉子兩淺裂，形狀像羊蹄。花瓣有5片，紫紅色。洋紫荊通常不能結果，要靠嫁接等方法繁殖。研究顯示它是雜交種，母本是紅花羊蹄甲，父本是宮粉羊蹄甲。",
       "followups": [
-        "洋紫荊的葉子有甚麼特徵？",
-        "洋紫荊為甚麼通常不能結果？"
+        "洋紫荊的葉子有甚麼特徵？"
       ],
       "species": [
         "洋紫荊"
@@ -55,10 +53,11 @@
         "funFacts"
       ],
       "sources": [
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8328",
-        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
-        "https://www.herbarium.gov.hk/tc/special-topics/hong-kong-plants/hong-kong-plants-detail/index-id-2.html"
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
+          "title": "發展局綠化網站：洋紫荊樹木標籤",
+          "verified_date": "2026-12-21"
+        }
       ]
     },
     {
@@ -69,10 +68,9 @@
         "氣根",
         "為甚麼榕樹"
       ],
-      "answer": "資料寫明：細葉榕的老樹枝條常長出下垂、鐵鏽色的氣根，作氣體交換之用。氣根到達地面後會木質化，長成新的「樹幹」支持樹冠。氣根也可鑽入空隙生長，可能破壞建築物結構。資料說明了氣根的作用，但沒有另外解釋氣根形成的全部原因。",
+      "answer": "細葉榕的老樹枝條常長出下垂、鐵鏽色的氣根。資料寫明，這些氣根是用來作氣體交換的。氣根到達地面後會變硬，長成新的樹幹，幫助支持樹冠。氣根也可以鑽進空隙生長，所以有機會破壞建築物。",
       "followups": [
-        "細葉榕的樹冠有甚麼用？",
-        "細葉榕和榕小蜂有甚麼關係？"
+        "細葉榕的樹冠在夏天有甚麼用？"
       ],
       "species": [
         "榕樹(細葉榕)"
@@ -82,9 +80,11 @@
         "funFacts"
       ],
       "sources": [
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3055",
-        "https://hkp.lcsd.gov.hk/tc/plants"
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
+          "title": "發展局綠化網站：細葉榕樹木標籤",
+          "verified_date": "2026-12-21"
+        }
       ]
     },
     {
@@ -96,24 +96,27 @@
         "空氣",
         "樹木如何幫助"
       ],
-      "answer": "現有資料只核實了幾項與城市環境有關的描述，不能概括所有樹木的作用。細葉榕樹冠廣闊，資料寫明它在炎熱夏日為人遮擋陽光，因此被廣泛種作行道樹並提供林蔭。高山榕的資料寫明，高山榕、細葉榕、大葉榕、垂葉榕和對葉榕等榕樹有一定的滯塵能力，能改善路邊的空氣質素。其他城市效益，例如降溫幅度，現有資料不足。",
+      "answer": "發展局綠化網站寫明，種植花草樹木可以淨化空氣、緩和氣溫、減少水土流失、改善水土質素、美化環境，並提升城市的生物多樣性。細葉榕的資料也寫明，它的樹冠廣闊，夏天能為人遮擋陽光，所以常被種作行道樹。",
       "followups": [
-        "細葉榕為甚麼常被種作行道樹？",
-        "哪些榕樹的資料提到滯塵？"
+        "細葉榕的樹冠在夏天有甚麼用？"
       ],
       "species": [
-        "榕樹(細葉榕)",
-        "高山榕(雞榕)"
+        "榕樹(細葉榕)"
       ],
       "fields": [
         "funFacts"
       ],
       "sources": [
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3055",
-        "https://hkp.lcsd.gov.hk/tc/plants",
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_30.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6895"
+        {
+          "url": "https://www.greening.gov.hk/tc/greening-landscape/benefits-of-greening/index.html",
+          "title": "發展局綠化網站：園林綠化的優點",
+          "verified_date": "2026-12-21"
+        },
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
+          "title": "發展局綠化網站：細葉榕樹木標籤",
+          "verified_date": "2026-12-21"
+        }
       ]
     },
     {
@@ -124,20 +127,18 @@
         "怎樣觀察",
         "褐根病"
       ],
-      "answer": "資料不足。現有資料沒有一套完整、可核實的「如何判斷一棵樹是否健康」指引，我不能自行補充檢查步驟。已收錄的相關事實只有：細葉榕有機會受真菌「有害木層孔菌」感染，導致褐根病，危害樹木的健康和結構。這不能代替專業樹木檢查。",
+      "answer": "可以先看樹葉的密度、大小和顏色，以及樹芽有沒有正常生長。再有系統地看看樹冠、樹枝、樹幹和樹根，例如有沒有枯枝、樹洞、腐爛、真菌子實體、樹身傾斜或病蟲害。這些只是觀察提示，不能代替專業檢查。如果在政府土地上發現有問題的樹木，可以向1823報告。",
       "followups": [
-        "細葉榕的資料提到哪一種病害？"
+        "樹木的樹冠茂密是否一定結構良好？"
       ],
-      "species": [
-        "榕樹(細葉榕)"
-      ],
-      "fields": [
-        "funFacts"
-      ],
+      "species": [],
+      "fields": [],
       "sources": [
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3055",
-        "https://hkp.lcsd.gov.hk/tc/plants"
+        {
+          "url": "https://www.greening.gov.hk/tc/tree-care/common-tree-problems/index.html",
+          "title": "發展局綠化網站：常見的樹木問題",
+          "verified_date": "2026-12-21"
+        }
       ]
     },
     {
@@ -215,6 +216,50 @@
       ]
     },
     {
+      "id": "banyan-shade",
+      "triggers": [
+        "細葉榕的樹冠",
+        "樹冠在夏天"
+      ],
+      "answer": "細葉榕的樹冠廣闊。資料寫明，夏天炎熱時，樹冠可以為人遮擋陽光，所以細葉榕常被種作行道樹，並提供林蔭。",
+      "followups": [
+        "樹木如何幫助改善城市環境？"
+      ],
+      "species": [
+        "榕樹(細葉榕)"
+      ],
+      "fields": [
+        "funFacts"
+      ],
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
+          "title": "發展局綠化網站：細葉榕樹木標籤",
+          "verified_date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "tree-crown-structure",
+      "triggers": [
+        "樹冠茂密",
+        "結構良好"
+      ],
+      "answer": "不一定。資料寫明，樹木的健康和結構是相關但分開的。健康狀況與葉片密度、大小、顏色、樹芽生長和癒傷組織有關。結構狀況則看有沒有可能令樹木倒塌的缺陷，例如大樹洞。即使樹冠茂密，樹木仍可能有結構問題。",
+      "followups": [
+        "如何觀察一棵樹是否健康？"
+      ],
+      "species": [],
+      "fields": [],
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/tree-care/common-tree-problems/index.html",
+          "title": "發展局綠化網站：常見的樹木問題",
+          "verified_date": "2026-12-21"
+        }
+      ]
+    },
+    {
       "id": "kapok-leaf",
       "triggers": [
         "木棉的葉子",
@@ -231,11 +276,11 @@
         "leaf"
       ],
       "sources": [
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4526",
-        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
-        "https://hkp.lcsd.gov.hk/tc/plants",
-        "https://hkp.lcsd.gov.hk/tc/facilities/aviary"
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
+          "title": "發展局綠化網站：木棉樹木標籤",
+          "verified_date": "2026-12-21"
+        }
       ]
     },
     {
@@ -255,10 +300,11 @@
         "leaf"
       ],
       "sources": [
-        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
-        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8328",
-        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
-        "https://www.herbarium.gov.hk/tc/special-topics/hong-kong-plants/hong-kong-plants-detail/index-id-2.html"
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
+          "title": "發展局綠化網站：洋紫荊樹木標籤",
+          "verified_date": "2026-12-21"
+        }
       ]
     }
   ]

@@ -5,7 +5,7 @@
   const form = document.getElementById("ask-form");
   const input = document.getElementById("ask-input");
   const starters = [
-    "為甚麼木棉樹會開紅花？",
+    "木棉的花是甚麼顏色？",
     "洋紫荊有甚麼特別？",
     "為甚麼榕樹會有氣根？",
     "樹木如何幫助改善城市環境？",
@@ -52,7 +52,10 @@
       reply += "\n\n可以再問：" + best.followups.join(" ");
     }
     if (best.sources && best.sources.length) {
-      reply += "\n\n資料來源：" + best.sources[0];
+      const source = best.sources[0];
+      const label = typeof source === "string" ? source : (source.title || source.url);
+      const date = typeof source === "object" && source.verified_date ? "（" + source.verified_date + "）" : "";
+      reply += "\n\n資料來源：" + label + date;
     }
     addBubble("xiaozi", reply);
   }
