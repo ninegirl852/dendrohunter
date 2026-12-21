@@ -39,16 +39,10 @@
           <a class="btn btn-secondary" href="./index.html">返回首頁</a>
         </div>
       </div>
-      <div class="school-hero-art">
-        <picture>
-          <source srcset="./assets/images/feature-school.webp" type="image/webp">
-          <img class="school-feature-art" src="./assets/images/feature-school.png" width="440" height="440" alt="打開的書本上長出幼苗，並開出洋紫荊">
-        </picture>
-        <picture>
-          <source srcset="./assets/images/xiaozi.webp" type="image/webp">
-          <img src="./assets/images/xiaozi.png" width="1024" height="1024" alt="樹木精靈小紫，頭戴洋紫荊，張開雙手微笑">
-        </picture>
-      </div>
+      <picture class="school-hero-art school-hero-scene">
+        <source type="image/webp" srcset="./assets/images/illus-school-lesson-640.webp 640w, ./assets/images/illus-school-lesson-1024.webp 1024w" sizes="(max-width: 800px) calc(100vw - 32px), 460px">
+        <img src="./assets/images/illus-school-lesson-1024.jpg" srcset="./assets/images/illus-school-lesson-640.jpg 640w, ./assets/images/illus-school-lesson-1024.jpg 1024w" sizes="(max-width: 800px) calc(100vw - 32px), 460px" width="1024" height="576" alt="插畫：小紫在洋紫荊樹下打開圖鑑，向孩子和長者講解樹木">
+      </picture>
     </section>
     <section class="school-grid" aria-label="學堂功能">
       <a class="school-card" href="./school-trees.html">

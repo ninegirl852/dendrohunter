@@ -7,21 +7,23 @@
   font-weight: var(--weight-bold);
 }
 .school-main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
-.school-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
-.school-hero img { width: min(280px, 100%); margin: 0 auto; }
+.school-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 24px; align-items: center; }
 .school-hero-art {
-  display: grid;
-  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
-  gap: 8px;
-  align-items: center;
+  display: block;
   min-width: 0;
   background: var(--card);
   border-radius: var(--radius-xl);
-  padding: 16px;
+  padding: 0;
+  overflow: hidden;
   box-shadow: var(--shadow);
 }
-.school-hero-art img { object-fit: contain; }
-.school-feature-art { width: min(140px, 100%); }
+.school-hero-scene img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: 28% 46%;
+}
 .school-kicker { margin: 0 0 8px; color: var(--sun); font-weight: var(--weight-bold); }
 .school-hero h1, .school-main h1 { margin: 0 0 10px; color: var(--on-forest); }
 .school-lead { margin: 0; color: var(--on-forest-soft); }
@@ -126,5 +128,5 @@
 .tree-card .meta { color: var(--muted); }
 @media (max-width: 800px) {
   .school-hero, .school-grid, .toolbar, .tree-grid, .ask-form { grid-template-columns: 1fr; }
-  .school-hero-art { grid-template-columns: 1fr; justify-items: center; }
+  .school-hero-scene img { height: 210px; object-position: 26% 48%; }
 }
