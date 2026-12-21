@@ -286,6 +286,9 @@ h2 { margin: 0 0 10px; font-size: var(--text-2xl); }
 .feature-art-watch img {
   object-position: 46% 48%;
 }
+.feature-art-map img {
+  object-position: 50% 48%;
+}
 .feature-card h3, .mini-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
 .feature-card p, .mini-card p, .role-card p { margin: 0; color: var(--muted); }
 .badge {
