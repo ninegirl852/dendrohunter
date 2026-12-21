@@ -1526,12 +1526,18 @@
       } else node.innerHTML = '<span class="gps-bad">' + escapeHtml(gps.text) + "</span>";
     }
 
+    function syncHomeLink() {
+      homeLink.hidden = Boolean(settingsOpen && !inPark) || !treeInfo.hidden;
+    }
+
     function renderTreeTip() {
       if (!treeTip) {
         treeInfo.hidden = true;
+        syncHomeLink();
         return;
       }
       treeInfo.hidden = false;
+      syncHomeLink();
       $("tree-name").textContent = treeTip.chinese || "未知品種";
       $("tree-sci").textContent = treeTip.scientific || "";
       const reach = $("tree-reach");
@@ -1595,7 +1601,7 @@
       document.querySelector(".game-root").classList.toggle("is-view-3d", Boolean(inPark && view3d));
       settingsBtn.hidden = inPark;
       settingsPanel.classList.toggle("show", settingsOpen && !inPark);
-      homeLink.hidden = Boolean(settingsOpen && !inPark);
+      homeLink.hidden = Boolean(settingsOpen && !inPark) || !treeInfo.hidden;
       switchBtn.hidden = !inPark;
       leaveBtn.hidden = !inPark;
       switchBtn.textContent = view3d ? "2D 樹木分佈" : "3D 虛擬漫遊";
