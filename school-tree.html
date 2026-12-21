@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>樹木詳情｜AI 樹木學堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/school.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span aria-hidden="true">🌳</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">☰</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./school.html" aria-current="page">AI 樹木學堂</a>
+        <a href="./school-trees.html">認識香港樹木</a>
+        <a href="./explorer.html">探索地圖</a>
+      </nav>
+    </div>
+  </header>
+  <p class="school-banner">AI 小紫學習示範版，尚未連接即時生成式 AI</p>
+  <main id="main" class="school-main">
+    <p class="status-line" id="tree-missing" hidden></p>
+    <article id="tree-detail" hidden>
+      <div class="tree-illust">插圖佔位，不是樹種照片</div>
+      <h1 id="tree-title"></h1>
+      <p class="meta" id="tree-names"></p>
+      <div class="detail-list" id="tree-fields"></div>
+      <div class="school-nav" id="tree-actions"></div>
+      <section>
+        <h2>資料來源</h2>
+        <ul class="source-list" id="tree-sources"></ul>
+      </section>
+    </article>
+  </main>
+  <script src="./assets/js/school-common.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/school-tree.js"></script>
+</body>
+</html>

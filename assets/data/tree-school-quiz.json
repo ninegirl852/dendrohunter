@@ -1,0 +1,333 @@
+{
+  "title": "樹木知識挑戰",
+  "note": "題目與解釋只使用 hong-kong-park-tree-info.json 已收錄的欄位。",
+  "passScore": 12,
+  "questions": [
+    {
+      "id": "q01",
+      "species": "洋紫荊",
+      "question": "洋紫荊的學名是甚麼？",
+      "options": [
+        "Bauhinia x blakeana",
+        "Bombax ceiba",
+        "Cinnamomum camphora",
+        "Delonix regia"
+      ],
+      "answer": "Bauhinia x blakeana",
+      "explanation": "共用樹木資料記錄洋紫荊的學名是 Bauhinia x blakeana。",
+      "field": "scientific",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8328",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+        "https://www.herbarium.gov.hk/tc/special-topics/hong-kong-plants/hong-kong-plants-detail/index-id-2.html"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "q02",
+      "species": "洋紫荊",
+      "question": "洋紫荊的葉子有甚麼已核實特徵？",
+      "options": [
+        "掌狀複葉，小葉5至7塊",
+        "二回羽狀複葉，形態像羽毛",
+        "單葉，具離基三出脈",
+        "葉端兩淺裂，形狀像羊蹄"
+      ],
+      "answer": "葉端兩淺裂，形狀像羊蹄",
+      "explanation": "近革質，外型近圓形至闊心形， 葉基心形，葉端2淺裂，裂片頂端鈍圓， 形狀猶如羊的蹄部。",
+      "field": "leaf",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8328",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+        "https://www.herbarium.gov.hk/tc/special-topics/hong-kong-plants/hong-kong-plants-detail/index-id-2.html"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "id": "q03",
+      "species": "洋紫荊",
+      "question": "洋紫荊通常會結果嗎？",
+      "options": [
+        "莢果長度像手臂",
+        "蒴果開裂並密被灰白色毛",
+        "通常不能結果",
+        "核果成熟時紫黑色"
+      ],
+      "answer": "通常不能結果",
+      "explanation": "通常不能結果。",
+      "field": "fruit",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8328",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+        "https://www.herbarium.gov.hk/tc/special-topics/hong-kong-plants/hong-kong-plants-detail/index-id-2.html"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "q04",
+      "species": "木棉",
+      "question": "木棉的花多數是甚麼顏色？",
+      "options": [
+        "猩紅色至橙紅色",
+        "多為紅色",
+        "黃色",
+        "紫紅色"
+      ],
+      "answer": "多為紅色",
+      "explanation": "多為紅色，亦有橙紅色和黃色。花萼杯狀，裂成3至5裂片，萼片半圓形。花冠肉質，5裂，裂片倒卵狀長圓形。雄蕊多數。",
+      "field": "flower",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4526",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+        "https://hkp.lcsd.gov.hk/tc/plants",
+        "https://hkp.lcsd.gov.hk/tc/facilities/aviary"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q05",
+      "species": "木棉",
+      "question": "木棉的葉是哪一種？",
+      "options": [
+        "掌狀複葉，小葉5至7塊",
+        "葉端兩淺裂，形狀像羊蹄",
+        "羽狀複葉，小葉7至9對",
+        "單葉互生，具離基三出脈"
+      ],
+      "answer": "掌狀複葉，小葉5至7塊",
+      "explanation": "掌狀複葉，小葉5至7塊，長圓形，葉端漸尖。",
+      "field": "leaf",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4526",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+        "https://hkp.lcsd.gov.hk/tc/plants",
+        "https://hkp.lcsd.gov.hk/tc/facilities/aviary"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "q06",
+      "species": "榕樹(細葉榕)",
+      "question": "細葉榕的氣根，資料寫明有甚麼作用？",
+      "options": [
+        "用來儲存樟腦",
+        "用來吸引洋紫荊結果",
+        "用來代替花朵",
+        "作氣體交換之用"
+      ],
+      "answer": "作氣體交換之用",
+      "explanation": "細葉榕資料寫明：老樹枝條常長出下垂、鐵鏽色的氣根，作氣體交換之用。",
+      "field": "bark",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3055",
+        "https://hkp.lcsd.gov.hk/tc/plants"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "id": "q07",
+      "species": "榕樹(細葉榕)",
+      "question": "細葉榕的學名是甚麼？",
+      "options": [
+        "Bombax ceiba",
+        "Cinnamomum camphora",
+        "Ficus microcarpa",
+        "Bauhinia x blakeana"
+      ],
+      "answer": "Ficus microcarpa",
+      "explanation": "共用樹木資料記錄細葉榕的學名是 Ficus microcarpa。",
+      "field": "scientific",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3055",
+        "https://hkp.lcsd.gov.hk/tc/plants"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "q08",
+      "species": "樟",
+      "question": "樟樹有甚麼辨認特徵？",
+      "options": [
+        "花是猩紅色",
+        "全株有樟腦氣味",
+        "葉子入夜會閉合",
+        "通常不能結果"
+      ],
+      "answer": "全株有樟腦氣味",
+      "explanation": "樟樹資料寫明：全株所有部位均具樟腦氣味，是其辨認特徵之一。",
+      "field": "funFacts",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_12.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8770"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q09",
+      "species": "樟",
+      "question": "樟樹的葉脈有甚麼特徵？",
+      "options": [
+        "具明顯的離基三出脈",
+        "葉端兩淺裂",
+        "小葉5至7塊的掌狀複葉",
+        "二回羽狀複葉"
+      ],
+      "answer": "具明顯的離基三出脈",
+      "explanation": "單葉互生，卵狀橢圓形，先端急尖，具明顯的離基三出脈，中脈明顯。質地近革質，葉緣全緣，有時邊緣波狀。頂芽廣卵狀至圓球狀，由鱗片包圍。葉底側脈交匯處具明顯的腺窩。落葉前轉為橙紅至深紅色。",
+      "field": "leaf",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_12.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8770"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "q10",
+      "species": "鳳凰木",
+      "question": "鳳凰木的花是甚麼顏色？",
+      "options": [
+        "黃色",
+        "紫紅色",
+        "綠白色至黃綠色",
+        "猩紅色至橙紅色"
+      ],
+      "answer": "猩紅色至橙紅色",
+      "explanation": "猩紅色至橙紅色。花瓣5塊，像匙羹，最上方的花瓣具明顯的黃白色斑紋。",
+      "field": "flower",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_8.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8057",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "id": "q11",
+      "species": "鳳凰木",
+      "question": "鳳凰木在本港的花期是？",
+      "options": [
+        "本港11月至3月。",
+        "本港4月至5月。",
+        "本港6月至7月。",
+        "本港3月至4月。"
+      ],
+      "answer": "本港6月至7月。",
+      "explanation": "鳳凰木資料記錄花期為本港6月至7月。",
+      "field": "flowering",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_8.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8057",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "q12",
+      "species": "黃槐決明(黃槐)",
+      "question": "黃槐的花是甚麼顏色？",
+      "options": [
+        "多為紅色",
+        "黃色",
+        "紫紅色",
+        "猩紅色至橙紅色"
+      ],
+      "answer": "黃色",
+      "explanation": "黃色。花序腋生，有花10餘朵。花瓣5片，卵形至倒卵狀，近等大。花萼5片，卵圓形，不等大。",
+      "field": "flower",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_76.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8364"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q13",
+      "species": "黃槐決明(黃槐)",
+      "question": "黃槐的葉子在資料中有甚麼特別現象？",
+      "options": [
+        "入夜前葉子會閉合",
+        "全株有樟腦氣味",
+        "葉端兩淺裂像羊蹄",
+        "通常不能結果"
+      ],
+      "answer": "入夜前葉子會閉合",
+      "explanation": "黃槐資料寫明：入夜前葉子會閉合，待天亮時再度打開。",
+      "field": "funFacts",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_76.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8364"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "q14",
+      "species": "木棉",
+      "question": "木棉屬於哪一科？",
+      "options": [
+        "蘇木科",
+        "樟科",
+        "桑科",
+        "木棉科"
+      ],
+      "answer": "木棉科",
+      "explanation": "共用樹木資料記錄木棉屬於木棉科。",
+      "field": "family",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4526",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+        "https://hkp.lcsd.gov.hk/tc/plants",
+        "https://hkp.lcsd.gov.hk/tc/facilities/aviary"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "id": "q15",
+      "species": "洋紫荊",
+      "question": "洋紫荊在本港的花期是？",
+      "options": [
+        "本港6月至7月。",
+        "本港4月至5月。",
+        "本港11月至3月。",
+        "本港3月至4月。"
+      ],
+      "answer": "本港11月至3月。",
+      "explanation": "洋紫荊資料記錄花期為本港11月至3月。",
+      "field": "flowering",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8328",
+        "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+        "https://www.herbarium.gov.hk/tc/special-topics/hong-kong-plants/hong-kong-plants-detail/index-id-2.html"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "q16",
+      "species": "榕樹(細葉榕)",
+      "question": "細葉榕的樹冠，資料寫明在夏天有甚麼作用？",
+      "options": [
+        "使樹木通常不能結果",
+        "為人遮擋陽光，提供林蔭",
+        "令葉子在夜間閉合",
+        "產生樟腦氣味"
+      ],
+      "answer": "為人遮擋陽光，提供林蔭",
+      "explanation": "細葉榕資料寫明：因其樹冠廣闊，在炎熱夏日時為人遮擋陽光，故被廣泛種植，作為行道樹並提供林蔭。",
+      "field": "funFacts",
+      "sources": [
+        "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
+        "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3055",
+        "https://hkp.lcsd.gov.hk/tc/plants"
+      ],
+      "answerIndex": 1
+    }
+  ]
+}

@@ -1207,6 +1207,64 @@
       openModal("garden");
     }
 
+    let speciesQuery = "";
+
+    function canonicalSpecies(name) {
+      const raw = String(name || "").trim();
+      if (hkParkInfo.aliases && hkParkInfo.aliases[raw]) return hkParkInfo.aliases[raw];
+      return raw;
+    }
+
+    function speciesMatches(treeName, query) {
+      if (!query) return false;
+      const left = canonicalSpecies(treeName);
+      const right = canonicalSpecies(query);
+      if (left && left === right) return true;
+      const cleanLeft = cleanSpeciesName(left);
+      const cleanRight = cleanSpeciesName(right);
+      return Boolean(cleanLeft && cleanLeft === cleanRight);
+    }
+
+    function openSpeciesFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("panel") === "garden") return;
+      const query = (params.get("species") || "").trim();
+      if (!query || !mapBundle) return;
+      speciesQuery = query;
+      const parkFilter = (params.get("park") || "").trim();
+      const matches = [];
+      parks.forEach((park) => {
+        if (parkFilter && park.name !== parkFilter) return;
+        park.trees.forEach((tree) => {
+          if (speciesMatches(tree.chinese, query)) matches.push({ park: park.name, tree });
+        });
+      });
+      closeModal("greet");
+      appliedLock = true;
+      mapBundle.speciesLayer.clearLayers();
+      if (!matches.length) {
+        showToast("地圖資料沒有「" + query + "」的樹木座標");
+        return;
+      }
+      const bounds = [];
+      matches.forEach((item) => {
+        const marker = L.circleMarker([item.tree.lat, item.tree.lng], {
+          radius: 8,
+          color: "#C65A9D",
+          weight: 3,
+          fillColor: "#C65A9D",
+          fillOpacity: 0.85,
+        });
+        marker.bindPopup("<b>" + escapeHtml(item.tree.chinese) + "</b><br><small>" + escapeHtml(item.park) + "</small>");
+        marker.addTo(mapBundle.speciesLayer);
+        bounds.push([item.tree.lat, item.tree.lng]);
+      });
+      mapBundle.map.invalidateSize();
+      if (bounds.length === 1) mapBundle.map.setView(bounds[0], 17);
+      else mapBundle.map.fitBounds(bounds, { padding: [28, 28], maxZoom: 17 });
+      showToast("已用真實座標標示「" + matches[0].tree.chinese + "」，共 " + matches.length + " 棵");
+    }
+
     function openParkFromQuery() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("panel") === "garden") return;
@@ -1585,11 +1643,12 @@
       const collected = new Set(player.collectedSpecies);
       park.trees.forEach((tree) => {
         const known = collected.has(tree.chinese) || collected.has(cleanSpeciesName(tree.chinese));
+        const highlighted = speciesMatches(tree.chinese, speciesQuery);
         const circle = L.circleMarker([tree.lat, tree.lng], {
-          radius: 6,
-          color: "#fff",
-          weight: 1.5,
-          fillColor: known ? "#2ecc71" : "#bdc3c7",
+          radius: highlighted ? 9 : 6,
+          color: highlighted ? "#C65A9D" : "#fff",
+          weight: highlighted ? 3 : 1.5,
+          fillColor: highlighted ? "#C65A9D" : known ? "#2ecc71" : "#bdc3c7",
           fillOpacity: 0.9,
         });
         circle.bindPopup(
@@ -1622,6 +1681,7 @@
       }).addTo(map);
       const parksLayer = L.layerGroup().addTo(map);
       const treesLayer = L.layerGroup();
+      const speciesLayer = L.layerGroup().addTo(map);
       parks.forEach((park) => {
         const marker = L.marker([park.lat, park.lng], { icon }).addTo(parksLayer);
         marker.bindPopup(
@@ -1657,7 +1717,7 @@
           }, { once: true });
         }
       });
-      mapBundle = { map, parksLayer, treesLayer, playerMarker, virtualMarker };
+      mapBundle = { map, parksLayer, treesLayer, speciesLayer, playerMarker, virtualMarker };
       window.setTimeout(() => map.invalidateSize(), 50);
       if (gpsLocked && !appliedLock && !inPark) {
         map.setView([playerPos.lat, playerPos.lng], 16);
@@ -1698,6 +1758,7 @@
         showGreeting();
         openGardenFromQuery();
         openParkFromQuery();
+        openSpeciesFromQuery();
       } catch (error) {
         console.error(error);
         setPhase("error");

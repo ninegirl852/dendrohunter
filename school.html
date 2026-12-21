@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 樹木學堂｜DendroHunter 城木獵人</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/school.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span aria-hidden="true">🌳</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">☰</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./school.html" aria-current="page">AI 樹木學堂</a>
+        <a href="./explorer.html">探索地圖</a>
+        <a href="./stories.html">社區故事</a>
+        <a href="./explorer.html?panel=garden">我的園圃</a>
+      </nav>
+    </div>
+  </header>
+  <p class="school-banner">AI 小紫學習示範版，尚未連接即時生成式 AI</p>
+  <main id="main" class="school-main">
+    <section class="school-hero">
+      <div>
+        <p class="school-kicker">從認識一棵樹，開始了解整個社區的自然環境。</p>
+        <h1>AI 樹木學堂</h1>
+        <p class="school-lead">小紫會用已核實的香港樹木資料，陪你認識常見樹種、練習觀察、回答問題，並完成知識挑戰。這一版不是即時生成式 AI，也不能單憑照片識別樹種。</p>
+        <div class="school-nav">
+          <a class="btn btn-secondary" href="./index.html">返回首頁</a>
+        </div>
+      </div>
+      <picture>
+        <source srcset="./assets/images/xiaozi.webp" type="image/webp">
+        <img src="./assets/images/xiaozi.png" width="1024" height="1024" alt="樹木精靈小紫，頭戴洋紫荊，張開雙手微笑">
+      </picture>
+    </section>
+    <section class="school-grid" aria-label="學堂功能">
+      <a class="school-card" href="./school-trees.html">
+        <h2>認識香港樹木</h2>
+        <p>搜尋樹木卡片，查看已核實的名稱、葉、花、果和資料來源。未核實的欄位會標示待補充。</p>
+      </a>
+      <a class="school-card" href="./school-observe.html">
+        <h2>樹木觀察與辨識</h2>
+        <p>按葉、花、果和樹皮的觀察提示，逐步縮小範圍。這是學習練習，不是照片辨識。</p>
+      </a>
+      <a class="school-card" href="./school-ask.html">
+        <h2>問問小紫</h2>
+        <p>輸入問題或點選常見問題。小紫只根據知識庫回答，不知道時會說資料不足。</p>
+      </a>
+      <a class="school-card" href="./school-quiz.html">
+        <h2>樹木知識挑戰</h2>
+        <p>完成選擇題，即時看解釋和分數。徽章和虛擬種子只記在此裝置的學堂紀錄。</p>
+      </a>
+    </section>
+    <section class="reward-box" id="reward-box">尚未完成知識挑戰。完成後，學習徽章和虛擬種子會顯示在這裡。</section>
+  </main>
+  <script src="./assets/js/school-common.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/school-home.js"></script>
+</body>
+</html>

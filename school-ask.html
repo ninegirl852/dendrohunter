@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>問問小紫｜AI 樹木學堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/school.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span aria-hidden="true">🌳</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">☰</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./school.html" aria-current="page">AI 樹木學堂</a>
+        <a href="./explorer.html">探索地圖</a>
+      </nav>
+    </div>
+  </header>
+  <p class="school-banner">AI 小紫學習示範版，尚未連接即時生成式 AI</p>
+  <main id="main" class="school-main">
+    <p class="school-kicker">問問小紫</p>
+    <h1>小紫樹木小導師</h1>
+    <p class="school-lead">回答來自獨立知識庫，方便日後接駁真正的 AI。小紫不會編造植物學資料。</p>
+    <div class="school-nav"><a class="btn btn-secondary" href="./school.html">返回學堂</a></div>
+    <div class="chip-row" id="ask-chips"></div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <form class="ask-form" id="ask-form">
+      <label>輸入問題
+        <input id="ask-input" maxlength="80" placeholder="例如：洋紫荊有甚麼特別？">
+      </label>
+      <button class="btn btn-primary" type="submit">送出</button>
+    </form>
+  </main>
+  <script src="./assets/js/school-common.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/school-ask.js"></script>
+</body>
+</html>

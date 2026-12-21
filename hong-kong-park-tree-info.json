@@ -2,7 +2,11 @@
   "park": "香港公園",
   "aliases": {
     "三角葵": "三角椰子",
-    "洋紅風鈴木(紅花風鈴木)": "洋紅風鈴木"
+    "洋紅風鈴木(紅花風鈴木)": "洋紅風鈴木",
+    "細葉榕": "榕樹(細葉榕)",
+    "樟樹": "樟",
+    "黃槐": "黃槐決明(黃槐)",
+    "黃槐決明": "黃槐決明(黃槐)"
   },
   "species": [
     {
@@ -23,7 +27,20 @@
       "origin": "《香港植物誌》分布： S, E, C & SW China; Japan.",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=11527",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "三角椰子",
@@ -49,7 +66,20 @@
         "許多香港的公園都設有棕櫚園。三角椰子是一種很容易在公園找到的棕櫚樹種。",
         "根據國際自然保護聯盟（IUCN）2022年的數據，野生種群中，成熟的三角椰子數量僅剩餘999棵，更被評為「易危」。",
         "三角椰子對乾旱、炎熱和半蔭環境具高耐受性，但更偏愛全日照、濕潤的環境及沙質、排水良好的土壤。"
-      ]
+      ],
+      "english": "Triangle palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_128.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹（三角椰子）",
+          "verified_date": "2026-12-20"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "儘管三角椰子在世界各地作為觀賞樹種被廣泛種植，但野生三角椰子只分布在馬達加斯加。在當地，其葉片用來製作屋頂，其果實能生食，亦能加工成發酵飲品，種子則被收集到苗圃出售。 除了以上人為因素，其棲息地亦受到嚴重破壞，如為了種植煙草而焚燒該地，導致野生三角椰子數量急劇下降。可惜的是，根據國際自然保護聯盟（IUCN）2022年的數據，野生種群中，成熟的三角椰子數量僅剩餘999棵，更被評為「易危」。三角椰子是馬達加斯加當地動物的重要食物來源和庇護場所，其數量減少有機會危害當地的生物多樣性。"
+      }
     },
     {
       "chinese": "串錢柳",
@@ -74,7 +104,30 @@
         "本種是優良的園藝植物，生長迅速、適應性強、能控制土壤侵蝕，且稍耐蔭，除作為庭園植物及行道樹外，亦可栽植於緩衝帶、停車場及高速公路旁，或種作樹籬或屏障。但本種不耐寒，易受霜凍，需水量大，亦應栽植於排水良好的濕潤土壤，否則易受真菌Sphaeropsis tumefacens感染。",
         "其數個英文名中都含有「洗瓶刷(bottlebrush)」一詞，均形容其緊密排列的穗狀花序有如瓶子清潔刷。又因其枝條下垂，有如垂柳般，故具中文名「串錢柳」、英文名「懸垂洗瓶刷 (Weeping Bottlebrush, Drooping Bottlebrush)」。又原生境為河溪，屬河岸植物，故予以「小溪洗瓶刷 (Creek Bottlebrush)」之名。",
         "康文署賞花頁描述：花紅色，穗狀花序向下垂。花期一般3月–5月。"
-      ]
+      ],
+      "english": "Tall Bottle-brush",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_26.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3518",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "五月茶(五味子)",
@@ -94,7 +147,20 @@
       "origin": "《香港植物誌》分布： Hainan, Guangdong, Guangxi, Guizhou, Xizang, Jiangxi, Fujian; India, Indonesia, Malaysia, Myanmar, New Guinea, Queensland, Sri Lanka, Vietnam.生態： Thin forests.",
       "hongKong": "香港植物資料庫 locality 寫明 Common in Hong Kong。",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Chinese Laurel, Bignay Chinalaurel",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8137",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "亮葉猴耳環",
@@ -114,7 +180,20 @@
       "origin": "《香港植物誌》分布： Hainan, Guangdong, Guangxi, Yunnan, Sichuan, Zhejiang, Fujian, Taiwan; Vietnam, Laos, Cambodia, Thailand.生態： Thin forests.",
       "hongKong": "香港植物資料庫 locality 寫明 Common in Hong Kong。",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Chinese Apea Ear-ring",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9006",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "假柿木薑子(假柿樹)",
@@ -139,7 +218,25 @@
         "顧名思義，假柿木薑子形似柿樹。兩者的葉形狀及質地相近，且葉序均為互生，但假柿木薑子的葉有8至12對側脈，而柿樹的側脈較少，約5至7對。",
         "生於海拔1500米或以下向陽坡上的灌叢及疏林，在低海拔位置較為常見。假柿木薑子是香港的原生物種之一，亦是風水林常見的植物。 本種為紫膠蟲Kerria lacca (Kerr, 1782)的寄主之一。紫膠蟲是重要的昆蟲資源，所分泌的紫膠用作染料，可染木材、布料、紙品、藤竹織品等，亦可作為食品保鮮劑、防鏽劑、絕緣物料等。唯紫膠蟲對寄主有一定的侵害，削弱植株的健康，使其生長延緩、枝葉枯黃、感染真菌，甚至死亡。",
         "假柿木薑子的木材可供傢俱。其種仁含油量高達30%，可搾取作工業油。其葉作民間用藥，外敷有助治療關節脫臼。"
-      ]
+      ],
+      "english": "Persimmon-leaved Litsea",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_80.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4442",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "本種為紫膠蟲Kerria lacca (Kerr, 1782)的寄主之一。紫膠蟲是重要的昆蟲資源，所分泌的紫膠用作染料，可染木材、布料、紙品、藤竹織品等，亦可作為食品保鮮劑、防鏽劑、絕緣物料等。唯紫膠蟲對寄主有一定的侵害，削弱植株的健康，使其生長延緩、枝葉枯黃、感染真菌，甚至死亡。",
+        "birds": "",
+        "environment": "生於海拔1500米或以下向陽坡上的灌叢及疏林，在低海拔位置較為常見。假柿木薑子是香港的原生物種之一，亦是風水林常見的植物。本種為紫膠蟲Kerria lacca (Kerr, 1782)的寄主之一。紫膠蟲是重要的昆蟲資源，所分泌的紫膠用作染料，可染木材、布料、紙品、藤竹織品等，亦可作為食品保鮮劑、防鏽劑、絕緣物料等。唯紫膠蟲對寄主有一定的侵害，削弱植株的健康，使其生長延緩、枝葉枯黃、感染真菌，甚至死亡。"
+      }
     },
     {
       "chinese": "假檳榔",
@@ -163,7 +260,25 @@
         "澳洲東部。",
         "因樹型優美，富有熱帶風情，且佔地不多，為普及的行道樹和庭園植物。",
         "假檳榔與檳榔(Areca catechu L.)是兩種植物，為遠房親戚，被歸於不同的屬。或因兩者外形相近，故將本種稱之為「假檳榔」以作識別。檳榔的果在台灣是流行的嘴嚼食品，但已被證實為致癌物，可導致口腔及食道癌。假檳榔在香港較為常見。 假檳榔的種尾名alexandrae是以英國皇后、丹麥公主Alexandra Caroline Marie Charlotte Louise Julia命名，故中英文名裡的「亞力山大(Alexandra)」是指亞力山大皇后。 因樹態清雅，堪稱「棕櫚之王」，故有英文名 “King Palm (皇帝棕櫚)”。與之相對的「棕櫚之后」則為皇后葵 (Syagrus romanzoffiana (Cham.) Glassman)。"
-      ]
+      ],
+      "english": "Alexandra Palm, King Palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_9.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3652",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "南洋杉(花旗杉)",
@@ -188,7 +303,25 @@
         "屬名「Araucaria」意指位於智利的阿勞科省，該省正是首次發現智利南洋杉的地方。為紀念「澳洲兄弟」Allan and Richard Cunningham （音譯為艾倫．坎寧安及理查德．坎寧安）（1791-1839及1793-1835），種加詞則取自其姓氏「cunninghamii」。他們皆是邱園（英國皇家植物園）的傑出植物學家，同時因探索澳洲東部而聞名於世。",
         "柔軟，不太耐用，為滿足製作傢俱、模具及其他輕質建材等大量木材需求，澳洲大量砍伐南洋杉以取得其木材。值得注意的是，南洋杉植被在昆士蘭州的森林中於2008年擴展了26％，反觀野生南洋杉的數量因進化和人為壓力等因素而受到限制。因此迫切需要相關研究和保育工作以保育野生南洋衫的數量。",
         "與被子植物不同，裸子植物沒有迷人的花朵和果實。取而代之的是，孢子葉球包裹著配子，種子裸露，並沒有果皮包裹著。加上其擁有形態上難以區分的針葉，故要鑑別它們困難重重。 南洋杉科樹種擁有高大且垂直的樹身，故香港常引入該科樹種作觀賞樹種並廣泛種植。南洋杉、異葉南洋杉和柱狀南洋杉是香港主要引入的南洋杉科樹種。成熟的南洋杉科樹種葉片呈二形性。南洋杉的葉片多刺且鉤狀凸出，其他兩種的質感較柔和。"
-      ]
+      ],
+      "english": "Hoop Pine",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_105.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9340",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "可可樹",
@@ -208,7 +341,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "吉貝(美洲木棉)",
@@ -234,7 +374,25 @@
         "吉貝為危地馬拉和波多黎各的國樹。",
         "吉貝是一種快速生長的樹種，最大高度為30米，樹幹直徑為3米。廣闊的根系和板根有助於支撐樹木並吸取維持生長的養分。通常野生吉貝在樹冠層中尤為突出。由於此品種具標誌性的高度，故被古瑪雅人推崇為世界中心的聖樹，掌控宇宙，接天連地。 在香港，沿着維多利亞公園周邊種植的吉貝因其驚人的樹高和胸徑而被登記為古樹名木（OVT）。此品種的OVT (編號：LCSD WCH/29, https://ovt.greening.gov.hk/detail.aspx?id=3669&m=13) 為目前香港已知最大的吉貝，其胸徑為1360毫米，高度為 33.5米。",
         "吉貝的木材質輕柔韌，可加工成火柴和木屐。含絲狀棉毛的果實具強勁浮力和低吸水性，可用於製作枕頭、救生衣和床墊的填充物料。同時亦可提煉種子油來製造肥皂和生物柴油。 吉貝具令人眼前一亮的樹形和闊大樹冠，是一種具有遮蔭效果的主要行道樹種。"
-      ]
+      ],
+      "english": "Kapok Ceiba, Silk Cotton Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_116.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4524",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "類似於 Kigelia africana（吊燈樹），吉貝也是一種夜間開花的夜行性植物。夜間時繁花錦簇，同時會分泌高濃度的花蜜，以配合夜行性動物的活動習性。蝙蝠（例如犬蝠）是這品種的主要傳粉者。蝙蝠會在飛行過程中覓食花蜜，並傳播花粉。花朵會在白天閉合或掉落，晝行性動物只能採食黏附在花朵邊緣的花蜜，對授粉效能較小。"
+      }
     },
     {
       "chinese": "垂葉榕",
@@ -259,7 +417,25 @@
         "垂葉榕為常見的行道樹，能為行人提供樹蔭。栽培種「花葉垂葉榕 (Ficus benjamina L. ‘Varigata’)」在香港亦頗為常見，其葉片邊緣具黃白色斑塊。",
         "垂葉榕的「垂」字，其實是指下垂的小枝。因條枝下垂，故葉子也看似下垂。相反，英文名 「垂枝榕(Weeping Fig)」形容更為貼切，描繪出本種下垂的枝條。中文名「白榕」則是指樹皮灰白色。",
         "兩種榕樹均是香港常見的行道樹，而由於樹型「不相伯仲」，容易令普遍市民為之混淆。其實，它們最顯而易見的分別可見於葉子。垂葉榕的葉子有一段「尾尖」，而細葉榕的葉尖為鈍尖！"
-      ]
+      ],
+      "english": "Weeping Fig",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_16.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6897",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "大王椰子(王棕)",
@@ -284,7 +460,25 @@
         "因樹形優雅，頗具觀賞價值，又富有異國氣息，大王椰子是很受歡迎的行道樹。大王椰子亦常被群植於道路兩旁，一列排開，氣勢磅礡，景觀壯麗，是優良的園林造景植物。唯本種適應高溫濕熱的氣候，只能短暫忍耐低溫，因此主要栽培在熱帶地區。 因果實有油份，可作豬飼料；種子可作鴿飼料。",
         "因形態雄壯威武，在棕櫚樹家族中鶴立雞群，有如棕櫚的大王，故名「大王椰子」和「王棕」。",
         "王棕為古巴的國樹。"
-      ]
+      ],
+      "english": "Royal Palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_10.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9786",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "大琴葉榕",
@@ -304,7 +498,20 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=10840",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "大花紫薇(洋紫薇)",
@@ -328,7 +535,30 @@
         "東南亞地區，包括斯里蘭卡、印度、馬來西亞、越南及菲律賓。",
         "大花紫薇的花豔麗奪目，綻放時有花團錦簇之感，頗具觀賞價值。在仲夏，大花紫薇的盛放能為環境增添色彩。冬季落葉前葉片轉至深紅色，可作另類的「紅葉」觀賞。加上大花紫薇的樹幹筆直，佔地較少，是流行的行道樹及園林綠化的品種之一。 大花紫薇也為木材來源之一，可供製造家具、建材和船具。木質堅硬而抗腐，色調偏紅而帶光澤，其經濟價值可比媲美柚木。 此外，大花紫薇亦可入藥。作為中藥，其根和葉有斂瘡、解毒之效。",
         "康文署賞花頁描述：花品紅色，邊緣皺縮，花冠輻射對稱。花期一般5月–7月。"
-      ]
+      ],
+      "english": "Queen Crape Myrtle",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_5.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3429",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "大葉杜英",
@@ -348,7 +578,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "大葉榕(黃葛樹)",
@@ -373,7 +610,30 @@
         "黃葛樹是本地原生物種之一。據昆蟲學研究指，有多達7個科、11種榕小蜂能共生或寄生於黃葛樹的榕果，平均每個榕果內有50多隻榕小蜂，多則逾百。",
         "因樹冠寬廣，能為行人提供樹蔭，廣泛地種植路旁，是常見的行道樹之一。木材可供雕刻。有研究指出黃葛樹的葉可提取出天然的抗氧化劑。",
         "在四川重慶，當地人認為樹木名稱應該取「木」字旁，所以以方言中同音的「桷」字取代「葛」，稱為「黃桷樹」。此外，本種亦是重慶市的市樹。"
-      ]
+      ],
+      "english": "Big-leaved Fig",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_23.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3484",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://hkp.lcsd.gov.hk/tc/plants",
+          "reference": "康樂及文化事務署：香港公園植物／古樹名木",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "據昆蟲學研究指，有多達7個科、11種榕小蜂能共生或寄生於黃葛樹的榕果，平均每個榕果內有50多隻榕小蜂，多則逾百。",
+        "birds": "",
+        "environment": "黃葛樹是本地原生物種之一。據昆蟲學研究指，有多達7個科、11種榕小蜂能共生或寄生於黃葛樹的榕果，平均每個榕果內有50多隻榕小蜂，多則逾百。"
+      }
     },
     {
       "chinese": "小葉欖仁",
@@ -397,7 +657,25 @@
         "馬達加斯加。",
         "小葉欖仁的樹冠分層明顯，外觀整齊，是很受歡迎的綠化植物。 小葉欖仁的樹皮及木材含有單寧酸，可作染料，木材亦可作燃料。在馬達加斯加，小葉欖仁是造林的樹種。此外，有研究指出小葉欖仁具抗真菌的功效。",
         "小葉欖仁與之相對的是大葉欖仁(Terminalia catappa L.，即 欖仁樹)，其葉子比前者的大很多倍，外形十分容易區分。 錦葉欖仁(Terminalia mantaly 'Tricolour')為小葉欖仁的栽培種，變異在於葉緣有乳白至乳黃色的斑塊，葉面的綠色也較淡，嫩葉又帶粉紅色，故名「錦葉欖仁」及「三色小葉欖仁」。"
-      ]
+      ],
+      "english": "Terminalia, Umbrella Tree, Madagascar Almond",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_35.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9978",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "巴西橡膠樹",
@@ -417,7 +695,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "旅人蕉",
@@ -441,7 +726,25 @@
         "馬達加斯加，故其學名的種尾名為 “madagascariensis (馬達加斯加的)”。",
         "旅人蕉是香港常見的綠化植物，多種植於休憩公園內。熱帶地區亦多有栽種。其樹姿獨特，富有熱帶風情；葉有如芭蕉扇，也像古代皇帝出巡時護衛所持的的儀仗，植株整體的外型更像大型撥扇，可謂別樹一格。",
         "旅人蕉的葉鞘和佛焰苞能儲存雨水，能為在旅途中缺乏飲用水的人解決燃眉之急。旅人蕉並不是蕉或棕櫚，但其葉子既像蕉葉又像棕櫚，外型易與兩者混淆，故其中文名為「旅人蕉」及英文名為「旅人棕 (Traveller’s Palm)」。"
-      ]
+      ],
+      "english": "Traveller's Palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_34.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9824",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "木棉",
@@ -467,7 +770,40 @@
         "顧名思義，木棉是一種會結出「棉花」的樹。然而，常用作衣物原料的棉花實為錦葵科棉屬植物。木棉的花亦是廣東涼茶「五花茶」的材料之一。",
         "木棉通常都是開紅色花的，但亦有零星植株會開橙紅或黃色花。有科學研究證實紅花和黃花植株的木棉均為同一品種，花色不同僅為基因變異。",
         "康文署賞花頁描述：花冠肉質，多為紅色，亦有橙紅色或黃色。花期一般3月–4月。"
-      ]
+      ],
+      "english": "Tree Cotton, Red Kapok Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_13.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4526",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://hkp.lcsd.gov.hk/tc/plants",
+          "reference": "康樂及文化事務署：香港公園植物／古樹名木",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://hkp.lcsd.gov.hk/tc/facilities/aviary",
+          "reference": "康樂及文化事務署：香港公園尤德觀鳥園",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "木荷(荷樹)",
@@ -492,7 +828,25 @@
         "木荷不但是香港的原生物種，亦是防火林常見的植物之一。",
         "木荷是優良的防火林樹種，其革質的葉片含有高濃度的抑燃成份如水份、灰份及木質素等，能有效抗火。即使葉片燒焦，樹身亦不致死亡，能再長出新葉。而且木荷幼年生長迅速，樹冠濃密寬闊，易於郁閉成林，形成一道「牆壁」阻擋氣流，防止樹冠層的火勢漫延；同時有如一個「罩子」，促成冠層下濕潤、低溫且風速較弱的微氣候，從而阻隔地表的火勢漫延。 由於具毒性，木荷被應用在中醫藥中「以毒攻毒」。其根皮可攻毒、消腫，葉可解毒療瘡，主治臁瘡和無名腫毒等，然而僅供外用，使用前應先諮詢中醫師的意見。",
         "木荷的莖皮及根皮具有毒性，莖皮會引致皮膚過敏，應避免觸碰。"
-      ]
+      ],
+      "english": "Schima, Chinese Gugertree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_79.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=7705",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "木荷不但是香港的原生物種，亦是防火林常見的植物之一。"
+      }
     },
     {
       "chinese": "朴樹",
@@ -517,7 +871,25 @@
         "朴樹是香港常見的原生樹種，多見於路邊、疏林及山坡，亦是本地風水林的物種之一。朴樹亦是一些蝴蝶的寄主植物，例如黑脈蛺蝶、柱菲蛺蝶及芒蛺蝶。其果實亦是一些雀鳥的食物。",
         "朴樹的莖皮是紙張、人造綿及麻繩的原材料。 據聞鄉間的兒童會取朴樹的未成熟果實作為玩具子彈，即俗稱的「BB彈」，供射擊遊戲耍樂。 用作中草藥，朴樹的樹皮及根皮能袪風透疹、消食化滯，葉能清熱涼血、解毒，果實能清熱利咽。",
         "香港現時有3株朴樹被列為古樹名木，它們的胸徑均達1米或以上、高度達13米或以上、樹冠闊18米或以上，分別位於鯉魚門公園、九龍公園及香港中央圖書館，詳情可瀏覽以下網頁— https://ovt.greening.gov.hk/listtree.aspx?m=13&q=l&qt=3&species_id=213"
-      ]
+      ],
+      "english": "Chinese Hackberry",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_21.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=7326",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "朴樹亦是一些蝴蝶的寄主植物，例如黑脈蛺蝶、柱菲蛺蝶及芒蛺蝶。",
+        "birds": "其果實亦是一些雀鳥的食物。",
+        "environment": "朴樹是香港常見的原生樹種，多見於路邊、疏林及山坡，亦是本地風水林的物種之一。朴樹亦是一些蝴蝶的寄主植物，例如黑脈蛺蝶、柱菲蛺蝶及芒蛺蝶。其果實亦是一些雀鳥的食物。"
+      }
     },
     {
       "chinese": "杧果",
@@ -541,7 +913,25 @@
         "產自印度，因此學名的種尾名為「indica (印度的)」。孟加拉、馬來半島及印尼亦有分佈。",
         "杧果是著名的熱帶水果，是經濟作物之一。其果肉酸甜馥郁、味道獨特，食後齒頰留香，因此是頗受歡迎的水果。杧果的栽培品種甚多，中國南方各地均有種植不同的品種供應市場。 大家都知道杧果的果實可食用，但是否也知道杧果可以作為行道樹？杧果的樹幹畢直、樹冠球形，外型美觀之餘又能提供樹蔭，因此在中國華南地區被廣泛應用為行道樹。其中在廣州的華南植物園有一條「杧果路」，道路兩旁種滿杧果樹，蔚為壯觀。在香港，杧果亦是頗為常見的庭園植物。 另外，杧果的樹皮及葉可提取黃色染料。作為中藥，杧果的果實可益胃生津、止嘔止咳，果核健胃消食、化痰行氣。",
         "對杧果過敏者應避免接觸或食用杧果。此外，杧果的果蒂分泌物有輕微毒性，會令皮膚發炎、騷癢，甚至出現紅斑及水疱。食用杧果時應避免接觸果蒂。"
-      ]
+      ],
+      "english": "Mango",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_88.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3721",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "柱狀南洋杉",
@@ -567,7 +957,25 @@
         "本種老樹樹形窄柱形，故得名「柱狀南洋杉」；其學名中的種尾名「柱狀的(columnaris)」亦反映此特徵。英文名「庫克松 (Cook Pine)」乃紀念發現柱狀南洋杉的英國海軍上校詹姆士．庫克。",
         "柱狀南洋杉常被誤認為同屬近親異葉南洋杉Araucaria heterophylla (Salisb.) Franco，兩者的幼樹樹形幾不可分，老樹分冶稍明顯，異葉南洋杉的樹冠呈塔形，而柱狀南洋杉的為窄柱形。",
         "柱狀南洋杉有朝赤道傾斜的習性。在北半球，它向南傾斜；在南半球，它向北傾斜。緯度愈高，其傾斜輻度愈大。有科學研究顯示，多達九成被研究的個體均具此現象。然而，此生長習性機制未明，仍有待研究。"
-      ]
+      ],
+      "english": "Cook Pine",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_41.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=13227",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "棍棒椰子",
@@ -592,7 +1000,20 @@
         "酒瓶椰屬是個單系屬，囊括5個物種，而且都是馬斯克林群島的特有種。棍棒椰子因其出色外觀而在全球範圍內被廣泛培植。儘管酒瓶椰屬的數量在世界各地急劇增加，它們的野生種群數量卻受到嚴重威脅，例如野生的棍棒椰子目前僅存於羅德里格斯島。野生棍棒椰子於過去的150年間發生了翻天覆地巨變，從早期描述的羅德里格斯島遍布豐富的野生棍棒椰子(Balfour, 1879)，到現時野生棍棒椰子數量減少至剩餘19株(IUCN, 2021)。目前，棍棒椰子在國際自然保護聯盟（IUCN）瀕危物種紅色名錄中被評為極危物種。您可能感到疑惑，這些年來該島嶼和島上的棍棒椰子究竟經歷了甚麼災難性事件？ 時光倒流回到幾個世紀前，16世紀時阿拉伯和葡萄牙的水手首次登陸馬斯克林群島，很快便有不同開墾者接踵而至居住。開墾者登陸島嶼後，他們焚燒森林和砍伐木材以滿足對資源的需求，並引入野化動物，如山羊和兔子至島嶼。這些不速之客踐踏了島上的土地，並覓食了包括棍棒椰子葉在內的植物，無可避免地將酒瓶椰子(Hyophorbe lagenicaulis)推向了滅絕的邊緣。這如一個響鐘敲響了眾人對保育工作的覺悟。20世紀末，島上的山羊和兔子終被滅絕。這種短期的做法有效地復育了部分物種，例如酒瓶椰子(Hyophorbe lagenicaulis)，但是野生棍棒椰子的數量仍在下降。保育生物學家目前正鍥而不捨地在羅德里格斯島種植大量棍棒椰子以恢復其種群數量。我們冀望他們奮鬥的努力能夠將這悲慘現象轉化為成功保育的故事，流傳後世。",
         "屬名「Hyophorbe」是由「hyo」和「phorb」組成的希臘語混合字，分別意指「豬」和「飼料」，暗指棍棒椰子可用作飼料餵豬。為了紀念比利時園藝家——Ambroise Verschaffelt（音譯為安布魯瓦茲·維沙菲爾特）（1825-1886），他生前痴迷於比利時的棕櫚苗圃，故取其名並為此種加詞為「verschaffeltii」。因其樹幹粗壯如紡錘，故又俗稱為「Spindle Palm」。",
         "儘管棍棒椰子與酒瓶椰子具有相似的特徵，但可透過它們的樹身大小和樹幹外觀明確無誤地區分兩者。棍棒椰子較高，最高可達9米，而酒瓶椰子一般約高3米。此外，棍棒椰子的樹幹具明顯環狀葉痕，而酒瓶椰子的樹幹則具環狀葉痕及縱裂。"
-      ]
+      ],
+      "english": "Spindle Palm, Palmiste Marron",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_142.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "酒瓶椰屬是個單系屬，囊括5個物種，而且都是馬斯克林群島的特有種。棍棒椰子因其出色外觀而在全球範圍內被廣泛培植。儘管酒瓶椰屬的數量在世界各地急劇增加，它們的野生種群數量卻受到嚴重威脅，例如野生的棍棒椰子目前僅存於羅德里格斯島。野生棍棒椰子於過去的150年間發生了翻天覆地巨變，從早期描述的羅德里格斯島遍布豐富的野生棍棒椰子(Balfour, 1879)，到現時野生棍棒椰子數量減少至剩餘19株(IUCN, 2021)。目前，棍棒椰子在國際自然保護聯盟（IUCN）瀕危物種紅色名錄中被評為極危物種。您可能感到疑惑，這些年來該島嶼和島上的棍棒椰子究竟經歷了甚麼災難性事件？時光倒流回到幾個世紀前，16世紀時阿拉伯和葡萄牙的水手首次登陸馬斯克林群島，很快便有不同開墾者接踵而至居住。開墾者登陸島嶼後，他們焚燒森林和砍伐木材以滿足對資源的需求，並引入野化動物，如山羊和兔子至島嶼。這些不速之客踐踏了島上的土地，並覓食了包括棍棒椰子葉在內的植物，無可避免地將酒瓶椰子(Hyophorbe lagenicaulis)推向了滅絕的邊緣。這如一個響鐘敲響了眾人對保育工作的覺悟。20世紀末，島上的山羊和兔子終被滅絕。這種短期的做法有效地復育了部分物種，例如酒瓶椰子(Hyophorbe lagenicaulis)，但是野生棍棒椰子的數量仍在下降。保育生物學家目前正鍥而不捨地在羅德里格斯島種植大量棍棒椰子以恢復其種群數量。我們冀望他們奮鬥的努力能夠將這悲慘現象轉化為成功保育的故事，流傳後世。"
+      }
     },
     {
       "chinese": "楊桃",
@@ -618,7 +1039,25 @@
         "楊桃分布在灌木叢、路邊和花園。",
         "楊桃對陰暗具高耐受性，它偏好濕潤土壤。",
         "楊桃是一種聞名於世的果樹，在馬來西亞、泰國和中國等熱帶及亞熱帶地區廣泛種植。楊桃果實形狀獨特，味道酸甜可口，一試難忘，通常在沙拉和其他甜點中的擺盤裝飾獨佔一隅。 在中醫學中，楊桃果實有清熱、利尿、解毒作用。然而，過量攝入楊桃可對人類健康產生負面影響，例如引發噁心、失眠、打嗝甚至死亡。因此，少吃多滋味是維持健康的關鍵。"
-      ]
+      ],
+      "english": "Carambola",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_108.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8282",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "楊桃分布在灌木叢、路邊和花園。"
+      }
     },
     {
       "chinese": "楓香",
@@ -641,7 +1080,25 @@
       "funFacts": [
         "華中、華東、華南及華西。老撾、越南及南韓均有分佈。",
         "楓香的球狀果序是著名中藥材「路路通」，大小如乒乓球，表面具多小刺，脫落後果序露出坑洞，外形十分有趣。路路通能祛風活絡，利水通經，藥名正是指其通經絡之功效。此外，其樹脂亦能用作中藥，有祛風活血、解毒止痛、止血生肌之效。 楓香的木材質地稍硬，可製成傢俱及木箱。 大欖郊野公園的大棠楓香林，所種植的楓香正是此種。每年秋天紅葉高掛之時，吸引大量遊客到此處一睹其風采，是香港郊遊的熱門地點之一。但本種有別於楓樹，後者為槭樹科槭屬植物。 下次見到楓香的時候，不妨觀察一下其掌狀3裂的葉及「路路通」！"
-      ]
+      ],
+      "english": "Sweet Gum, Chinese Sweet Gum",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_40.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=5127",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "榕樹(細葉榕)",
@@ -666,7 +1123,30 @@
         "因其樹冠廣闊，在炎熱夏日時為人遮擋陽光，故被廣泛種植，作為行道樹並提供林蔭。",
         "榕樹的生命力極強，其氣根可鑽入不同介質的空隙生長，可能會破壞建築物的結構。此外，榕樹有機會受真菌「有害木層孔菌」(Phellinus noxius (Corner) G. Cunn.)感染，導致褐根病，危害樹木的健康和結構。",
         "香港種植榕樹的歷史悠久，現時共有223株榕樹被列為古樹名木，詳情可瀏覽以下網頁— https://ovt.greening.gov.hk/listtree.aspx?m=13&q=l&qt=3&species_id=368"
-      ]
+      ],
+      "english": "Chinese Banyan, Small-fruited Fig",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_4.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3055",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://hkp.lcsd.gov.hk/tc/plants",
+          "reference": "康樂及文化事務署：香港公園植物／古樹名木",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "榕樹與榕小蜂有著互利共生的關係。榕樹必需透過榕小蜂授粉結果，而榕果的癭花則為榕小蜂提供產卵的居所。",
+        "birds": "榕樹是香港的原生物種，亦是風水林的常見樹種之一，為本地雀鳥及其他生物提供食物及生境。",
+        "environment": "榕樹是香港的原生物種，亦是風水林的常見樹種之一，為本地雀鳥及其他生物提供食物及生境。榕樹的氣根到達地面後會木質化，長成新的「樹幹」支持樹冠。榕樹與榕小蜂有著互利共生的關係。榕樹必需透過榕小蜂授粉結果，而榕果的癭花則為榕小蜂提供產卵的居所。"
+      }
     },
     {
       "chinese": "構樹(殼木)",
@@ -691,7 +1171,25 @@
         "古時候，人們會以構樹的嫩葉餵飼鹿、牛和羊，故有「鹿仔樹」這個中文名稱。構樹的果實與桑樹的果實相似。由於構樹的葉片粗糙而呈厚紙質，故又稱「紙桑」。 屬名「Broussonetia」是為了紀念法國蒙彼利埃的自然學家皮埃爾．瑪麗．奧古斯特．布魯桑尼特（1761-1807），而種加詞「papyrifera」描述此品種的葉片及樹皮可用於製造紙張。",
         "我們會用「無處不在」來形容構樹。它像雜草一樣肆意生長，您可以不費吹灰之力地在道路、灌木叢或森林中找到它（大多為幼株）。 與其他雜草品種一樣，構樹擁有以下生存策略。首先，此品種生長速度極快。通常在2年內長到3-4米高。此外，構樹可以通過風傳播花粉，促進遠距離傳播。聚花果肉質，受許多鳥類和昆蟲的喜愛，這些動物亦促進遠距離傳播。加上構樹對惡劣環境，如乾旱、貧瘠土壤和氣候（從溫帶氣候到熱帶氣候）具高耐受性，故具高適應力的構樹，在許多國家被視為入侵物種。",
         "構樹因其豐富的經濟價值而被廣泛種植。首先，其樹皮可用於製造紙張。在日本，內皮是「和紙」的主要材料。中國棉紙主要是由結香樹皮、雁皮樹皮和構樹樹皮構成。其樹皮纖維較硬，可加工成繩索。木材質地輕巧，質地誘人，故常用作製作傢俱。由於其果實含有豐富的皂甙和維生素B，故被用作增強記憶力和緩解阿茲海默症的中藥材料。"
-      ]
+      ],
+      "english": "Paper Mulberry",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_112.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3039",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "聚花果肉質，受許多鳥類和昆蟲的喜愛，這些動物亦促進遠距離傳播。",
+        "birds": "聚花果肉質，受許多鳥類和昆蟲的喜愛，這些動物亦促進遠距離傳播。",
+        "environment": "我們會用「無處不在」來形容構樹。它像雜草一樣肆意生長，您可以不費吹灰之力地在道路、灌木叢或森林中找到它（大多為幼株）。與其他雜草品種一樣，構樹擁有以下生存策略。首先，此品種生長速度極快。通常在2年內長到3-4米高。此外，構樹可以通過風傳播花粉，促進遠距離傳播。聚花果肉質，受許多鳥類和昆蟲的喜愛，這些動物亦促進遠距離傳播。加上構樹對惡劣環境，如乾旱、貧瘠土壤和氣候（從溫帶氣候到熱帶氣候）具高耐受性，故具高適應力的構樹，在許多國家被視為入侵物種。"
+      }
     },
     {
       "chinese": "樟",
@@ -717,7 +1215,25 @@
         "全株所有部位均具樟腦氣味，是其辨認特徵之一。因樹冠廣闊、枝繁葉茂，是優良的觀賞樹。其揮發油可透過蒸餾提煉制成樟腦和樟油，作為民俗用藥、香精、驅蟲劑等。作為中藥，全株均可入藥，有鎮痛、止癢、強心、抑菌的作用。其木材可製成傢俱、雕像、船具等。",
         "在中國，36個城市以樟樹為作市樹，如南昌、長沙、無錫、蘇州、嘉興等。",
         "香港現時共有44株樟樹被列為古樹名木，其中位於大埔社山村的一株胸徑達3米，而沙頭角荔枝窩的一株估算有逾一百年的樹齡。詳情可瀏覽以下網頁— https://ovt.greening.gov.hk/listtree.aspx?m=13&q=l&qt=3&species_id=226"
-      ]
+      ],
+      "english": "Camphor Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_12.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8770",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "為香港本地原生物種，亦是風水林常見植物之一，為本地蝴蝶及雀鳥提供棲息地及食物。",
+        "birds": "為香港本地原生物種，亦是風水林常見植物之一，為本地蝴蝶及雀鳥提供棲息地及食物。",
+        "environment": "為香港本地原生物種，亦是風水林常見植物之一，為本地蝴蝶及雀鳥提供棲息地及食物。"
+      }
     },
     {
       "chinese": "樹頭菜(魚木)",
@@ -742,7 +1258,30 @@
         "樹頭菜在2月至4月期間開花，花繁葉茂、遍佈枝頭，十分壯麗，頗具觀賞價值，故常作為行道樹。 根據《中國植物誌》記錄，在雲南的石屏和建水，當地人會取其嫩葉用鹽腌漬，作為糧食，因而名之「樹頭菜」。其木材可供製作盤器、樂器、模型等。果皮可作染料。 作為中藥，葉莖可清熱解毒、健胃。根和樹皮可止痛、祛濕活絡。",
         "中文名「樹頭菜」由來如上所描述。英文名「蜘蛛樹 (Spider Tree)」 是指其花雄蕊甚多，紫紅色且纖幼細長，伸出花冠外，有如樹上長出一隻隻「蜘蛛」。",
         "康文署賞花頁描述：花瓣白色或奶黃色。花期一般3月–5月。"
-      ]
+      ],
+      "english": "Spider Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_19.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4563",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "毛葉桉",
@@ -768,7 +1307,25 @@
         "毛葉桉的種子主要依靠重力和蜜蜂傳播。當果實成熟時，大部分種子可以從果瓣開口中掉落在附近的地面上。雖然重力是一種較省力的傳播方式，但限制了種子分散在一定範圍內，故加劇種內競爭。 在「物競天擇，適者生存」的壓力下，毛葉桉與蜜蜂抱持著互利共生的關係。毛葉桉的果實會在每個果瓣邊緣分泌黏性樹脂，這有機會黏緊部分種子，以致種子未能按重力掉下。樹脂對蜜蜂具高度吸引力。蜜蜂會利用樹脂築巢，過程中有機會將含樹脂的種子運送到巢中。由於蜜蜂會把種子遠距傳播，若能把種子帶到陽光充足的地方，便能提高種子存活率。",
         "毛葉桉生長迅速，對乾旱、高溫、寒冷、風和貧瘠土壤具高耐受性。",
         "毛葉桉的葉片具藥效，可治療由細菌感染引起的喉嚨痛和呼吸困難；葉片萃取物還可治療肺病。由於毛葉桉擁有高大和健壯的樹幹，許多城市的防風林皆會種植此品種，如美國的佛羅里達州。"
-      ]
+      ],
+      "english": "Cadaga",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_123.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6922",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "毛葉桉的種子主要依靠重力和蜜蜂傳播。在「物競天擇，適者生存」的壓力下，毛葉桉與蜜蜂抱持著互利共生的關係。樹脂對蜜蜂具高度吸引力。蜜蜂會利用樹脂築巢，過程中有機會將含樹脂的種子運送到巢中。由於蜜蜂會把種子遠距傳播，若能把種子帶到陽光充足的地方，便能提高種子存活率。",
+        "birds": "",
+        "environment": "毛葉桉的種子主要依靠重力和蜜蜂傳播。當果實成熟時，大部分種子可以從果瓣開口中掉落在附近的地面上。雖然重力是一種較省力的傳播方式，但限制了種子分散在一定範圍內，故加劇種內競爭。在「物競天擇，適者生存」的壓力下，毛葉桉與蜜蜂抱持著互利共生的關係。毛葉桉的果實會在每個果瓣邊緣分泌黏性樹脂，這有機會黏緊部分種子，以致種子未能按重力掉下。樹脂對蜜蜂具高度吸引力。蜜蜂會利用樹脂築巢，過程中有機會將含樹脂的種子運送到巢中。由於蜜蜂會把種子遠距傳播，若能把種子帶到陽光充足的地方，便能提高種子存活率。"
+      }
     },
     {
       "chinese": "水杉",
@@ -788,7 +1345,20 @@
       "origin": "《香港植物誌》分布： Widely cultivated in China. Native to E Sichuan & NW Hubei.",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Dawn Redwood, Shui-Sha",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9366",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "水松",
@@ -808,7 +1378,20 @@
       "origin": "《香港植物誌》分布： Guangdong, Guangxi, Yunnan, Sichuan, Jiangxi, Fujian; N Vietnam.",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Water Pine",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9365",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "水石榕",
@@ -833,7 +1416,30 @@
         "水石榕的原生境為河溪兩旁，喜歡溫暖濕潤的環境，但不耐積水，在乾旱的環境生長不良。",
         "水石榕是熱門的園藝植物之一，常用於園林造景，特別植於水體旁邊，能更切合其生長條件。水石榕樹姿優雅，樹冠分層有序。花如降落傘般懸垂於枝條上，白花綠葉相映成趣。葉片落葉前轉成紅葉，構成「萬綠叢中一點紅」的景緻，臨水倒影更是優雅，故水石榕是優良的園林造景植物。 有科學研究顯示水石榕在污水中有一定的適應及抗逆能力，並能去除水體中部分的污染物，例如氮和磷，有助恢復水體生態、舒緩園林水體富養化的問題。",
         "康文署賞花頁描述：花白色，下垂，花瓣末端撕裂，呈羽毛狀。花期一般6月–7月。"
-      ]
+      ],
+      "english": "Hainan Elaeocarpus",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_49.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=7759",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "水石榕的原生境為河溪兩旁，喜歡溫暖濕潤的環境，但不耐積水，在乾旱的環境生長不良。"
+      }
     },
     {
       "chinese": "水黃皮",
@@ -859,7 +1465,30 @@
         "水黃皮的根系深，抗風力強，且抗旱耐鹽，對土壤的要求不高，故為沿岸地區護堤及防風的樹種。 水黃皮的花朵鮮豔奪目、奼紫嫣紅，且樹形優美，其樹冠傘形、葉片墨綠油亮，頗具觀賞價值，故水黃皮現時亦被作為行道樹及綠化的品種。",
         "水黃皮的葉片跟果樹「黃皮」的葉相似，又生於水邊，故得名「水黃皮」。 用作中藥，其種子有祛風除濕、解毒殺蟲的功效，中藥名為「水流豆」，因其豆莢隨水漂流以傳播種子。 因水黃皮的葉為羽狀複葉，故學名種尾名為「pinnata (羽狀複葉的)」。",
         "康文署賞花頁描述：花白色至粉紅色，頂端花瓣邊緣內捲。花期一般5月–6月。"
-      ]
+      ],
+      "english": "Wild Bean",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_66.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6495",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "水黃皮的原生境為岸邊、溪邊、塘邊，以及海邊潮汐所能達之處。在香港，水黃皮是常見的原生植物，在沿岸位置可見。"
+      }
     },
     {
       "chinese": "池杉",
@@ -879,7 +1508,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "洋紅風鈴木",
@@ -905,7 +1541,20 @@
         "洋紅風鈴木的花朵呈玫紅色，故種加詞為「 rosea」（中文意譯為薔薇）。",
         "洋紅風鈴木與紫花風鈴木屬於同屬，兩者的形態十分相似。毛被是辨認兩者的關鍵特徵。紫花風鈴木的葉脈和花萼和花冠外面通常被柔毛，洋紅風鈴木的葉脈和花萼和花冠外面則具鱗片。",
         "春天來臨時，洋紅風鈴木的枝條掛滿一朵朵粉嫩的花朵盛放。"
-      ]
+      ],
+      "english": "Rosy Trumpet Tree, Pink Tecoma",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_175.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹（洋紅風鈴木）",
+          "verified_date": "2026-12-20"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "洋紫荊",
@@ -931,7 +1580,35 @@
         "香港的市民對洋紫荊一定不會陌生，因為它是香港的市花，亦是香港特別行政區區旗及區徽上圖案的花。",
         "學名中的種尾名 “blakeana” 是紀念香港第12任港督卜力(Sir Henry Arthur Blake)伉儷，以表彰他們在植物學研究及對香港植物公園（即現時的香港動植物公園）的貢獻。洋紫荊於1908年被當時的植物及林務部監督鄧恩（S.T. Dunn）判定為新物種，予以命名。。",
         "根據現代分子生物學研究顯示，洋紫荊是雜交種，母本植物為紅花羊蹄甲，父本植物為宮粉羊蹄甲。"
-      ]
+      ],
+      "english": "Hong Kong Orchid Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_7.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8328",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/special-topics/hong-kong-plants/hong-kong-plants-detail/index-id-2.html",
+          "reference": "香港植物標本室：香港市花洋紫荊的故事",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "海杧果",
@@ -957,7 +1634,25 @@
         "大多數夾竹桃科的植物皆含有汁液。汁液具劇毒且種類繁多。海杧果的汁液含豐富強心甙，此汁液分佈在整棵植株，尤其在果實及種子。意外攝取會導致嘔吐、胃痛、四肢麻木，甚至死亡。由於其果實與杧果相似，在中國、斯里蘭卡和印度常有誤食海杧果中毒的報導。",
         "海杧果雖然有毒，但它的種仁/籽仁可加工成中藥——牛心茄。種仁/籽仁含有強心作用，通常外用或與其他藥物共同服用。",
         "野生海杧果分佈於海岸線，靠海水散播果實。果實內層含豐富木質纖維，使其更容易在海上漂浮，漂流時間更長。"
-      ]
+      ],
+      "english": "Cerbera, Sea Mango",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_117.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4069",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "野生海杧果分佈於海岸線，靠海水散播果實。果實內層含豐富木質纖維，使其更容易在海上漂浮，漂流時間更長。"
+      }
     },
     {
       "chinese": "深山含笑(莫氏含笑)",
@@ -977,7 +1672,20 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Maud's Michelia",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3439",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "潺槁樹",
@@ -1002,7 +1710,30 @@
         "第一次看到它名字，你可能不知「潺槁」怎麼唸；但當想到「滑潺潺」這個形容詞，便大概知道這兩個字的讀音。它們在廣東話的發音為「saan4 gou2 (僝稿)」。因為這種樹的汁液「滑潺潺」，質感如膠水般，故名為「潺槁樹」和「膠樟」。本種為木薑子屬的植物，因此又名「潺槁木薑子」。其學名中的種尾名「glutinosa」有「黏稠的」的意思，正是形容此特徵。有趣的是這種像膠水的汁液可用作粘合劑，是天然的膠水！",
         "潺槁樹的木材黃褐色、堅硬耐腐，可製造傢俱。其種仁含油量高，可製成肥皂及硬化油。用作中藥，潺槁樹的葉、樹皮及根有消腫止痛的功效，均可治療跌打損傷。",
         "潺槁樹是香港常見的原生植物，多生於林邊、溪邊及灌叢中。潺槁樹亦是青鳳蝶、斑鳳蝶及白帶螯蛺蝶的寄主植物。"
-      ]
+      ],
+      "english": "Pond Spice",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_91.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4439",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://hkp.lcsd.gov.hk/tc/facilities/aviary",
+          "reference": "康樂及文化事務署：香港公園尤德觀鳥園",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "潺槁樹亦是青鳳蝶、斑鳳蝶及白帶螯蛺蝶的寄主植物。",
+        "birds": "",
+        "environment": "潺槁樹是香港常見的原生植物，多生於林邊、溪邊及灌叢中。潺槁樹亦是青鳳蝶、斑鳳蝶及白帶螯蛺蝶的寄主植物。"
+      }
     },
     {
       "chinese": "火焰樹",
@@ -1028,7 +1759,30 @@
         "本種生長迅速，樹形優雅，花朵色澤鮮豔奪目，且花期頗長，常應用於市區綠化及庭園設計。",
         "火焰樹有一定的入侵性，目前已入侵夏威夷、斐濟、庫克群島等地，已被列為「世界百大入侵種」之一。",
         "康文署賞花頁描述：花橙紅色，邊緣橙黃色。花期一般1月–5月。"
-      ]
+      ],
+      "english": "African Tulip Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_15.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4521",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "火焰樹有一定的入侵性，目前已入侵夏威夷、斐濟、庫克群島等地，已被列為「世界百大入侵種」之一。"
+      }
     },
     {
       "chinese": "灰木蓮",
@@ -1048,7 +1802,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "白千層",
@@ -1070,7 +1831,25 @@
       "culture": "",
       "funFacts": [
         "康文署賞花頁描述：花白色，形狀如瓶子清潔刷。花期一般3月–5月，9月–11月。"
-      ]
+      ],
+      "english": "Paper-bark Tree, Cajeput-tree",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3069",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "白桂木",
@@ -1096,7 +1875,25 @@
         "白桂木在弱酸性沙質土壤中生長良好，偏好全日照至半陰暗環境。",
         "常生於160-1630米的低海拔地區及常綠闊葉林中，亦常生於丘陵及風水林中。",
         "白桂木的樹幹可作木材用於製作家具。從白桂木流出的乳汁可提煉出硬性膠。其果實可鮮食。"
-      ]
+      ],
+      "english": "Silver-back Artocarpus, Sweet Artocarpus",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_184.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9207",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "常生於160-1630米的低海拔地區及常綠闊葉林中，亦常生於丘陵及風水林中。"
+      }
     },
     {
       "chinese": "白蘭",
@@ -1121,7 +1918,25 @@
         "當提及白蘭花，大家便會想起其獨特而濃烈的香氣，也會想起在街上長者們售賣的一袋袋便宜的白蘭花。這些白蘭花都是花農熬夜採摘的，否則花蕾綻放，其香氣便會消散減退。 白蘭花在香料界具高級地位。其葉及花可分別提煉成白蘭葉油、白蘭花浸膏，是香精、香水的優質原料。 此外，花可作為中藥，能行氣化濕、止咳。",
         "白蘭是雜交種。因較少結果，一般都是透過人工繁殖如嫁接和壓條大量栽培。然而，其身世一直成疑，學術界普遍認為白蘭為黃蘭(Michelia champaca L.)及木蘭屬植物 Magnolia montana (Blume) Figlar的雜交種。",
         "香港動植物公園的一株白蘭樹冠廣達22米，高達32米，胸徑達1.2米，已被列入古樹名木冊 (LCSD CW/43, https://ovt.greening.gov.hk/detail.aspx?id=471&m=14)。"
-      ]
+      ],
+      "english": "White Jade Orchid Tree, White Champak",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_29.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3433",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "皇后葵(金山葵)",
@@ -1145,7 +1960,25 @@
         "產自巴西，現廣泛栽種於熱帶及亞熱帶地區，包括澳洲及中國南部。",
         "皇后葵適應力強，耐旱耐寒，能抵受海邊的生長條件，在半陰環境仍能生長，為棕櫚家族中生命力頗強的一員；且樹型優美，高大挺拔，與大王椰子相比有「巾幗不讓鬚眉」之感；葉簇生於稍為凌亂的莖冠之上，有如皇后之冠冕，故被封為「皇后葵」。皇后葵於排水良好、肥沃濕潤的土壤生長較佳。",
         "為庭園綠化及行道樹之樹種。果實可食用，《廣東植物誌》有記載指其胚乳「味似椰肉，味略淡」。"
-      ]
+      ],
+      "english": "Queen Palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_53.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=3178",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "盾柱木(雙翼豆)",
@@ -1170,7 +2003,25 @@
         "因其豆莢兩邊開口均具翅，故名「雙翼豆」；其花柱的柱頭呈盾狀，因而稱之為「盾柱木」。豆莢成熟時不開裂，緊緊閉合，得名「閉筴木」。 盾柱木的葉形跟同為蘇木科的鳳凰木頗為相似，花期時花團錦簇，樹冠猶如陷入一片黃色烈焰，故具英文名「黃花鳳凰木 (Yellow Poinciana)」及「黃燄木 (Yellow Flame Tree)」。",
         "盾柱木適應力強，生長迅速，耐潮濕；但不耐霜凍，在乾燥及淺層土壤上生長不良。",
         "花朵鮮明豔麗，有如「火樹銀花」，落葉時紅褐色的豆莢顯然易見，在熱帶地區多培植為觀賞植物及行道樹。其樹皮為黃色染料之原料。"
-      ]
+      ],
+      "english": "Yellow Poinciana",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_51.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4544",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "石栗",
@@ -1194,7 +2045,30 @@
         "產中國南部省份，以及亞洲熱帶及亞熱帶地區。",
         "中文名「石栗」，指其種子形狀有如栗子，但種皮堅硬，有如石頭一般。 石栗的種子含有大量可燃燒的油分，點燃種子可作蠟燭之用，故具英文名「蠟燭堅果樹 (Candlenut Tree)」。",
         "印尼著名醬料「Kemiri」及夏威夷的「Inamona」便是由石栗的種子製成，但不能大量進食，多吃可引致腹瀉及嘔吐。此外，成熟種子可用作中藥，為瀉下藥。 石栗亦是工業油、生物燃料和橡膠的原料之一。 石栗的樹冠濃密，樹形挺拔健壯。其剛出的新葉灰白色，能為市區環境增添色彩。因此石栗是行道樹常見的品種之一。"
-      ]
+      ],
+      "english": "Candlenut Tree, Common Aleurites",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_6.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8135",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://hkp.lcsd.gov.hk/tc/facilities/aviary",
+          "reference": "康樂及文化事務署：香港公園尤德觀鳥園",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "竹柏",
@@ -1218,7 +2092,25 @@
         "華南、華中、華東。日本亦有分佈。",
         "「竹柏」包含了兩類植物的名字：竹和柏，它的葉子具平行細脈而無中脈，頗似竹葉，而樹冠圓錐形，又像柏樹。那麼到底竹柏是那一類植物呢？其實兩類也不是。竹柏是裸子植物，沒有花和果實，屬於羅漢松科竹柏屬的植物，整體來說跟同為裸子植物的柏樹親緣關係比較接近。",
         "竹柏的應用廣泛。竹柏枝繁葉茂、畢直圓滿，且種子球狀又被白霜，趣緻可愛，多作觀賞及行道樹種。其種仁含油量高，可搾油供食用或工業用；作為食用油味略苦，可以沸水法脫苦。木材紋理通直、結構細密、硬度適中，易於加工且耐用，可作建材、傢俱、工藝及器皿。竹柏亦是藥用植物，有抗炎、抗氧化、抗腫瘤、抗病毒等藥理作用，亦被用作民族藥使用，如瑤藥。用作中藥，有祛風除濕、止血接骨等功能。"
-      ]
+      ],
+      "english": "Nagi, Japanese Podocarpus",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_46.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9334",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "竹節樹",
@@ -1238,7 +2130,20 @@
       "origin": "《香港植物誌》分布： Hainan, Guangdong, Guangxi, Yunnan, Fujian; SE Asia, N Australia, Madagascar, Pacific Islands.",
       "hongKong": "香港植物資料庫 locality 寫明 Common in Hong Kong。",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "India Carallia",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6365",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "糖膠樹(黑板樹)",
@@ -1262,7 +2167,25 @@
         "雲南南部、廣西南部及西部。亞洲及澳洲熱帶地區亦有分佈。",
         "本種有數個有趣的名字。因其乳汁可以製成香口膠，故稱之為「糖膠樹」。本種的木材在亞洲被製成黑板供教學使用，因而名曰「黑板樹」；學名中種尾名「scholaris」，則具「學校的」的含義。「麵條樹」則比擬其線狀、灰白色且下垂的蓇葖果，像一束束麵條高掛樹上。",
         "糖膠樹的頂端生長優勢頗強，塑造出挺直雄偉之姿，樹態優雅，仿如人的剛正不阿、勁節高風，在眾多市區樹種中獨占鼇頭、鶴立雞群，常被栽種成行道樹及庭園植物。 糖膠樹亦是各地的民族藥物，包括印度、菲律賓、柬埔寨、巴布亞新畿內亞、印尼、馬來西亞、越南及緬甸。在印度，糖膠樹被用作治療瘧疾、黃疸、胃腸道疾病及癌症。有科學研究顯示糖膠樹有抗腫瘤、抗炎、抗菌、避孕等的藥理功能。"
-      ]
+      ],
+      "english": "Devil Tree, Common Alstonia",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_54.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6754",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "紅花木蓮",
@@ -1282,7 +2205,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "紅花羊蹄甲",
@@ -1306,7 +2236,25 @@
         "中國南部。中南半島、印度、斯里蘭卡亦有分佈。",
         "紅花羊蹄甲全株都有藥用價值，是各地的傳統民族用藥，包括中國、印度、斯里蘭卡、馬來西亞及巴基斯坦。近年陸續有科學研究指出紅花羊蹄甲的葉具消炎、止痛、抗氧化、促進傷口癒合等藥理功效。但根皮具劇毒，應避免攝入。",
         "紅花羊蹄甲是香港市花洋紫荊的母本植物。紅花羊蹄甲、洋紫荊和宮粉羊蹄甲看似相近，但其實很易分辨。紅花羊蹄甲的葉裂頂端通常較尖，而另外兩種較圓；紅花羊蹄甲的花瓣較「修長」且不具條紋，而另外兩種花瓣較闊、具條紋。紅花羊蹄甲在10月至12月期間開花，而宮粉羊蹄甲的花期在3月，洋紫荊則在11月至3月開花。"
-      ]
+      ],
+      "english": "Purple Camel's Foot",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_36.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8335",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "絲木棉(美人樹)",
@@ -1332,7 +2280,30 @@
         "絲木棉生長迅速，對鹽鹼、乾旱和風具有高耐受性。",
         "絲木棉是一種令人眼前一亮的觀賞樹種，其花色艷麗，可印上一道道絕美的山水畫卷。此外，它的綿花還可用作枕頭、靠墊和背心的填充物。",
         "木棉、吉貝和絲木棉皆屬於木棉科，它們是香港市區常見樹種，但如果缺少深入觀察，便會很容易將三者混淆。要清楚分辨三者，可從樹幹、葉片、花朵及果實入手。 雖然三者的樹幹皆帶有圓錐狀的刺，但吉貝上的刺更為明顯，而絲木棉的樹幹基部更為腫脹。 在三者當中，木棉的葉最大而且葉緣全緣；吉貝葉的大小僅次於木棉，並具小鋸齒；而絲木棉的葉最為細小，葉緣具鋸齒。 木棉的花朵紅艷；吉貝的花朵為黃白色；而絲木棉則為粉色具深色條紋。 三者的果實皆為蒴果，但吉貝的果實向上漸狹。"
-      ]
+      ],
+      "english": "Silk floss tree, Floss silk tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_118.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9961",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "其嬌艷欲滴的花朵能吸引蝴蝶幫忙授粉。",
+        "birds": "",
+        "environment": "絲木棉獨有的生長特徵能作為一種優秀的生態教學材料。經進化後，絲木棉的樹幹發展出帶有圓錐形的刺，能夠避免動物攀上樹冠咬爛葉子。此外，絲木棉凸起的樹幹能儲存水分，以適應原生乾燥的環境。其嬌艷欲滴的花朵能吸引蝴蝶幫忙授粉。當果實成熟時，被絲絨包裹的種子透過風傳播至他方。"
+      }
     },
     {
       "chinese": "繡球樹",
@@ -1354,7 +2325,20 @@
       "culture": "",
       "funFacts": [
         "康文署賞花頁描述：花瓣呈胭脂紅色，垂掛葉叢上。花期一般3月–4月。"
-      ]
+      ],
+      "english": "",
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "羅漢松",
@@ -1380,7 +2364,25 @@
         "香港原生的羅漢松群落主要分佈在東岸的山坡。然而，它們的野生群落一直受到威脅，以往有不少非法砍伐羅漢松的案例，這與一句俗語：「家有羅漢松，一世唔洗窮」不無關係。我們不但要好好保護本地的羅漢松，更不得非法砍伐它們！",
         "羅漢松的栽培歷史悠久，因其枝條柔軟，容易塑型，多栽種成盆景及盆栽，亦是常見的庭園觀賞樹種。",
         "羅漢松是日本千葉縣的官方縣樹。"
-      ]
+      ],
+      "english": "Buddhist Pine, Kusamaki",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_64.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9338",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "荔枝",
@@ -1405,7 +2407,25 @@
         "荔枝可加工成荔枝乾及荔枝酒。荔枝的木材亦適合製作傢俱。",
         "荔枝因連枝採摘，故名為「離枝」。從東漢開始，該物種被稱為「荔枝」。",
         "荔枝是中國著名的果樹品種，幾千年來今帝王們為之著迷。荔枝的歷史可追溯至漢朝。漢武帝征服廣東後，將荔枝等亞熱帶、熱帶水果引進上林苑的扶荔宮，作為世界上熱帶植物園的雛型。可惜，果樹無法適應當地氣候而死亡。但是漢武帝並無因此而放棄，反而萌生利用快馬從中國南方運來荔枝，以保持荔枝的新鮮度的想法。 荔枝容易變質。白居易曾曰：「若離本枝，一日而色變，二日而香變，三日而味變，四五日外。」，意為保存荔枝之路困難重重。在唐代，楊貴妃鐘愛荔枝，唐玄宗為博美人一笑，命下人快馬加鞭將新鮮荔枝送達皇宮。"
-      ]
+      ],
+      "english": "Lychee",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_147.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=2870",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "菲島福木",
@@ -1430,7 +2450,25 @@
         "菲島福木為沿岸植物，生於沿岸疏林。 捲葉蛾科的飛蛾Heleanna fukugi Nasu, 1999 之幼蟲以菲島福木的葉為食物。琉球狐蝠Pteropus dasymallus (Temminck, 1825) 亦會食用其果實。",
         "菲島福木具深而廣的直根系，抗風耐鹽，在琉球群島及中國均用作防風林樹種，以抵擋颱風及怒潮侵襲。 菲島福木在琉球群島有近三百年的栽培歷史，當地人因應風水概念種植成林帶及樹叢。本種的葉厚革質，不易燃燒，故用作防火林。此外，其樹皮為黃色染料，可染布帛，如沖繩的紅型。 近年有科學研究發現菲島福木具有抗癌、消炎及殺菌等的藥理功能。 本種樹冠呈圓錐形，葉片終年翠綠，外型美觀，近年在香港廣泛栽種成綠化及行道樹。",
         "本種的日文名「Fukugi」有「快樂之樹」的意思，祈求人與自然和諧相處，福木為「Fukugi」之中文意譯；因本種亦產於菲律賓，而得名「菲島福木」。"
-      ]
+      ],
+      "english": "Common Garcinia",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_68.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8444",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "捲葉蛾科的飛蛾Heleanna fukugi Nasu, 1999 之幼蟲以菲島福木的葉為食物。",
+        "birds": "",
+        "environment": "菲島福木為沿岸植物，生於沿岸疏林。捲葉蛾科的飛蛾Heleanna fukugi Nasu, 1999 之幼蟲以菲島福木的葉為食物。琉球狐蝠Pteropus dasymallus (Temminck, 1825) 亦會食用其果實。"
+      }
     },
     {
       "chinese": "落羽杉",
@@ -1456,7 +2494,25 @@
         "落羽杉對乾旱、水淹和陰暗環境具高適應能力，但偏好生長於全日照和酸性土壤。",
         "落羽杉的木材具有高度防腐性，故被廣泛用作建築物料、傢俱原料和船隻建造，而樹脂則具有藥用價值。鑑於其引人入勝的樹型和葉片顏色，故目前此樹種在公園和花園中被廣泛種植。",
         "種加詞「distichum」意謂其葉在一年生小枝上漂亮地排成2列。在冬季落葉時，它的葉片隨風散落，猶如羽毛在風中起舞，故又名落羽杉 。"
-      ]
+      ],
+      "english": "Bald Cypress, Deciduous Cypress",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_176.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9369",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "根系需要氧氣進行有氧呼吸，當氧氣不足時，會出現根部腐爛的情況。那麼，為何落羽杉能在沼澤中存活。物競天擇下，落羽杉進化出「呼吸根」來協助自身在無氧環境中生存。由於呼吸根高度約乎人類膝蓋，故別名為膝根。落羽杉的根系被泥土覆蓋，而膝根則裸露在泥面上。落羽杉的木材輕盈且多孔，使氧氣能夠擴散到韌皮部並為根部疏氣。膝根總是暴露在植株樹幹附近，為了紓緩水中氧氣不足的問題，常被水淹沒根部的落羽杉會發展出更多膝根，以吸取更多氧氣，而生長在較乾燥環境中的落羽杉甚少或沒有發展膝根。"
+      }
     },
     {
       "chinese": "蒲桃",
@@ -1480,7 +2536,25 @@
         "蒲桃在東南亞及中國南部有悠久的栽培歷史。然而，其「身世」未明，《中國植物誌》英文版(Flora of China)載曰：「來源不詳，大概來自馬來西亞西部及東南亞地區……在熱帶地區多栽培作果樹，故它們實際上未必為野生植物」。《深圳植物誌》亦有記載「可能原產於亞洲東南部和馬來西亞西部」。",
         "蒲桃的果實是可食用的水果。但是，這種蒲桃卻跟在香港街市同稱為「蒲桃」的蓮霧﹙即 洋蒲桃 Syzygium samarangense(Blume) Merr. & L. M. Perry﹚為不同的植物。蒲桃的果實是黃綠色的球狀體，或中空，搖晃時種子碰撞發出清脆的聲音，唯可食的果肉甚少。相反，蓮霧的果實為洋梨狀或陀螺狀，果肉奶白色且多汁，常無核，果皮紫紅色者較常見，但市場上亦有售綠色的品種。",
         "蒲桃雖為外來物種，但已在本地歸化，常見於風水林及村邊。蒲桃亦為本地動物提供食物及棲身之處，有利城市林木的生物多樣性。然而，蒲桃為非洲南部、澳大利亞和太平洋一些島嶼的入侵物種，不利當地原生的植物群落。"
-      ]
+      ],
+      "english": "Rose Apple",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_52.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=7068",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "蒲桃雖為外來物種，但已在本地歸化，常見於風水林及村邊。蒲桃亦為本地動物提供食物及棲身之處，有利城市林木的生物多樣性。然而，蒲桃為非洲南部、澳大利亞和太平洋一些島嶼的入侵物種，不利當地原生的植物群落。"
+      }
     },
     {
       "chinese": "蒲葵",
@@ -1506,7 +2580,25 @@
         "蒲葵為短吻果蝠(Cynopterus sphinx (Vahl, 1797))的棲息地，在蒲葵葉下常見到短吻果蝠在休息。",
         "蒲葵的葉用途廣泛，不但可用來製作蒲葵扇、蒲葵帽、掃帚，更可製成蓑衣(舊時的雨衣)。葉的纖維更可製成牙籤。種子及葉可用作中藥，有活血化瘀、收斂止血的功效。 蒲葵終年常綠、「樹冠」傘形，適應高溫潮濕的氣候，又能耐蔭抗風，因此在熱帶及亞熱帶地區是常見的觀賞植物及行道樹。",
         "英文名「中國扇子棕櫚(Chinese Fan-palm)」就是說明其葉片能製成蒲葵扇的功能。"
-      ]
+      ],
+      "english": "Chinese Fan-palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_2.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6777",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "蒲葵為短吻果蝠(Cynopterus sphinx (Vahl, 1797))的棲息地，在蒲葵葉下常見到短吻果蝠在休息。"
+      }
     },
     {
       "chinese": "蘇木",
@@ -1526,7 +2618,20 @@
       "origin": "《香港植物誌》分布： Hainan, Guangdong, Guangxi, Guizhou, Yunnan, Sichuan, Fujian, Taiwan; India, Sri Lanka, Myanmar, Vietnam, Malaysia.",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8343",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "蝴蝶果",
@@ -1546,7 +2651,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "複羽葉欒樹",
@@ -1572,7 +2684,30 @@
         "複羽葉欒樹是優良的行道樹及觀賞樹種。其適應力強，耐旱耐寒，生長迅速；且觀賞價值高，能隨四季「換裝」，秋季花期時「金碧輝煌」，步入冬季時果實累累、殷紅一片，果實隨後又褪色成粉紅色，成熟時棕褐色，絢麗多彩。",
         "本種為欒樹的一種，葉為二回羽狀複葉，故名為複羽葉欒樹；花期又在國慶前後，以黃金滿目之貌相迎祝賀，因而得名「國慶花」。英文名「黃金雨樹 (Golden Rain Tree)」形容其黃花盛放之時彷如落下金色的雨。",
         "康文署賞花頁描述：花黃色。花期一般7月–9月。"
-      ]
+      ],
+      "english": "Golden Rain Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_50.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=2869",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "生於海拔400-2500米的山地疏林，適應濕潤溫暖的氣候。"
+      }
     },
     {
       "chinese": "赤桉",
@@ -1596,7 +2731,25 @@
         "原生於澳洲，分佈廣闊。除荒漠外，幾乎澳洲各地均有分佈。海拔250米以下、年降水量250-600毫米、冬季只有輕霜的生境均適合其生長。",
         "因木材紅色，且多生長於河流沿岸，故具英文名「河流紅膠樹 (River Red Gum)」。中文名赤桉的「赤」字亦是指其木材赤紅色。",
         "赤桉的生長速度快，又有一定的抗旱及耐寒力，故在歐洲及亞洲被廣泛種植。中國南部至西南均有栽培赤桉。赤桉被用於防風林建設、蜂蜜生產及恢復鹽化土地。 木材抗腐性強，可作建築材料及鑲木地板。葉可提煉揮發油，具抗菌和抗氧化的功效。樹幹可作為種植香菇的基質。"
-      ]
+      ],
+      "english": "River Red Gum, Murray Red Gum",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_25.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=11443",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "原生於澳洲，分佈廣闊。除荒漠外，幾乎澳洲各地均有分佈。海拔250米以下、年降水量250-600毫米、冬季只有輕霜的生境均適合其生長。"
+      }
     },
     {
       "chinese": "酒瓶椰子",
@@ -1621,7 +2774,25 @@
         "酒瓶椰子「物如其名」，主莖的形狀像酒瓶般，因此學名的種尾名「lagenicaulis」由希臘文字「lagen (瓶)」和「caulis (莖)」組成。 其果實在原產地曾用作豬隻飼料，故屬名「酒瓶椰子屬 (Hyophorbe)」由「hyo (豬)」和「phorb (飼料)」二字複合而成。",
         "本種形態獨特，富有觀賞價值。酒瓶般的主莖稍為隆起，也似人的肚腩，趣致可愛，讓人欲與之擁抱；且容易種植，稍耐蔭和耐鹽，因而在熱帶及亞熱帶地區被廣泛栽種。但它生長緩慢，亦不耐霜凍。",
         "酒瓶椰子在香港十分常見，但你是否知道它是瀕危物種？在19世紀，酒瓶椰子的種子被帶到世界各地種植而數量大增；但同時，原生群落卻面對外來入侵物種山羊(Capra hircus Linnaeus, 1758)和穴兔(Oryctolagus cuniculus Oryctolagus cuniculus, 1758)的啃食而急劇萎縮，已列為《國際自然保護聯盟瀕危物種紅色名錄》的「極危物種」。幸而，山羊和穴兔在19世紀末相繼被移除，酒瓶椰子的群落得以逐漸恢復。 酒瓶椰子因作為園藝植物而「家族興盛」，在世界各地都有分布，實屬無心插柳，本意並非出於保育目的。然而，此舉卻成為遷地保育的成功例子。一項英國皇家植物園邱園的研究建議將栽培個體的種子引種原地，以增加種群的基因多樣性。"
-      ]
+      ],
+      "english": "Bottle Palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_82.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9784",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "酒瓶椰子在香港十分常見，但你是否知道它是瀕危物種？在19世紀，酒瓶椰子的種子被帶到世界各地種植而數量大增；但同時，原生群落卻面對外來入侵物種山羊(Capra hircus Linnaeus, 1758)和穴兔(Oryctolagus cuniculus Oryctolagus cuniculus, 1758)的啃食而急劇萎縮，已列為《國際自然保護聯盟瀕危物種紅色名錄》的「極危物種」。幸而，山羊和穴兔在19世紀末相繼被移除，酒瓶椰子的群落得以逐漸恢復。酒瓶椰子因作為園藝植物而「家族興盛」，在世界各地都有分布，實屬無心插柳，本意並非出於保育目的。然而，此舉卻成為遷地保育的成功例子。一項英國皇家植物園邱園的研究建議將栽培個體的種子引種原地，以增加種群的基因多樣性。"
+      }
     },
     {
       "chinese": "重陽木",
@@ -1646,7 +2817,25 @@
         "重陽木的木材質重而堅韌、結構細緻而均勻，且具光澤，可製成傢俱及建材。其果實酸甜可食，果肉亦可釀酒。種子含油量高，可搾油供食用及工業用途，如作潤滑油及肥皂。 此外，重陽木亦為常見的行道樹及觀賞樹種。因屬長壽的樹種，中國南方各地均有本種的古樹。在香港，沙田有兩株重陽木被列為古樹名木 (LCSD ST/5, https://ovt.greening.gov.hk/detail.aspx?id=3867&m=13及LCSD ST/6, https://ovt.greening.gov.hk/detail.aspx?id=3868&m=13)，胸徑均達5.5米或以上，高達16米或以上，樹冠均廣達14米。",
         "為何重陽木與重陽節扯上關係，原因眾說紛紜。據聞古人重陽節時登高，在樹下乘涼，以重陽木最為陰涼，故而以「重陽」作為樹名。亦有說因重陽木長壽的特性，與九九重陽節「長久」之意相符，因而得名。",
         "這兩個同科同屬的親戚外觀接近，幾乎可以「以假亂真」。分辨兩者，可以觀察他們的樹皮、葉片及花序。重陽木的褐色的樹皮縱裂，而秋楓的樹皮灰褐色至棕色，但不呈縱裂。重陽木的小葉葉基常圓鈍至淺心形；相反，秋楓的小葉葉基常為寬楔形。重陽木的花排成總狀花序，而秋楓的花排成圓錐花序。"
-      ]
+      ],
+      "english": "Chinese Bishopwood",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_89.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8148",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "銀柴(大沙葉)",
@@ -1666,7 +2855,20 @@
       "origin": "《香港植物誌》分布： Hainan, Guangdong, Guangxi,Yunnan; India, Myanmar, Vietnam, Malaysia.",
       "hongKong": "香港植物資料庫 locality 寫明 Common in Hong Kong。",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Aporosa, Common Aporosa",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8144",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "銀樺",
@@ -1691,7 +2893,25 @@
         "銀樺的樹姿優美，葉形獨特，且生長迅速，又具抗風力，多栽植為行道樹及風景樹。銀樺步入花期時「橙黃橘綠」，異常奪目，並能為動物提供蜜源，有利城市林木的生物多樣性。",
         "在香港，常見的銀樺有兩種：銀樺及昆士蘭銀樺 (Grevillea banksii R. Br.)，兩者均來自澳洲，最明顯的分別在於昆士蘭銀樺的花是鮮紅色的，而銀樺的花是橙黃色的。昆士蘭銀樺的葉為一回羽狀深裂，裂片線形；銀樺為二回羽狀深裂，裂片披針形。",
         "銀樺的汁液、木屑、花及果實可導致皮膚敏感，應避免徒手接觸。"
-      ]
+      ],
+      "english": "Silk Oak",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_59.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=7636",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "銀海棗",
@@ -1715,7 +2935,20 @@
         "銀海棗僅分布於印度及其周邊地區，如緬甸、尼泊爾和巴基斯坦。",
         "銀海棗具豐富食用及藥用價值。在印度和印尼，當地人鍾愛直接飲用銀海棗莖部中含甜的汁液，或加工成粗糖或酒精飲品。汁液中含有大量鐵質和維生素（例如B12），這增加其營養價值，並用於治療貧血。其果實可食用，並通常加工成果凍或果醬，亦可製作成補品或鎮痛劑以緩解痛楚。 此外，葉片可以緩解眼部發炎，而根部則能改善神經衰弱。除了醫藥用途外，由於其木材可用於建造橋樑和碼頭，故當地人種植銀海棗，以滿足日常建設需求。 銀海棗對貧瘠土壤、乾旱和洪水具高度耐受性，故在管理上如運諸掌。加上銀海棗擁有茂密的樹冠和令人眼前一亮的樹形，為其觀賞價值添枝增葉。銀海棗在香港被廣泛種植，同時是市民公認喜愛的海棗屬品種。",
         "屬名「Phoenix」來自古希臘語中「海棗」的名字。種加詞「sylvestris」意指其生於森林。俗名「Wild Date Palm」（意思為野生的海棗）是因為它外形與海棗(Date Palm, Phoenix dactylifera) 相似，而「Sugar Date Palm」則描述其果實糖份極高。"
-      ]
+      ],
+      "english": "Wild Date Palm, Sugar Date Palm",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_161.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "鐵冬青",
@@ -1735,7 +2968,20 @@
       "origin": "《香港植物誌》分布： Hainan, Guangdong, Guangxi, Yunnan, Guizhou, Hunan, Hubei, Jiangxi, Anhui, Jiangsu, Zhejiang, Fujian, Taiwan; Korea, Japan, N Vietnam.",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Chinese Holly, Panaceae Holly",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6208",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "鐵刀木",
@@ -1760,7 +3006,25 @@
         "木材堅實、耐腐耐濕、紋理通直，且不受蟲蛀，可製成傢俱及應用為建材及樂器裝飾。 此外，其木材易燃、火力旺盛但不爆火花，加上萌芽力強，在莖幹被斬後仍能生長大量枝條，數年後可供砍伐，故雲南西雙版納的傣族人大量栽培，提供薪炭應付日常所需。",
         "儘管鐵刀木的心材為暗褐色，但中文名「黑心樹」裡的「黑心」並不是指心材顏色。相傳古時在雲南有一名土司﹙古代地方官員的官職﹚惡貫滿盈、罪犯滔天，死後懺悔不已，化身成黑心樹，供鄉民砍作柴薪。該「黑心樹」就是指鐵刀木，其「黑心」有心腸歹毒之意。",
         "葉、莢果及木材均有毒性，應避免攝入。泰國曾有人用鐵刀木的葉製成膠囊作安眠藥，服後中毒患者罹患急性肝炎。"
-      ]
+      ],
+      "english": "Kassod Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_24.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8361",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "長葉暗羅",
@@ -1780,7 +3044,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "長葉榕",
@@ -1800,7 +3071,14 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "",
+      "sources": [],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "陰香",
@@ -1824,7 +3102,25 @@
         "廣東、廣西、雲南、海南、福建、台灣，印度、緬甸、越南、印尼和菲律賓亦有分佈。",
         "陰香是香港常見的原生植物之一，在山坡或溪旁的混雜林都可找到它的蹤影。",
         "陰香用途非常廣泛。因生長迅速，適宜市區種植，故為常見的行道樹及綠化品種。 其葉及樹皮分別可作為肉桂葉和肉桂枝的代用品，因而得名「山肉桂」。烹煮中國南方菜式「滷味」所採用的香料「桂皮」，它的來源之一便是陰香的樹皮。 陰香亦是木材「九春」、「桂木」的來源，可作建材及上等傢俱。 此外，其根、樹皮和枝葉均可提煉芳香油，作化妝品、肥皂和食物的香精。 陰香的樹皮、根及葉作為中藥材，有溫中止痛，祛風散寒除濕，解毒消腫，止瀉止血等功能。"
-      ]
+      ],
+      "english": "Batavia Cinnamon, Cinnamon Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_14.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6132",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "陰香是香港常見的原生植物之一，在山坡或溪旁的混雜林都可找到它的蹤影。"
+      }
     },
     {
       "chinese": "雞蛋花",
@@ -1848,7 +3144,30 @@
         "墨西哥至中美洲。",
         "因樹型優美，花朵芳香悅目，又富有熱帶風情，故在熱帶及亞熱帶地區廣泛栽種，作為庭園植物及行道樹，在香港亦十分常見。且繁殖容易，插枝法及壓枝法均可栽種新植株。 雞蛋花的栽培種甚多，花色千變萬化，以白色、黃色、桃紅為主色而衍生不同的組合。 秋冬落葉時樹冠露出禿枝，枝條分枝的狀態有如鹿角，故有俗名「鹿角樹」。 雞蛋花在傳統中藥及地方用藥均有應用。作為中藥，花朵及莖皮有清熱、利濕、解暑的功能。廣東涼茶「五花茶」中其中一味藥材便是雞蛋花，餘者常用菊花、金銀花、葛花及木棉花。",
         "康文署賞花頁描述：花芳香，白色或桃紅色，喉部黃色。花期一般3月–9月。"
-      ]
+      ],
+      "english": "Frangipani",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_43.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=5857",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "青果榕",
@@ -1872,7 +3191,25 @@
         "中國南部，包括廣東、廣西、雲南、海南、福建各省。日本及亞洲東南部、澳洲及太平洋島嶼亦有分佈。",
         "人們對青果榕的印象「物如其名」，被它數量甚多且密集排列的綠色榕果所震懾，有如一群青色大軍戍守要塞。有趣的是這些「綠果子」只在樹幹和老枝上生長，這種生長模式稱作「老莖生花」。 然而，青果榕的榕果並不是只有綠色的，成熟後會變成黃色或紅色，因此又名「雜色榕」，拉丁學名中的種尾名「variegata」正是指其「雜色的」榕果。",
         "青果榕不但為榕小蜂提供棲身之所，亦是為紫膠蟲和網絲蛺蝶的寄主植物。此外，短吻果蝠以青果榕的榕果為食糧，替其傳播種子。"
-      ]
+      ],
+      "english": "Common Red-stem Fig",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_100.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=7309",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "青果榕不但為榕小蜂提供棲身之所，亦是為紫膠蟲和網絲蛺蝶的寄主植物。",
+        "birds": "",
+        "environment": "青果榕不但為榕小蜂提供棲身之所，亦是為紫膠蟲和網絲蛺蝶的寄主植物。此外，短吻果蝠以青果榕的榕果為食糧，替其傳播種子。"
+      }
     },
     {
       "chinese": "非洲楝",
@@ -1896,7 +3233,25 @@
         "非洲熱帶地區和馬達加斯加。",
         "非洲楝的木材紋理優美，心材常具桃紅色波紋，像桃花般，故名「非洲桃花心木」。然而，過度的砍伐導致其自然群落萎縮，情況並不樂觀，已被《國際自然保護聯盟瀕危物種紅色名錄》評為易危物種。 非洲楝的學名中的種尾名「senegalensis」是指「塞內加爾的」，塞內加爾是非洲西部的一個國家，故非洲楝又名「塞內加爾楝」。",
         "非洲楝是香港常見的行道樹，於中國南部各省亦廣泛種植。葉可用作牲畜飼料。木材可作建築材料。非洲楝亦可入藥，有科學研究指出非洲楝具消炎、抗癌、抗腫瘤等藥理功效。"
-      ]
+      ],
+      "english": "African Mahogany, Senegal Mahogany, Dry Zone Mahogany",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_33.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=9584",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "高山榕(雞榕)",
@@ -1921,7 +3276,25 @@
         "顧名思義，高山榕是一種生長在山上的榕樹，其原生境為海拔100至2000米的山地或平原。而中文名大青樹、英文名「高大榕(Lofty Fig)」均形容其外型之大。香港最大的高山榕位於黃大仙的彩虹村，已被列入古樹名木冊(HD WTS/1, https://ovt.greening.gov.hk/detail.aspx?id=783&m=13)，其胸徑達到3米、樹冠闊22米、樹高達15米，是香港的「巨樹」之一！",
         "除了葉子較細葉榕大及有較明顯葉脈之外，高山榕的氣根亦較粗、稀疏，遇到高山榕時不妨觀察對比。",
         "高山榕及細葉榕的氣根均入藥，有清熱解毒之效。 除了能美化環境，高山榕作為行道樹還為環境帶來另一種好處：「吸塵」。科學研究顯示高山榕、細葉榕、大葉榕、垂葉榕和對葉榕等榕樹有一定的滯塵能力，能改善路邊的空氣質素。"
-      ]
+      ],
+      "english": "Mountain Fig, Lofty Fig",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_30.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=6895",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "鳳凰木",
@@ -1947,7 +3320,30 @@
         "鳳凰木是常見的行道樹，多栽植於公園。 鳳凰木亦是工藝原料，其樹脂屬水溶性，木材輕軟，具彈性及特殊紋理。",
         "種子及花有輕微毒性，應避免攝入。",
         "鳳凰木是廈門市及臺南市（舊稱「鳳凰城」）的市樹。"
-      ]
+      ],
+      "english": "Flame Tree, Flame of the Forest",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_8.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8057",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "鵝掌柴(鴨腳木)",
@@ -1972,7 +3368,25 @@
         "本種的葉為掌狀複葉，輪廓像家禽的腳掌，因而得名「鵝掌柴」和「鴨腳木」。其學名中的種尾名「heptaphylla」由「hepta」和「phyllum」組成，意為「七片葉的」，指掌狀複葉約有7片小葉。",
         "鵝掌柴是熱帶及亞熱帶常綠闊葉林常見的物種，在香港亦是十分普遍的原生植物。因其花果期在秋冬季，在花蜜和果實匱乏緊絀的季節裡，鵝掌柴為良好的蜜源植物，有助野生動物過冬。",
         "鵝掌柴的樹皮（鴨腳皮）是廣東涼茶「廿四味」的原材料之一，具發汗解表、袪風除濕、舒筋活絡的功效，亦可以預防流行性感冒。其木材輕軟，易於加工，可製成火柴柄、蒸籠及篩斗。《廣東植物誌》有記載福建民間使用其木材養殖食用菇菌銀耳。"
-      ]
+      ],
+      "english": "Ivy Tree",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_75.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=4480",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": "鵝掌柴是熱帶及亞熱帶常綠闊葉林常見的物種，在香港亦是十分普遍的原生植物。因其花果期在秋冬季，在花蜜和果實匱乏緊絀的季節裡，鵝掌柴為良好的蜜源植物，有助野生動物過冬。"
+      }
     },
     {
       "chinese": "麵包樹",
@@ -1992,7 +3406,20 @@
       "origin": "",
       "hongKong": "",
       "culture": "",
-      "funFacts": []
+      "funFacts": [],
+      "english": "Breadfruit",
+      "sources": [
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=11064",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "黃牛木",
@@ -2017,7 +3444,25 @@
         "種加詞「cochinchinense」指的是位於越南南部的歷史遺址 ——交趾支那；交植（漢語中與交趾同音）是中國古人對越南的稱呼。此外，俗名「黃牛木」源自其樹皮顏色神似黃牛。",
         "黃牛木的棲息地廣泛，通常分布在低海拔森林、灌木叢、草地和河岸。黃牛木葉片和花朵有助豐富當地的生物多樣性，它的葉片是香港常見的蝴蝶品種——萊灰蝶幼蟲的主要食物來源，它的花朵則為蜜蜂和其他本地昆蟲提供豐富花蜜來源。",
         "黃牛木的樹皮、根、葉片可入藥，加工成中藥「黃牛茶」，是「廿四味」的重要材料。「黃牛茶」具清熱、利濕、活血化瘀等功效。除藥用功效外，其木材堅硬、耐用、質地細膩；故黃牛木是製作木雕的常用木材。然而，黃牛木生長速度緩慢，為維護當地生物多樣性，應盡可能避免大規模採伐。此外，它的幼果可作為烹飪佐料。 黃牛木是中國造林的常用樹種。黃牛木對貧瘠土壤具強大耐受性，它能夠迅速適應和復育貧瘠土地。"
-      ]
+      ],
+      "english": "Yellow Cow Wood",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_124.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=5832",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "黃牛木葉片和花朵有助豐富當地的生物多樣性，它的葉片是香港常見的蝴蝶品種——萊灰蝶幼蟲的主要食物來源，它的花朵則為蜜蜂和其他本地昆蟲提供豐富花蜜來源。",
+        "birds": "",
+        "environment": "黃牛木的棲息地廣泛，通常分布在低海拔森林、灌木叢、草地和河岸。黃牛木葉片和花朵有助豐富當地的生物多樣性，它的葉片是香港常見的蝴蝶品種——萊灰蝶幼蟲的主要食物來源，它的花朵則為蜜蜂和其他本地昆蟲提供豐富花蜜來源。"
+      }
     },
     {
       "chinese": "黃鐘木(風鈴木)",
@@ -2043,7 +3488,30 @@
         "因其金黃色花冠的形狀有如風鈴一般，亦如吊鐘，故名「黃花風鈴木」和「黃鐘木」。",
         "黃鐘木的觀賞性頗高，且「花葉不相見」，盛放時一球球金黃色的花序高掛枝頭，花團錦簇、滿目黃金，景色目不暇給，能讓人駐足細賞。花期過後又換上綠葉，能隨著四季而更換「風景」，是優良的園林造景樹和新興的行路樹品種。",
         "康文署賞花頁描述：花黃色，漏斗狀，花緣皺曲。花期一般3月–4月。"
-      ]
+      ],
+      "english": "Yellow Pui",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_32.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=5061",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/green/blossoms.html",
+          "reference": "康樂及文化事務署：賞花好去處",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "龍柏",
@@ -2065,7 +3533,25 @@
       "culture": "圓柏的栽培種有很多。在香港，最常見的栽培種為龍柏Juniperus chinensis L. ‘Kaizuca’，其樹形獨特，樹冠圓柱狀至柱狀塔形，枝條常有扭轉上升之勢，活像一團綠色的火焰，也像飛龍騰雲駕霧，故名之「龍柏」。其雌球花藍色、微被白粉，令人注目！ 此外，金葉檜 Juniperus chinensis L. ‘Aurea’ 亦偶見於香港，其鱗狀葉初時呈金黃色。",
       "funFacts": [
         "圓柏的栽培種有很多。在香港，最常見的栽培種為龍柏Juniperus chinensis L. ‘Kaizuca’，其樹形獨特，樹冠圓柱狀至柱狀塔形，枝條常有扭轉上升之勢，活像一團綠色的火焰，也像飛龍騰雲駕霧，故名之「龍柏」。其雌球花藍色、微被白粉，令人注目！ 此外，金葉檜 Juniperus chinensis L. ‘Aurea’ 亦偶見於香港，其鱗狀葉初時呈金黃色。"
-      ]
+      ],
+      "english": "Dragon Juniper",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_95.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=11580",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
     },
     {
       "chinese": "龍眼",
@@ -2090,7 +3576,68 @@
         "龍眼是常見的夏季時令水果，是重要的經濟作物，中國南方及熱帶地區均有栽培。此外，龍眼在漢朝為南方進貢的貢品。 品賞「貢品」時，你是否會想起這個謎語：「一個小胖子，藏著黑珠子，剝開黃身子，露出白肚子」。「黑珠子」自然是龍眼的種子，但我們食用的「白肚子」又是什麼呢？此結構並非果肉，而是種子外層的假種皮，由胚珠柄發育而成。",
         "「龍眼」之名的由來眾說紛紜，較可取的說法為其種子圓潤黑亮，有如龍的眼珠。明代李時珍《本草綱目》中載曰：「龍眼、龍目，象形也」，解釋了本種因種子外型而得名。",
         "宋代詩人蘇東坡曾提詩：「龍眼與荔枝，異出同父祖。端如柑與橘，未易相可否。」。可見古人也因這兩種樹的外型相近感到混淆。在沒有花果的時節要確認其身份，可看其葉：龍眼的小葉數多為4至5對，小葉葉基較為歪斜；而荔枝的小葉數為多2至3對，較少4對，小葉葉基較為對稱。此外，龍眼的主幹樹皮呈不規則縱裂，而荔枝的不呈縱裂。"
+      ],
+      "english": "Longan",
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_86.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤／小城大樹",
+          "verified_date": "2026-12-19"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=2865",
+          "reference": "漁農自然護理署香港植物標本室：香港植物資料庫",
+          "verified_date": "2026-12-19"
+        }
+      ],
+      "ecology": {
+        "insects": "",
+        "birds": "",
+        "environment": ""
+      }
+    },
+    {
+      "chinese": "黃槐決明(黃槐)",
+      "english": "Sunshine Tree",
+      "scientific": "Senna surattensis (Burm. f.) H. S. Irwin & Barneby",
+      "family": "蘇木科",
+      "genus": "",
+      "localStatus": "外來物種",
+      "floralEmblem": false,
+      "leaf": "羽狀複葉。小葉7至9對，長圓形、橢圓形至卵形。先端圓及微凹。葉軸及葉柄呈扁四方形。",
+      "flower": "黃色。花序腋生，有花10餘朵。花瓣5片，卵形至倒卵狀，近等大。花萼5片，卵圓形，不等大。",
+      "bark": "主幹樹皮灰褐色，光滑。分枝多，小枝有縱棱。",
+      "fruit": "莢果帶狀、扁平、開裂，頂端具細長的喙。果瓣紙質，果柄明顯。含種子10至12顆。",
+      "treeForm": "常綠喬木。可達7米。",
+      "flowering": "近乎全年。",
+      "fruiting": "近乎全年。",
+      "habitat": "",
+      "origin": "產自亞洲熱帶地區、澳洲及太平洋一帶。",
+      "hongKong": "黃槐是常見的園藝綠化植物，多作行道樹及籬笆。",
+      "culture": "",
+      "funFacts": [
+        "黃槐是常見的園藝綠化植物，多作行道樹及籬笆。本種屬於小型喬木，佔地不多；且近乎全年開花，花色金黃璀璨、黃金滿目；又易於保養，適應力強，耐旱耐寒。唯其抗風力弱，枝條及樹幹相對脆弱，大風過後容易折斷或傾斜，故適合種植於避風處。",
+        "黃槐為兩種香港常見的遷粉蝶（遷粉蝶及梨花遷粉蝶）的寄主植物，有趣的是這兩種蝴蝶成蟲的翅膀跟黃槐的花瓣一樣是黃色系的。",
+        "跟很多豆科的植物一樣，黃槐的葉子也會「睡覺」，入夜前葉子會閉合，待天亮時再度打開以進行光合作用。這種現象在生物學上稱為「感夜運動 (Nyctinasty)」，其原因仍有待科學研究。"
+      ],
+      "ecology": {
+        "insects": "黃槐為兩種香港常見的遷粉蝶（遷粉蝶及梨花遷粉蝶）的寄主植物。",
+        "birds": "",
+        "environment": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.greening.gov.hk/tc/community-outreach/qrcode-tree-labels/index_id_76.html",
+          "reference": "發展局綠化、園境及樹木管理組：二維條碼樹木標籤（76）黃槐決明, 黃槐",
+          "verified_date": "2026-12-21"
+        },
+        {
+          "url": "https://www.herbarium.gov.hk/tc/hk-plant-database/plant-detail/index.html?pType=species&oID=8364",
+          "reference": "該樹木標籤頁註明學名根據香港植物標本室網頁",
+          "verified_date": "2026-12-21"
+        }
       ]
     }
-  ]
+  ],
+  "school_note": "學堂與遊戲共用此檔。英文名與資料來源由香港公園題庫補上；黃槐決明(黃槐)的欄位來自 2026-12-21 打開的 greening.gov.hk 樹木標籤頁。空欄表示尚未核實。"
 }

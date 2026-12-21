@@ -14,7 +14,9 @@ The page loads tree data with a relative URL, so open it through a static server
 python3 -m http.server 51941
 ```
 
-Then visit the homepage at [http://127.0.0.1:51941/](http://127.0.0.1:51941/) or the game at [http://127.0.0.1:51941/explorer.html](http://127.0.0.1:51941/explorer.html). `explorer.html?panel=garden` opens the virtual garden after the tree data loads. `explorer.html?park=香港公園` moves the map to that park.
+Then visit the homepage at [http://127.0.0.1:51941/](http://127.0.0.1:51941/) or the game at [http://127.0.0.1:51941/explorer.html](http://127.0.0.1:51941/explorer.html). `explorer.html?panel=garden` opens the virtual garden after the tree data loads. `explorer.html?park=香港公園` moves the map to that park. `explorer.html?species=洋紫荊` highlights trees of that species using the park GeoJSON coordinates.
+
+AI 樹木學堂 is at [school.html](./school.html). It uses the shared `hong-kong-park-tree-info.json` file, the question bank in `assets/data/xiaozi-qa.json`, and the quiz in `assets/data/tree-school-quiz.json`. The demo is not connected to a live generative AI service. Learning badges stay in the separate `dendro_school_rewards` localStorage key and do not change the garden save.
 
 Community stories are at [stories.html](./stories.html). When `assets/js/config.js` has no Supabase URL and anon key, the site uses a local demo mode: submissions stay in this browser only, and `admin.html` offers simulated review with no real login. Fill in the Supabase URL, anon key, and Turnstile site key to switch to the real submission path. Never put the service role key in that file.
 
