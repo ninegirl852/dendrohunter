@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的觀察日誌｜DendroHunter 城木獵人</title>
+  <meta name="description" content="查看今日與本週任務、樹木卡、虛擬園圃，以及此裝置的投稿。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/journal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">木</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">選單</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./school.html">AI 樹木學堂</a>
+        <a href="./explorer.html">探索地圖</a>
+        <a href="./stories.html">榕樹頭講古</a>
+        <a href="./watch.html">樹木觀察</a>
+        <a href="./index.html#events">社區活動</a>
+        <a href="./journal.html" aria-current="page">我的觀察日誌</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="journal-main">
+    <section class="journal-hero">
+      <div>
+        <p class="kicker">MY JOURNAL</p>
+        <h1>我的觀察日誌</h1>
+        <p class="lead">小紫陪你看今日任務、樹木卡、園圃和此裝置的投稿。肥料仍記在原本的園圃紀錄裡。</p>
+      </div>
+      <picture>
+        <source srcset="./assets/images/xiaozi.webp" type="image/webp">
+        <img class="journal-xiaozi" src="./assets/images/xiaozi.png" width="92" height="92" alt="樹木精靈小紫">
+      </picture>
+    </section>
+    <nav class="journal-jump" aria-label="日誌段落">
+      <a href="#quests">任務</a>
+      <a href="#overview">總覽</a>
+      <a href="#cards">我的樹木卡</a>
+      <a href="#garden">我的園圃</a>
+      <a href="#submissions">我的投稿</a>
+    </nav>
+
+    <section class="journal-section" id="quests">
+      <h2>今日任務</h2>
+      <p class="section-lead" id="daily-period"></p>
+      <div class="quest-grid" id="daily-quests"></div>
+      <h2 style="margin-top:22px">本週任務</h2>
+      <p class="section-lead" id="weekly-period"></p>
+      <div class="quest-grid" id="weekly-quests"></div>
+      <p class="journal-status" id="quest-status" hidden></p>
+    </section>
+
+    <section class="journal-section" id="overview">
+      <h2>總覽</h2>
+      <p class="section-lead">數字來自此裝置原本的探索、學堂、故事和樹木觀察紀錄。</p>
+      <div class="overview-grid" id="overview-grid"></div>
+    </section>
+
+    <section class="journal-section" id="cards">
+      <h2>我的樹木卡</h2>
+      <p class="section-lead">卡牌仍是探索地圖收集到的品種。可用公園或品種名稱篩選。</p>
+      <div class="journal-filters">
+        <label>公園
+          <select id="card-park"><option value="">全部公園</option></select>
+        </label>
+        <label>品種
+          <input id="card-species" type="search" placeholder="例如 洋紫荊">
+        </label>
+      </div>
+      <div class="journal-card-grid" id="card-grid"></div>
+      <p class="journal-empty" id="card-empty" hidden></p>
+    </section>
+
+    <section class="journal-section" id="garden">
+      <h2>我的園圃</h2>
+      <p class="section-lead">升級仍消耗 1 袋肥料，最高 Lv.5。這裡讀寫同一份遊戲紀錄。</p>
+      <p class="journal-fertilizer" id="garden-fertilizer">肥料：0</p>
+      <div class="journal-garden-grid" id="garden-grid"></div>
+      <p class="journal-empty" id="garden-empty" hidden></p>
+      <p class="journal-status" id="garden-status" hidden></p>
+    </section>
+
+    <section class="journal-section" id="submissions">
+      <h2>我的投稿</h2>
+      <p class="section-lead">只列出此裝置送出的樹木觀察和榕樹頭講古，並顯示審核狀態。</p>
+      <div class="submit-list" id="submit-list"></div>
+      <p class="journal-empty" id="submit-empty" hidden></p>
+    </section>
+  </main>
+  <script src="./assets/js/tree-watch-config.js"></script>
+  <script src="./assets/js/tree-watch-store.js"></script>
+  <script src="./assets/js/demo-store.js"></script>
+  <script src="./assets/js/journal-store.js"></script>
+  <script src="./assets/js/stories-nav.js"></script>
+  <script src="./assets/js/journal.js"></script>
+</body>
+</html>

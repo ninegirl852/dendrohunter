@@ -9,6 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/tokens.css">
+  <script>
+    if (new URLSearchParams(location.search).get("panel") === "garden") {
+      location.replace("./journal.html");
+    }
+  </script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     html, body { margin: 0; height: 100%; }
@@ -112,6 +117,12 @@
     .fertilizer-pill, .species-pill { background: rgba(255, 255, 255, 0.95); }
     .fertilizer-pill { border: 2px solid #2ecc71; color: #27ae60; }
     .species-pill { border: 2px solid #3498db; color: #2980b9; }
+    .journal-chip {
+      max-width: 100%; padding: 7px 13px; border-radius: 20px;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15); pointer-events: auto;
+      background: rgba(255, 255, 255, 0.95); border: 2px solid #8A3D68; color: #8A3D68;
+    }
     .settings-btn, .switch-view-btn, .leave-park-btn, .walk-ar-btn, .walk-ar-exit {
       position: absolute; right: 12px; z-index: 1000;
       border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700;
@@ -195,10 +206,10 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .action-menu button {
-      width: 100%; border: 0; border-radius: 30px; padding: 11px 16px; color: #fff;
+    .action-menu button, .action-menu a {
+      display: block; width: 100%; border: 0; border-radius: 30px; padding: 11px 16px; color: #fff;
       font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      white-space: normal;
+      white-space: normal; text-align: center; text-decoration: none; box-sizing: border-box;
     }
     .garden-btn { background: linear-gradient(135deg, #16a085, #1abc9c); }
     .checkin-btn { background: linear-gradient(135deg, #27ae60, #2ecc71); }
@@ -521,6 +532,7 @@
       <div id="streak-pill" class="streak-pill">連續簽到：0 天</div>
       <div id="fertilizer-pill" class="fertilizer-pill">肥料：0</div>
       <div id="species-pill" class="species-pill">已收集：0 種</div>
+      <a id="journal-chip" class="journal-chip" href="./journal.html">今日任務 0/3</a>
     </div>
 
     <button type="button" id="settings-btn" class="settings-btn">設定</button>
@@ -556,7 +568,7 @@
     <button type="button" id="menu-btn" class="action-menu-btn">行動選單</button>
     <div id="action-menu" class="action-menu">
       <button type="button" id="checkin-menu-btn" class="checkin-btn">每日簽到</button>
-      <button type="button" id="garden-menu-btn" class="garden-btn">虛擬園圃</button>
+      <a id="garden-menu-btn" class="garden-btn" href="./journal.html#garden">我的觀察日誌</a>
       <button type="button" id="cards-menu-btn" class="collection-btn">我的卡牌</button>
       <button type="button" id="ar-menu-btn" class="ar-btn">AR樹木辨識</button>
       <button type="button" id="real-scan-btn" class="real-scan-btn">真實掃描 QR</button>
@@ -793,6 +805,9 @@
   <script src="https://cdn.jsdelivr.net/npm/nipplejs@0.10.2/dist/nipplejs.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="./assets/js/tree-watch-config.js"></script>
+  <script src="./assets/js/tree-watch-store.js"></script>
+  <script src="./assets/js/journal-store.js"></script>
   <script>
     const STORAGE_KEY = "dendro_hunter_save";
     const TREE_DATA_URL = "./Trees_Major_Parks_Trees_Major_Parks_converted.geojson";
@@ -1115,7 +1130,9 @@
         return false;
       }
       const ok = collect(tree.chinese);
+      if (ok && window.DendroJournal) window.DendroJournal.noteTreeCheckin(tree.chinese);
       renderNearby();
+      refreshJournalChip();
       return ok;
     }
 
@@ -1210,9 +1227,17 @@
     function openGardenFromQuery() {
       const panel = new URLSearchParams(window.location.search).get("panel");
       if (panel !== "garden") return;
-      closeModal("greet");
-      renderGarden();
-      openModal("garden");
+      window.location.replace("./journal.html");
+    }
+
+    function refreshJournalChip() {
+      const chip = $("journal-chip");
+      if (!chip || !window.DendroJournal) return;
+      window.DendroJournal.questProgress().then(function (rows) {
+        chip.textContent = "今日任務 " + window.DendroJournal.dailyDoneCount(rows) + "/3";
+      }).catch(function () {
+        chip.textContent = "今日任務";
+      });
     }
 
     let speciesQuery = "";
@@ -1579,6 +1604,8 @@
       const already = player.collectedSpecies.includes(cleanSpeciesName(tree.chinese));
       const ok = collect(tree.chinese);
       if (!ok) return false;
+      if (window.DendroJournal) window.DendroJournal.noteTreeCheckin(tree.chinese);
+      refreshJournalChip();
       pendingCheckinReveal = $("reveal-modal").classList.contains("show");
       if (pendingCheckinReveal) closeModal("reveal");
       showCheckinSpirit(tree, already);
@@ -2178,6 +2205,7 @@
       player = next;
       savePlayer(player);
       renderHud();
+      refreshJournalChip();
       if ($("checkin-modal").classList.contains("show")) renderCheckin();
       if ($("garden-modal").classList.contains("show")) renderGarden();
       if ($("cards-modal").classList.contains("show")) renderCards();
@@ -3235,7 +3263,7 @@
     $("reset-confirm").addEventListener("click", resetGame);
     checkinMenuBtn.addEventListener("click", () => { renderCheckin(); openModal("checkin"); });
     $("checkin-confirm").addEventListener("click", onCheckIn);
-    $("garden-menu-btn").addEventListener("click", () => { renderGarden(); openModal("garden"); });
+    $("garden-menu-btn").addEventListener("click", () => { window.location.href = "./journal.html#garden"; });
     $("garden-body").addEventListener("click", (event) => {
       const button = event.target.closest(".upgrade-btn");
       if (!button || !button.dataset.species) return;
@@ -3300,6 +3328,7 @@
     });
 
     renderHud();
+    refreshJournalChip();
     renderGps();
     updateChrome();
     startGps();

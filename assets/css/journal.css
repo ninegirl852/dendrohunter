@@ -1,0 +1,102 @@
+.journal-main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+.journal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.journal-hero h1 { margin: 0 0 8px; font-size: var(--text-2xl); color: var(--on-forest); }
+.journal-hero .lead { margin: 0; color: var(--on-forest-soft); }
+.journal-xiaozi { width: 92px; height: 92px; object-fit: contain; }
+.journal-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.journal-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(245, 243, 233, 0.12);
+  color: var(--on-forest);
+  text-decoration: none;
+  font-weight: var(--weight-medium);
+}
+.journal-section {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.journal-section h2 { margin: 0 0 8px; color: var(--forest); font-size: var(--text-xl); }
+.journal-section .section-lead { margin: 0 0 16px; color: var(--muted); }
+.quest-grid, .overview-grid, .journal-card-grid, .journal-garden-grid, .submit-list {
+  display: grid;
+  gap: 12px;
+}
+.quest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.journal-card-grid, .journal-garden-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quest-card, .overview-card, .journal-tree-card, .submit-card {
+  border: 1px solid rgba(36, 75, 55, 0.12);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--cream);
+  min-width: 0;
+}
+.quest-card h3, .journal-tree-card h3, .submit-card h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--forest); }
+.quest-card p, .submit-card p, .journal-tree-card p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.quest-meta { margin-top: 10px; font-weight: var(--weight-bold); color: var(--forest); }
+.quest-card .btn, .journal-tree-card .btn { margin-top: 12px; }
+.overview-card strong { display: block; font-size: 1.4rem; color: var(--forest); }
+.overview-card span { color: var(--muted); }
+.journal-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.journal-filters label { display: grid; gap: 6px; color: var(--forest); font-weight: var(--weight-medium); }
+.journal-filters select, .journal-filters input {
+  min-height: var(--tap);
+  width: 100%;
+  border: 1px solid rgba(36, 75, 55, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.journal-empty { margin: 0; color: var(--muted); }
+.journal-status { margin: 12px 0 0; color: var(--ok); font-weight: var(--weight-medium); }
+.journal-fertilizer { margin: 0 0 12px; font-weight: var(--weight-bold); color: var(--forest); }
+.stage-icon { font-size: 1.6rem; }
+.submit-card .status-pill {
+  display: inline-flex;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--leaf);
+  color: var(--forest);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+@media (max-width: 860px) {
+  .quest-grid, .overview-grid, .journal-card-grid, .journal-garden-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .journal-hero { grid-template-columns: minmax(0, 1fr); }
+  .journal-xiaozi { width: 72px; height: 72px; }
+  .quest-grid, .overview-grid, .journal-card-grid, .journal-garden-grid, .journal-filters { grid-template-columns: minmax(0, 1fr); }
+  .journal-section { padding: 16px; }
+}

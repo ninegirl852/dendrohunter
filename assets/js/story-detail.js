@@ -59,6 +59,7 @@
       actions.appendChild(map);
     }
     root.appendChild(actions);
+    if (window.DendroJournal) window.DendroJournal.noteStoryRead(story.id);
     if (S.isDemoMode()) {
       addText(root, "p", "投稿只儲存在此裝置。", "status-line");
     }
