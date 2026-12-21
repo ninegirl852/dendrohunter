@@ -1,0 +1,57 @@
+:root {
+  --forest: #244B37;
+  --forest-deep: #1B3A2A;
+  --green: #4F805B;
+  --leaf: #E7F0E5;
+  --cream: #F5F3E9;
+  --card: #FFFDF8;
+  --sun: #E8C96A;
+  --sun-deep: #C9A84A;
+  --pink: #8A3D68;
+  --ink: #1B3A2A;
+  --muted: #3D5648;
+  --on-forest: #F5F3E9;
+  --on-forest-soft: #D7E4D4;
+  --danger: #8E2F28;
+  --danger-bg: #F8E4E1;
+  --ok: #1F5A38;
+  --ok-bg: #E4F0E6;
+
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --text-xs: 0.82rem;
+  --text-sm: 0.95rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.6rem, 3vw, 2.2rem);
+  --text-3xl: clamp(2rem, 4vw, 3.3rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow: 0 14px 36px rgba(16, 32, 24, 0.18);
+  --shadow-soft: 0 8px 20px rgba(16, 32, 24, 0.12);
+
+  --btn-height: 46px;
+  --btn-height-sm: 40px;
+  --tap: 44px;
+}
+
+[hidden] { display: none !important; }

@@ -7,7 +7,8 @@
   <meta name="description" content="在香港大型公園地圖上尋樹、掃描、收集卡牌，並用肥料培育虛擬園圃。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     html, body { margin: 0; height: 100%; }
@@ -486,6 +487,7 @@
       background: #f6e27a; padding: 12px; color: #1a261c; font-weight: 700;
     }
   </style>
+  <link rel="stylesheet" href="./assets/css/explorer.css">
 </head>
 <body>
   <div class="game-root">
@@ -496,7 +498,7 @@
       <div id="joystick" class="joystick-zone" aria-hidden="true"></div>
       <div class="crosshair"></div>
       <p class="walk-hint">拖曳轉向 · 搖桿或 WASD 步行 · 點一下樹木</p>
-      <button type="button" id="walk-ar-btn" class="walk-ar-btn" hidden>📷 AR</button>
+      <button type="button" id="walk-ar-btn" class="walk-ar-btn" hidden>AR</button>
       <button type="button" id="walk-ar-exit" class="walk-ar-exit" hidden>離開 AR</button>
       <div id="walk-ar-hud" class="walk-ar-hud" hidden>
         <p id="walk-ar-status" class="walk-ar-status">對位只係大約：GPS 誤差約 5–10 米，指南針亦會漂移。可用左右掣微調方向。</p>
@@ -517,19 +519,19 @@
 
     <div class="stats-panel">
       <div id="streak-pill" class="streak-pill">連續簽到：0 天</div>
-      <div id="fertilizer-pill" class="fertilizer-pill">🌱 肥料：0</div>
-      <div id="species-pill" class="species-pill">📖 已收集：0 種</div>
+      <div id="fertilizer-pill" class="fertilizer-pill">肥料：0</div>
+      <div id="species-pill" class="species-pill">已收集：0 種</div>
     </div>
 
-    <button type="button" id="settings-btn" class="settings-btn">⚙️ 設定</button>
+    <button type="button" id="settings-btn" class="settings-btn">設定</button>
     <a id="home-link" class="home-link" href="./index.html">返回首頁</a>
-    <button type="button" id="switch-view-btn" class="switch-view-btn" hidden>🗺️ 2D 樹木分佈</button>
-    <button type="button" id="leave-park-btn" class="leave-park-btn" hidden>🚪 離開公園</button>
+    <button type="button" id="switch-view-btn" class="switch-view-btn" hidden>2D 樹木分佈</button>
+    <button type="button" id="leave-park-btn" class="leave-park-btn" hidden>離開公園</button>
 
     <section id="settings-panel" class="settings-panel">
-      <h3>⚙️ 系統設定</h3>
+      <h3>系統設定</h3>
       <div class="gps-box">
-        <strong>📍 定位狀態：</strong>
+        <strong>定位狀態：</strong>
         <div id="gps-readout"></div>
       </div>
       <label class="mock-label">
@@ -545,22 +547,22 @@
       <button type="button" id="puzzle-jump-btn" class="puzzle-jump-btn">虛擬 GPS：傳到目前線索</button>
       <p class="puzzle-note">不用親身到公園。開啟虛擬 GPS 後，可傳到香港公園，再沿三條線索移動。</p>
       <hr class="settings-rule">
-      <button type="button" id="reset-btn" class="reset-btn">🗑️ 重設遊戲資料</button>
+      <button type="button" id="reset-btn" class="reset-btn">重設遊戲資料</button>
     </section>
 
-    <button type="button" id="locate-btn" class="locate-btn" aria-label="回到目前位置">🎯</button>
+    <button type="button" id="locate-btn" class="locate-btn" aria-label="回到目前位置"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 2.5v3.2M11 16.3v3.2M2.5 11h3.2M16.3 11h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <div id="toast" class="toast-bar" role="status" hidden></div>
 
-    <button type="button" id="menu-btn" class="action-menu-btn">🎒 行動選單</button>
+    <button type="button" id="menu-btn" class="action-menu-btn">行動選單</button>
     <div id="action-menu" class="action-menu">
       <button type="button" id="checkin-menu-btn" class="checkin-btn">每日簽到</button>
-      <button type="button" id="garden-menu-btn" class="garden-btn">🏡 虛擬園圃</button>
-      <button type="button" id="cards-menu-btn" class="collection-btn">📖 我的卡牌</button>
-      <button type="button" id="ar-menu-btn" class="ar-btn">📷 AR樹木辨識</button>
+      <button type="button" id="garden-menu-btn" class="garden-btn">虛擬園圃</button>
+      <button type="button" id="cards-menu-btn" class="collection-btn">我的卡牌</button>
+      <button type="button" id="ar-menu-btn" class="ar-btn">AR樹木辨識</button>
       <button type="button" id="real-scan-btn" class="real-scan-btn">真實掃描 QR</button>
       <button type="button" id="manual-scan-btn" class="scan-btn">模擬掃描</button>
-      <button type="button" id="puzzle-menu-btn" class="puzzle-btn">🌳 公園謎題</button>
-      <button type="button" id="spirit-menu-btn" class="puzzle-btn">✨ 跟樹靈說話</button>
+      <button type="button" id="puzzle-menu-btn" class="puzzle-btn">公園謎題</button>
+      <button type="button" id="spirit-menu-btn" class="puzzle-btn">跟樹靈說話</button>
     </div>
 
     <div id="ar-view" class="ar-view" hidden>
@@ -572,7 +574,7 @@
         <button type="button" id="ar-close-btn" class="ar-close">關閉</button>
       </div>
       <div id="ar-zoom" class="ar-zoom">
-        <label for="ar-zoom-slider">🔍 鏡頭縮放 <span id="ar-zoom-readout">1×</span> / <span id="ar-zoom-max">30×</span></label>
+        <label for="ar-zoom-slider">鏡頭縮放 <span id="ar-zoom-readout">1×</span> / <span id="ar-zoom-max">30×</span></label>
         <input id="ar-zoom-slider" type="range" min="1" max="30" step="0.1" value="1">
       </div>
       <p id="ar-status" class="ar-status">把鏡頭對準樹木，系統會用 GPS 配對附近樹木。</p>
@@ -599,7 +601,7 @@
       <h2 id="scan-title">掃描樹木 QR Code</h2>
       <div id="reader" class="qr-reader"></div>
       <div id="zoom-box" class="zoom-box">
-        <label for="zoom-slider" class="zoom-label">🔍 鏡頭縮放 <span id="zoom-readout">1×</span> / <span id="zoom-max">30×</span></label>
+        <label for="zoom-slider" class="zoom-label">鏡頭縮放 <span id="zoom-readout">1×</span> / <span id="zoom-max">30×</span></label>
         <input id="zoom-slider" type="range" min="1" max="30" step="0.1" value="1">
         <p class="zoom-hint">在小徑上把花圃裡的樹牌放大來看，最高 30 倍。放大的畫面會用來掃描。</p>
       </div>
@@ -722,7 +724,7 @@
           <source srcset="./assets/images/feature-garden.webp" type="image/webp">
           <img src="./assets/images/feature-garden.png" width="440" height="440" alt="浮島上的小樹旁放着金色澆水壺">
         </picture>
-        <h2 id="garden-title" class="garden-title">🏡 我的虛擬園圃</h2>
+        <h2 id="garden-title" class="garden-title">我的虛擬園圃</h2>
         <p class="modal-desc">消耗肥料讓你的樹苗成長茁壯！</p>
       </div>
       <div id="garden-body" class="grid-scroll"></div>
@@ -735,7 +737,7 @@
   <div id="cards-modal" class="modal-backdrop">
     <div class="game-modal collection-modal" role="dialog" aria-modal="true" aria-labelledby="cards-title">
       <div class="center-copy">
-        <h2 id="cards-title" class="collection-title">🌳 樹木卡牌圖鑑</h2>
+        <h2 id="cards-title" class="collection-title">樹木卡牌圖鑑</h2>
         <p class="modal-desc">探索公園並掃描 QR Code 來解鎖更多樹木！</p>
       </div>
       <div id="cards-body" class="grid-scroll"></div>
@@ -765,7 +767,7 @@
     <div class="reveal-modal" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
       <h2 id="reveal-title" class="reveal-heading">解鎖新卡牌！</h2>
       <div class="reveal-card">
-        <span class="reveal-icon">🌳</span>
+        <span class="reveal-icon" aria-hidden="true"></span>
         <span id="reveal-name" class="reveal-name"></span>
         <span class="reveal-sub">★ 等級 1 幼苗 ★</span>
       </div>
@@ -1507,8 +1509,8 @@
 
     function renderHud() {
       $("streak-pill").textContent = "連續簽到：" + liveStreak(player) + " 天";
-      $("fertilizer-pill").textContent = "🌱 肥料：" + player.fertilizer;
-      $("species-pill").textContent = "📖 已收集：" + player.collectedSpecies.length + " 種";
+      $("fertilizer-pill").textContent = "肥料：" + player.fertilizer;
+      $("species-pill").textContent = "已收集：" + player.collectedSpecies.length + " 種";
       const done = player.lastCheckinDate === localDateKey();
       checkinMenuBtn.textContent = done ? "今日已簽到" : "每日簽到";
       checkinMenuBtn.classList.toggle("is-done", done);
@@ -1596,7 +1598,7 @@
       homeLink.hidden = Boolean(settingsOpen && !inPark);
       switchBtn.hidden = !inPark;
       leaveBtn.hidden = !inPark;
-      switchBtn.textContent = view3d ? "🗺️ 2D 樹木分佈" : "🚶‍♂️ 3D 虛擬漫遊";
+      switchBtn.textContent = view3d ? "2D 樹木分佈" : "3D 虛擬漫遊";
       locateBtn.hidden = inPark && view3d;
       sceneLayer.classList.toggle("is-walk-ar", Boolean(inPark && view3d && walkArOn));
       $("walk-ar-btn").hidden = !(inPark && view3d && !walkArOn);
@@ -1612,7 +1614,7 @@
           ? "AR 對位只係大約 · 點一下樹木"
           : "拖曳轉向 · 搖桿或 WASD 步行 · 點一下樹木";
       }
-      menuBtn.textContent = menuOpen ? "❌ 關閉選單" : "🎒 行動選單";
+      menuBtn.textContent = menuOpen ? "關閉選單" : "行動選單";
       actionMenu.classList.toggle("show", menuOpen);
       parkSelect.disabled = !mockGps;
       renderTreeTip();
@@ -1691,7 +1693,7 @@
       parks.forEach((park) => {
         const marker = L.marker([park.lat, park.lng], { icon }).addTo(parksLayer);
         marker.bindPopup(
-          '<div class="park-popup"><div class="park-popup-name">🌳 ' + escapeHtml(park.name) +
+          '<div class="park-popup"><div class="park-popup-name">' + escapeHtml(park.name) +
           '</div><div class="park-popup-count">包含 ' + park.count +
           ' 棵樹木</div><button type="button" class="enter-park-btn" data-park="' +
           encodeURIComponent(park.name) + '">進入公園</button></div>'
@@ -1699,7 +1701,7 @@
       });
       const playerMarker = L.circleMarker([playerPos.lat, playerPos.lng], {
         radius: 8, color: "#fff", weight: 2, fillColor: "#3498db", fillOpacity: 1,
-      }).bindPopup("<b>📍 目前位置</b>").addTo(map);
+      }).bindPopup("<b>目前位置</b>").addTo(map);
       const virtualMarker = L.circleMarker([HONG_KONG.lat, HONG_KONG.lng], {
         radius: 7, color: "#fff", weight: 2, fillColor: "#e74c3c", fillOpacity: 1,
       }).bindPopup("<b>🚶 你的虛擬位置</b>");
@@ -2209,7 +2211,7 @@
         const label = document.createElement("span");
         label.textContent = "第" + (index + 1) + "天";
         const strong = document.createElement("strong");
-        strong.textContent = reward + "🌱";
+        strong.textContent = String(reward);
         cell.append(label, strong);
         week.appendChild(cell);
       });
@@ -2260,7 +2262,7 @@
         button.className = "upgrade-btn" + (maxed ? " max" : "");
         button.disabled = maxed;
         button.dataset.species = species;
-        button.textContent = maxed ? "已達最高級" : "升級 (消耗 1 🌱)";
+        button.textContent = maxed ? "已達最高級" : "升級 (消耗 1 肥料)";
         card.append(icon, title, levelText, button);
         grid.appendChild(card);
       });
@@ -2298,7 +2300,7 @@
         card.className = "tcg-card";
         const icon = document.createElement("span");
         icon.className = "card-icon";
-        icon.textContent = "🌳";
+        icon.setAttribute("aria-hidden", "true");
         const name = document.createElement("span");
         name.textContent = species;
         card.append(icon, name);
@@ -2309,7 +2311,7 @@
         locked.className = "tcg-card locked";
         const icon = document.createElement("span");
         icon.className = "card-icon";
-        icon.textContent = "❓";
+        icon.setAttribute("aria-hidden", "true");
         const name = document.createElement("span");
         name.textContent = "未解鎖";
         locked.append(icon, name);

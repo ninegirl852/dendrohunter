@@ -1,0 +1,205 @@
+.game-root {
+  background: var(--forest-deep);
+  color: var(--ink);
+  font-family: var(--font);
+}
+.tree-info-panel {
+  border-color: var(--forest);
+  background: rgba(255, 253, 248, 0.96);
+  box-shadow: var(--shadow-soft);
+}
+.tree-info-panel h4 { color: var(--forest); }
+.tree-info-panel p { color: var(--muted); }
+.tree-info-close { color: var(--muted); }
+.streak-pill, .fertilizer-pill, .species-pill {
+  box-shadow: var(--shadow-soft);
+  font-weight: var(--weight-bold);
+}
+.streak-pill {
+  background: var(--sun);
+  color: var(--forest-deep);
+}
+.fertilizer-pill, .species-pill {
+  background: var(--forest);
+  color: var(--on-forest);
+  border-color: var(--forest);
+}
+.settings-btn, .home-link, .locate-btn {
+  border-color: rgba(245, 243, 233, 0.35);
+  background: var(--card);
+  color: var(--forest);
+}
+.switch-view-btn, .walk-ar-btn {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--on-forest);
+}
+.leave-park-btn, .walk-ar-exit {
+  border-color: var(--forest-deep);
+  background: var(--sun);
+  color: var(--forest-deep);
+}
+.settings-panel {
+  border-color: var(--forest);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.settings-panel h3 { color: var(--forest); border-bottom-color: rgba(36, 75, 55, 0.16); }
+.gps-box { border-color: rgba(36, 75, 55, 0.16); background: var(--leaf); color: var(--ink); }
+.gps-muted { color: var(--muted); }
+.gps-mock { color: #7a5414; }
+.gps-ok { color: var(--ok); }
+.gps-bad { color: var(--danger); }
+.park-select { border-color: rgba(36, 75, 55, 0.2); background: #fff; color: var(--ink); }
+.settings-rule { border-top-color: rgba(36, 75, 55, 0.16); }
+.reset-btn, .retry-btn, .reset-confirm { background: var(--danger); }
+.puzzle-jump-btn, .choice-btn, .puzzle-btn { background: var(--forest); color: var(--on-forest); }
+.puzzle-note { color: var(--muted); }
+.locate-btn { color: var(--forest); }
+.locate-btn svg { display: block; margin: 0 auto; }
+.toast-bar {
+  background: var(--forest-deep);
+  color: var(--on-forest);
+  box-shadow: var(--shadow);
+}
+.action-menu-btn {
+  background: var(--sun);
+  color: var(--forest-deep);
+}
+.action-menu {
+  border-color: var(--forest);
+  background: var(--card);
+}
+.action-menu button {
+  background: var(--leaf);
+  color: var(--forest);
+  box-shadow: none;
+}
+.action-menu .checkin-btn {
+  background: var(--forest);
+  color: var(--on-forest);
+}
+.checkin-btn.is-done, .confirm-btn.is-done { background: #c5d0c6; color: var(--forest-deep); }
+.garden-btn, .collection-btn, .scan-btn, .real-scan-btn, .ar-btn, .puzzle-btn {
+  background: var(--leaf);
+  color: var(--forest);
+}
+.checkin-streak { color: var(--forest); }
+.checkin-note { color: #7a5414; }
+.checkin-day {
+  border-color: rgba(36, 75, 55, 0.16);
+  background: var(--leaf);
+  color: var(--forest);
+}
+.checkin-day.today { border-color: var(--forest); box-shadow: 0 0 0 2px rgba(36, 75, 55, 0.2); }
+.checkin-day.done { border-color: var(--forest); background: var(--forest); color: var(--on-forest); }
+.loading-overlay {
+  background: rgba(27, 58, 42, 0.92);
+  color: var(--on-forest);
+}
+.spinner {
+  border-color: rgba(245, 243, 233, 0.28);
+  border-top-color: var(--sun);
+}
+.modal-backdrop { background: rgba(16, 32, 24, 0.55); }
+.game-modal {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.game-modal h2, .garden-title, .collection-title { color: var(--forest); }
+.modal-desc, .scan-message, .zoom-hint, .nearby-copy { color: var(--muted); }
+.field-error { color: var(--danger); }
+.species-input { border-color: rgba(36, 75, 55, 0.2); color: var(--ink); }
+.species-input[aria-invalid="true"] { border-color: var(--danger); }
+.zoom-label { color: var(--forest); }
+.zoom-box input[type="range"] { accent-color: var(--forest); }
+.nearby-box { background: var(--leaf); }
+.nearby-tree { color: var(--forest); }
+.nearby-tree button, .tree-checkin-btn, .confirm-btn, .enter-park-btn {
+  background: var(--forest);
+  color: var(--on-forest);
+}
+.cancel-btn { background: var(--leaf); color: var(--forest); }
+.tcg-card {
+  border-color: var(--sun);
+  background: var(--forest);
+  color: var(--on-forest);
+}
+.tcg-card.locked { border-color: #c5d0c6; background: #e4ebe3; color: var(--muted); }
+.card-icon, .stage-icon, .reveal-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 6px;
+  border-radius: 0 70% 0 70%;
+  background: var(--sun);
+  transform: rotate(-28deg);
+  font-size: 0;
+  color: transparent;
+}
+.garden-card {
+  border-color: var(--green);
+  background: var(--leaf);
+}
+.garden-card h4 { color: var(--forest); }
+.level-text { background: rgba(255, 253, 248, 0.8); color: var(--ink); }
+.upgrade-btn { background: var(--forest); color: var(--on-forest); }
+.upgrade-btn.max { background: var(--sun); color: var(--forest-deep); }
+.empty-copy { color: var(--muted); }
+.reveal-heading { color: var(--on-forest); }
+.reveal-card {
+  border-color: var(--card);
+  background: var(--sun);
+  color: var(--forest-deep);
+  box-shadow: 0 0 40px rgba(232, 201, 106, 0.55);
+}
+.reveal-name, .reveal-sub { color: var(--forest-deep); text-shadow: none; }
+.reveal-close { background: var(--sun); color: var(--forest-deep); }
+.park-popup-name { color: var(--forest); }
+.park-popup-count { color: var(--muted); }
+.dialogue-box {
+  border-color: var(--sun);
+  background: var(--card);
+  color: var(--ink);
+}
+.dialogue-portrait { border-color: var(--forest); background: var(--leaf); }
+.dialogue-name { color: var(--forest); }
+.dialogue-role { color: var(--muted); }
+.dialogue-kicker { color: var(--green); }
+.dialogue-text { color: var(--ink); }
+.dialogue-choice {
+  border-color: var(--forest);
+  background: var(--leaf);
+  color: var(--forest);
+}
+.dialogue-choice:active { background: #d5e6d4; }
+.dialogue-choice-quiet {
+  border-color: rgba(36, 75, 55, 0.28);
+  background: transparent;
+  color: var(--muted);
+}
+.leaflet-tooltip.search-area-label { background: rgba(36, 75, 55, 0.92); }
+.ar-view, .ar-video, .ar-fallback { background: var(--forest-deep); color: var(--on-forest); }
+.ar-fallback { color: var(--on-forest-soft); }
+.ar-close { background: var(--card); color: var(--forest); }
+.ar-reticle { border-color: rgba(232, 201, 106, 0.9); }
+.ar-zoom { background: rgba(27, 58, 42, 0.72); }
+.ar-zoom input { accent-color: var(--sun); }
+.ar-overlay, .ar-detail-card {
+  border-color: var(--sun);
+  background: rgba(255, 253, 248, 0.96);
+  color: var(--ink);
+}
+.ar-overlay strong, .ar-detail-card h3 { color: var(--forest); }
+.ar-overlay small, .ar-detail-card .sci { color: var(--muted); }
+.ar-detail-row b { color: var(--green); }
+.ar-choice {
+  border-color: var(--forest);
+  background: var(--leaf);
+  color: var(--forest);
+}
+.ar-detail-close { background: var(--sun); color: var(--forest-deep); }
+.walk-ar-status { background: rgba(27, 58, 42, 0.82); color: var(--on-forest); }
+.walk-ar-nudge button { background: var(--card); color: var(--forest); }
+.walk-hint { background: rgba(27, 58, 42, 0.78); }

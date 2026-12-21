@@ -13,7 +13,8 @@
   <meta property="og:locale" content="zh_HK">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/home.css">
 </head>
 <body>
@@ -21,10 +22,10 @@
   <header class="site-header">
     <div class="nav-bar">
       <a class="brand" id="brand-home" href="#top">
-        <span aria-hidden="true">🌳</span>
+        <span class="brand-mark" aria-hidden="true">木</span>
         <span data-i18n="brand">DendroHunter 城木獵人</span>
       </a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">☰</button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">選單</button>
       <nav id="site-nav" class="nav-links" aria-label="主要導覽">
         <a href="#top" data-i18n="navHome" aria-current="page">首頁</a>
         <a href="./school.html" data-i18n="navAcademy">AI 樹木學堂</a>
@@ -89,11 +90,11 @@
           </a>
           <a class="feature-card" href="./explorer.html">
             <span class="feature-icon" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="5" width="16" height="18" rx="3" stroke="#244B37" stroke-width="1.8"/><path d="M10 11h8M10 15h8M10 19h5" stroke="#4F805B" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg width="72" height="72" viewBox="0 0 28 28" fill="none"><rect x="6" y="5" width="16" height="18" rx="3" stroke="#244B37" stroke-width="1.8"/><path d="M10 11h8M10 15h8M10 19h5" stroke="#4F805B" stroke-width="1.8" stroke-linecap="round"/></svg>
             </span>
             <h3 data-i18n="cardCheckTitle">打卡與樹木觀察</h3>
             <p data-i18n="cardCheckText">記錄每一次發現，觀察樹木花果、葉片及周邊生態。</p>
-            <span class="badge badge-live" data-i18n="checkBadge">遊戲內可打卡；觀察紀錄籌備中</span>
+            <span class="badge badge-live" data-i18n="checkBadge">可在遊戲內打卡</span>
           </a>
           <a class="feature-card" href="./stories.html">
             <picture class="feature-art">
@@ -148,7 +149,7 @@
             <article class="mini-card"><h3 data-i18n="elders">長者及居民：分享故事與回憶</h3></article>
             <article class="mini-card"><h3 data-i18n="partners">學校及社區伙伴：共同參與活動</h3></article>
           </div>
-          <p class="note" data-i18n="communityNote">一樹一故事現在可以投稿。投稿只儲存在此裝置，不會公開到網上。社區活動仍在籌備，亦未有已公布的合作機構或已舉辦活動。</p>
+          <p class="note" data-i18n="communityNote">一樹一故事現在可以投稿。投稿只儲存在此裝置，不會公開到網上。社區活動與合作機構稍後公布。</p>
           <div class="section-actions">
             <a class="btn btn-primary" href="./story-submit.html" data-i18n="shareStory">分享你的樹木故事</a>
           </div>
@@ -175,8 +176,8 @@
     <section class="section section-alt" id="events">
       <div class="section-inner">
         <h2 data-i18n="eventsTitle">社區活動</h2>
-        <p class="section-lead" data-i18n="eventsText">社區活動功能籌備中。目前沒有已公布的活動或合作機構名單。</p>
-        <p><span class="badge" data-i18n="preparing">功能籌備中</span></p>
+        <p class="section-lead" data-i18n="eventsText">社區活動稍後公布。目前沒有已公布的活動或合作機構名單。</p>
+        <p><span class="badge" data-i18n="preparing">稍後公布</span></p>
       </div>
     </section>
 
@@ -210,7 +211,7 @@
           <a href="./stories.html" data-i18n="navStories">社區故事</a>
           <a href="#contact" data-i18n="contact">聯絡資訊</a>
         </div>
-        <p class="footer-meta" data-i18n="contactText">公開聯絡方式功能籌備中。</p>
+        <p class="footer-meta" data-i18n="contactText">公開聯絡方式稍後公布。</p>
       </div>
       <div>
         <p><strong data-i18n="brand">DendroHunter 城木獵人</strong></p>

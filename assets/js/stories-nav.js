@@ -5,6 +5,7 @@
   function setNav(open) {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "關閉" : "選單";
   }
   toggle.addEventListener("click", function () {
     setNav(!nav.classList.contains("is-open"));

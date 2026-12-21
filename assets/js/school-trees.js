@@ -37,7 +37,7 @@
       card.href = "./school-tree.html?name=" + encodeURIComponent(item.chinese);
       const illust = document.createElement("div");
       illust.className = "tree-illust";
-      illust.textContent = "插圖佔位";
+      illust.setAttribute("aria-hidden", "true");
       const title = document.createElement("h2");
       S.text(title, item.chinese);
       const meta = document.createElement("p");
