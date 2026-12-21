@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="樹木問題插畫：枯枝、樹幹損傷與傾斜">
+  <rect width="640" height="400" fill="#F5F3E9"/>
+  <circle cx="96" cy="72" r="34" fill="#E8C96A"/>
+  <path d="M0 300c100-30 180-10 280 6s180 16 360-18v112H0z" fill="#D7E4D4"/>
+  <g transform="rotate(-12 250 220)">
+    <rect x="236" y="150" width="22" height="170" rx="8" fill="#6B4A32"/>
+    <path d="M247 168c-40-8-62 18-54 42" fill="none" stroke="#8A6A45" stroke-width="10" stroke-linecap="round"/>
+    <path d="M248 196c46-20 78 4 70 34" fill="none" stroke="#8A6A45" stroke-width="10" stroke-linecap="round"/>
+    <path d="M236 230h22" stroke="#8E2F28" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g fill="#7A8F62">
+    <ellipse cx="430" cy="168" rx="54" ry="36"/>
+    <ellipse cx="470" cy="150" rx="28" ry="20"/>
+  </g>
+  <rect x="438" y="196" width="16" height="120" rx="6" fill="#6B4A32"/>
+  <path d="M404 188c18 8 28 4 40-8" fill="none" stroke="#C9A84A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M470 176c16 10 30 8 42-4" fill="none" stroke="#C9A84A" stroke-width="6" stroke-linecap="round"/>
+  <rect x="120" y="250" width="90" height="14" rx="4" fill="#8A6A45" transform="rotate(18 165 257)"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="公園美景插畫：洋紫荊、木棉、鳳凰木與樹蔭">
+  <rect width="640" height="400" fill="#E7F0E5"/>
+  <circle cx="520" cy="78" r="42" fill="#E8C96A"/>
+  <path d="M0 280c80-40 150-20 230 0s160 30 250-10 160-20 160-20v150H0z" fill="#4F805B"/>
+  <path d="M0 320c90-24 170-8 250 8s150 18 240-6 150-16 150-16v94H0z" fill="#244B37"/>
+  <g fill="#8A3D68">
+    <circle cx="168" cy="168" r="18"/>
+    <circle cx="198" cy="150" r="16"/>
+    <circle cx="146" cy="148" r="14"/>
+    <circle cx="186" cy="186" r="15"/>
+  </g>
+  <rect x="176" y="196" width="10" height="92" rx="4" fill="#6B4A32"/>
+  <g fill="#C65A3A">
+    <circle cx="318" cy="142" r="16"/>
+    <circle cx="346" cy="128" r="14"/>
+    <circle cx="300" cy="124" r="13"/>
+    <circle cx="332" cy="160" r="14"/>
+  </g>
+  <rect x="326" y="176" width="10" height="112" rx="4" fill="#6B4A32"/>
+  <g fill="#E07A2F">
+    <circle cx="468" cy="156" r="20"/>
+    <circle cx="500" cy="140" r="16"/>
+    <circle cx="444" cy="138" r="15"/>
+    <circle cx="486" cy="176" r="16"/>
+  </g>
+  <rect x="476" y="188" width="10" height="100" rx="4" fill="#6B4A32"/>
+  <ellipse cx="250" cy="292" rx="70" ry="16" fill="#1B3A2A" opacity=".18"/>
+</svg>

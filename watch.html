@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社區樹木觀察｜DendroHunter 城木獵人</title>
+  <meta name="description" content="發現公園之美，記錄樹木點滴。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/watch.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">木</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">選單</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./school.html">AI 樹木學堂</a>
+        <a href="./explorer.html">探索地圖</a>
+        <a href="./stories.html">社區故事</a>
+        <a href="./watch.html" aria-current="page">樹木觀察</a>
+        <a href="./index.html#events">社區活動</a>
+        <a href="./explorer.html?panel=garden">我的園圃</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="watch-hero">
+      <div class="watch-hero-inner">
+        <p class="kicker">TREE WATCH</p>
+        <h1>社區樹木觀察</h1>
+        <p class="lead">每一次分享與觀察，都讓我們更了解身邊的綠色社區。</p>
+        <p class="watch-slogan">發現公園之美，記錄樹木點滴。</p>
+      </div>
+    </section>
+    <p class="watch-banner" id="watch-banner"></p>
+    <div class="watch-main">
+      <div class="watch-cards">
+        <article class="watch-card watch-card-scenery">
+          <img src="./assets/images/watch-scenery.svg" width="640" height="400" alt="插畫：洋紫荊、木棉、鳳凰木與公園樹蔭">
+          <div class="watch-card-body">
+            <h2>公園美景分享 🌸</h2>
+            <p>發現公園裡漂亮的樹木、盛開的花朵及自然景色？拍下來，與大家分享！</p>
+            <a class="btn btn-primary" href="./watch-share.html">分享公園美景</a>
+          </div>
+        </article>
+        <article class="watch-card watch-card-problem">
+          <img src="./assets/images/watch-problem.svg" width="640" height="400" alt="插畫：枯枝、樹幹損傷與傾斜的樹木">
+          <div class="watch-card-body">
+            <h2>樹木問題回報 🌳</h2>
+            <p>發現樹木有異常、枯枝或損傷？記錄下來，讓更多人關注社區樹木。</p>
+            <a class="btn btn-primary" href="./watch-report.html">回報樹木問題</a>
+          </div>
+        </article>
+      </div>
+      <aside class="watch-tip">
+        <picture>
+          <source srcset="./assets/images/xiaozi.webp" type="image/webp">
+          <img src="./assets/images/xiaozi.png" width="72" height="72" alt="樹木精靈小紫">
+        </picture>
+        <p><strong>小紫：</strong>看到漂亮的花朵或樹木時，不妨拍下來，記錄這個季節的自然景色！觀察樹木時，可以留意樹葉、樹枝及樹幹有沒有明顯變化。</p>
+      </aside>
+      <section class="watch-safety">
+        <h2>觀察時請注意安全</h2>
+        <ul>
+          <li>請不要攀爬樹木，也不要走近看起來危險的枝幹。</li>
+          <li>請不要自行剪枝。</li>
+          <li>單憑觀察，不能判斷樹木是否患病，也不能判斷有沒有倒塌風險。</li>
+          <li>如果情況明顯危險，請遠離，並通知相關管理部門。</li>
+          <li>在此回報，並不代表已通知政府或管理單位。</li>
+          <li>請不要公開電話、住址或其他私人資料。</li>
+        </ul>
+      </section>
+      <div class="watch-toolbar">
+        <h2>社區觀察紀錄</h2>
+        <a class="btn btn-secondary" href="./watch-mine.html">我的觀察</a>
+      </div>
+      <div class="watch-filters" id="watch-filters" role="group" aria-label="篩選觀察紀錄">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="scenery" aria-pressed="false">公園美景分享</button>
+        <button type="button" data-filter="problem" aria-pressed="false">樹木問題回報</button>
+      </div>
+      <p class="watch-empty" id="watch-empty" hidden></p>
+      <div class="watch-grid" id="watch-grid"></div>
+      <section class="watch-map-wrap">
+        <h2>觀察地圖</h2>
+        <p class="watch-map-note">地圖只顯示已通過、而且投稿者有提供位置的紀錄。公開位置會經過約略處理。沒有座標的紀錄只會出現在上方列表。</p>
+        <div id="watch-map" role="region" aria-label="社區樹木觀察地圖"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="section-inner footer-grid">
+      <div>
+        <h2>一起發現・一起分享・一起守護</h2>
+        <div class="footer-links">
+          <a href="./index.html">首頁</a>
+          <a href="./watch.html">樹木觀察</a>
+          <a href="./watch-mine.html">我的觀察</a>
+          <a href="./watch-admin.html">觀察審核</a>
+        </div>
+      </div>
+      <div>
+        <p><strong>DendroHunter 城木獵人</strong></p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./assets/js/tree-watch-config.js"></script>
+  <script src="./assets/js/tree-watch-store.js"></script>
+  <script src="./assets/js/tree-watch-common.js"></script>
+  <script src="./assets/js/tree-watch-home.js"></script>
+</body>
+</html>

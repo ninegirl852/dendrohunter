@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回報樹木問題｜社區樹木觀察</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/watch.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">木</span><span>DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">選單</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./school.html">AI 樹木學堂</a>
+        <a href="./explorer.html">探索地圖</a>
+        <a href="./stories.html">社區故事</a>
+        <a href="./watch.html" aria-current="page">樹木觀察</a>
+        <a href="./index.html#events">社區活動</a>
+        <a href="./explorer.html?panel=garden">我的園圃</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="watch-main">
+    <section class="watch-hero">
+      <h1>回報樹木問題</h1>
+      <p class="lead">發現樹木有異常、枯枝或損傷？記錄下來，讓更多人關注社區樹木。</p>
+    </section>
+    <p class="watch-banner" id="watch-banner"></p>
+    <aside class="watch-tip">
+      <picture>
+        <source srcset="./assets/images/xiaozi.webp" type="image/webp">
+        <img src="./assets/images/xiaozi.png" width="72" height="72" alt="樹木精靈小紫">
+      </picture>
+      <p><strong>小紫：</strong>觀察樹木時，可以留意樹葉、樹枝及樹幹有沒有明顯變化。</p>
+    </aside>
+    <section class="watch-safety">
+      <h2>回報前請先看一看</h2>
+      <ul>
+        <li>請不要攀爬樹木，也不要走近看起來危險的枝幹。</li>
+        <li>請不要自行剪枝。</li>
+        <li>單憑觀察，不能判斷樹木是否患病，也不能判斷有沒有倒塌風險。</li>
+        <li>如果情況明顯危險，請遠離，並通知相關管理部門。</li>
+        <li>在此回報，並不代表已通知政府或管理單位。</li>
+      </ul>
+    </section>
+    <form class="watch-form" id="watch-form" data-kind="problem" novalidate>
+      <label>問題類別（必填）
+        <select id="problem-select" required></select>
+        <span class="field-error" id="problem-error" hidden></span>
+      </label>
+      <label>公園或地點（必填）
+        <input id="location-input" maxlength="80" required>
+        <span class="field-error" id="location-error" hidden></span>
+      </label>
+      <label>樹木名稱（選填）
+        <input id="tree-input" maxlength="40">
+      </label>
+      <label>問題描述（必填）
+        <textarea id="content-input" maxlength="2000" required></textarea>
+        <span class="field-error" id="content-error" hidden></span>
+      </label>
+      <label>觀察日期
+        <input id="date-input" type="date">
+      </label>
+      <label>照片（選填，最多 5 張）
+        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <span class="hint">只接受 JPG、PNG 或 WebP。可預覽、刪除後再選。照片會先壓縮再儲存。</span>
+        <span class="field-error" id="photo-error" hidden></span>
+      </label>
+      <div class="photo-preview" id="photo-preview"></div>
+      <div class="gps-box">
+        <label class="watch-consent"><input id="gps-consent" type="checkbox"> 我同意在此裝置取得目前位置，方便之後在地圖上顯示大約地點。</label>
+        <button class="btn btn-secondary" id="gps-btn" type="button">取得目前位置</button>
+        <p class="hint" id="gps-status">位置是選填。未能取得時，只要填寫公園或地點即可。</p>
+        <span class="field-error" id="gps-error" hidden></span>
+      </div>
+      <label>投稿者身份
+        <select id="role-select"></select>
+      </label>
+      <label>顯示名稱
+        <input id="name-input" maxlength="30" placeholder="可用暱稱，不需要真實姓名">
+      </label>
+      <p class="hint">請不要填寫電話、住址或其他私人資料。公開頁只會顯示約略位置。</p>
+      <button class="btn btn-primary" id="submit-btn" type="submit">送交審核</button>
+    </form>
+    <p class="success-box" id="submit-success" hidden></p>
+    <p class="status-line" id="submit-status" role="status"></p>
+  </main>
+  <script src="./assets/js/tree-watch-config.js"></script>
+  <script src="./assets/js/tree-watch-store.js"></script>
+  <script src="./assets/js/tree-watch-common.js"></script>
+  <script src="./assets/js/tree-watch-form.js"></script>
+</body>
+</html>

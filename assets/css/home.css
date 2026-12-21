@@ -354,7 +354,7 @@ h2 { margin: 0 0 10px; font-size: var(--text-2xl); }
   .hero-visual img { width: min(100%, 340px); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
   .nav-bar { gap: 8px; }
   .brand { flex: 1 1 auto; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
@@ -381,6 +381,9 @@ h2 { margin: 0 0 10px; font-size: var(--text-2xl); }
     background: var(--leaf);
     color: var(--forest);
   }
+}
+
+@media (max-width: 760px) {
   .card-grid, .mini-grid { grid-template-columns: 1fr; }
   .section { padding: var(--space-8) 0; }
   h1 { font-size: 2rem; }
