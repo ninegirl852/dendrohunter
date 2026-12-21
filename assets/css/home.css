@@ -183,6 +183,23 @@ h2 { margin: 0 0 10px; font-size: var(--text-2xl); }
   position: relative;
   z-index: 1;
 }
+.hero-visual-scene {
+  padding: 0;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--leaf);
+}
+.hero-visual-scene picture,
+.hero-visual-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 82% 42%;
+}
 .petal, .leaf-dot, .glow {
   position: absolute;
   pointer-events: none;
@@ -243,6 +260,25 @@ h2 { margin: 0 0 10px; font-size: var(--text-2xl); }
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.feature-art-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--leaf);
+}
+.feature-art-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 28%;
+}
+.feature-art-stories img {
+  object-position: 46% 58%;
 }
 .feature-card h3, .mini-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
 .feature-card p, .mini-card p, .role-card p { margin: 0; color: var(--muted); }
@@ -352,6 +388,17 @@ h2 { margin: 0 0 10px; font-size: var(--text-2xl); }
   .hero-inner, .split, .garden-panel, .footer-grid { grid-template-columns: 1fr; }
   .hero-visual { min-height: 320px; order: -1; }
   .hero-visual img { width: min(100%, 340px); }
+  .hero-visual-scene,
+  .hero-visual-scene picture,
+  .hero-visual-scene img {
+    min-height: 0;
+    max-height: none;
+  }
+  .hero-visual-scene img {
+    width: 100%;
+    height: auto;
+    object-position: 78% 40%;
+  }
 }
 
 @media (max-width: 1100px) {
