@@ -4,7 +4,16 @@
 }
 .stories-hero-inner, .stories-main {
   width: min(1120px, calc(100% - 32px));
+  max-width: 100%;
   margin: 0 auto;
+  min-width: 0;
+}
+.stories-toolbar, .story-form, .story-detail, .admin-panel, .setup-banner, .admin-item, .story-card {
+  max-width: 100%;
+  min-width: 0;
+}
+.story-card h2, .story-card p, .story-body, .story-meta, .setup-banner, .status-line {
+  overflow-wrap: anywhere;
 }
 .stories-hero h1 { margin-bottom: 8px; }
 .stories-toolbar, .story-form, .story-detail, .admin-panel, .setup-banner {
@@ -30,6 +39,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
   font-weight: 700;
   color: var(--forest);
   font-size: 0.95rem;
@@ -37,6 +48,10 @@
 .stories-toolbar input, .stories-toolbar select,
 .story-form input, .story-form select, .story-form textarea,
 .admin-panel input, .admin-panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   border: 1px solid rgba(36, 75, 55, 0.18);
   border-radius: 12px;

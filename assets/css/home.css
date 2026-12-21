@@ -62,10 +62,15 @@ button, a { font-family: inherit; }
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   text-decoration: none;
   font-weight: 700;
   color: var(--forest);
   white-space: nowrap;
+}
+.brand span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .brand span { font-size: 1.05rem; }
 .nav-toggle {
@@ -314,7 +319,9 @@ h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 }
 
 @media (max-width: 760px) {
-  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .nav-bar { gap: 8px; }
+  .brand { flex: 1 1 auto; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
   .nav-links {
     display: none;
     position: absolute;
