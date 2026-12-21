@@ -60,12 +60,6 @@
       }
       const body = document.createElement("div");
       body.className = "story-card-body";
-      if (story.demo || story.localDemo) {
-        const badge = document.createElement("span");
-        badge.className = "demo-badge";
-        badge.textContent = story.localDemo ? "示範模式" : "示範";
-        body.appendChild(badge);
-      }
       const title = document.createElement("h2");
       S.text(title, story.title);
       const summary = document.createElement("p");
@@ -93,7 +87,7 @@
       S.text(banner, "示範模式：投稿只儲存在此裝置");
     } else if (!S.isConfigured()) {
       banner.hidden = false;
-      S.text(banner, "投稿功能設定中。現在可以先閱讀清楚標示的示範故事。");
+      S.text(banner, "投稿功能設定中。現在可以先閱讀故事。");
     } else {
       banner.hidden = true;
     }
@@ -124,7 +118,7 @@
     fillSelect(treeFilter, unique(stories, "tree_name"), "全部樹木");
     fillSelect(locationFilter, unique(stories, "location"), "全部地點");
     fillSelect(typeFilter, S.STORY_TYPES, "全部類型");
-    S.text(empty, showingDemo ? "沒有符合的示範故事。" : "沒有符合的故事。");
+    S.text(empty, "沒有符合的故事。");
     render();
   }
 

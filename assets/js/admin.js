@@ -172,10 +172,6 @@
   function renderLocalStory(story) {
     const item = document.createElement("article");
     item.className = "admin-item";
-    const badge = document.createElement("span");
-    badge.className = "demo-badge";
-    badge.textContent = "示範模式";
-    item.appendChild(badge);
     const title = document.createElement("h2");
     S.text(title, story.title);
     item.appendChild(title);
@@ -210,7 +206,7 @@
           title: titleInput.value.trim(),
           content: body.value.trim()
         });
-        show("已儲存文字。這只改動此裝置上的示範資料。");
+        show("已儲存文字。");
       } catch (error) {
         show("未能儲存文字。");
       }
@@ -228,7 +224,7 @@
         });
         await loadLocalPending();
       } catch (error) {
-        show("未能通過這則示範投稿。");
+        show("未能通過這則投稿。");
       }
     });
     const reject = document.createElement("button");
@@ -240,7 +236,7 @@
         await window.DendroDemoStore.updateStory(story.id, { status: "rejected" });
         await loadLocalPending();
       } catch (error) {
-        show("未能拒絕這則示範投稿。");
+        show("未能拒絕這則投稿。");
       }
     });
     const remove = document.createElement("button");
@@ -252,7 +248,7 @@
         await window.DendroDemoStore.deleteStory(story.id);
         await loadLocalPending();
       } catch (error) {
-        show("未能刪除這則示範投稿。");
+        show("未能刪除這則投稿。");
       }
     });
     actions.appendChild(save);
@@ -267,7 +263,7 @@
     S.clear(list);
     const pending = await window.DendroDemoStore.listByStatus("pending");
     if (!pending.length) {
-      show("目前沒有待審的示範投稿。");
+      show("目前沒有待審投稿。");
       return;
     }
     show("");
@@ -279,7 +275,7 @@
   async function startDemo() {
     banner.hidden = false;
     S.text(banner, "示範模式：投稿只儲存在此裝置");
-    S.text(document.getElementById("admin-lead"), "這是模擬審核，沒有真正的登入保護。資料只存在此裝置，不會送到網上。");
+    S.text(document.getElementById("admin-lead"), "模擬審核，沒有登入保護。");
     document.getElementById("demo-admin-note").hidden = false;
     document.getElementById("logout-btn").hidden = true;
     document.getElementById("reset-demo-btn").hidden = false;
@@ -299,7 +295,7 @@
     try {
       await loadLocalPending();
     } catch (error) {
-      show("未能讀取此裝置的示範投稿。");
+      show("未能讀取此裝置的投稿。");
     }
   }
 

@@ -149,7 +149,7 @@
     if (S.isDemoMode()) {
       submitBtn.disabled = true;
       try {
-        if (!window.DendroDemoStore) throw new Error("未能使用此裝置的示範儲存。");
+        if (!window.DendroDemoStore) throw new Error("未能使用此裝置的儲存。");
         const photoFile = document.getElementById("photo-input").files[0];
         const photoBlob = photoFile ? await window.DendroDemoStore.compressPhoto(photoFile) : null;
         const youtube = YT.parseYouTube(document.getElementById("youtube-input").value);
@@ -169,7 +169,7 @@
           video_type: document.getElementById("video-type-select").value
         }, photoBlob);
         form.hidden = true;
-        S.text(status, "謝謝你分享故事！（示範模式）投稿已送交此裝置的審核區。");
+        S.text(status, "謝謝你分享故事！投稿已儲存在此裝置，並送交審核。");
       } catch (error) {
         S.text(status, error.message || "投稿未能儲存在此裝置。");
         submitBtn.disabled = false;

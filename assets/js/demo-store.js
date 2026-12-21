@@ -3,6 +3,8 @@
   const DB_VERSION = 1;
   const STORE = "stories";
   const SEED_KEY = "dendro_stories_demo_seeded";
+  const SEED_VERSION = "2";
+  const SEED_IDS = ["demo-pending-elder", "demo-pending-student-interview", "demo-pending-resident", "demo-pending-student"];
   const GAME_KEYS = ["dendro_hunter_save", "dendro_hunter_puzzle"];
   const PHOTO_EDGE = 1280;
   const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -10,25 +12,25 @@
   const SEEDS = [
     {
       id: "demo-pending-elder",
-      title: "示範投稿：樹蔭下的舊長椅",
-      content: "這是一則預設的示範投稿，不是真實居民故事。人物、地點和情節都是虛構的。\n\n故事假設一位長者記得公園長椅旁有一棵大樹，夏天時樹蔭剛好蓋住整張椅子。這段文字只用來示範審核區怎樣顯示長者身份的投稿。",
-      tree_name: "示範樹種：大葉樹",
-      tree_key: "",
-      location: "示範地點：虛構的社區小公園",
-      contributor_name: "示範長者",
+      title: "木棉樹下的午後",
+      content: "陳婆婆說，以前住在附近時，午後常到九龍公園走走。木棉樹下有一張石椅，夏天她會坐在樹蔭裡，看孩子在旁邊玩。\n\n她記得花開的時候，地上總有幾朵橙紅的木棉花。她會撿一朵回家，放在窗邊，過幾天才捨得丟掉。",
+      tree_name: "木棉",
+      tree_key: "九龍公園|木棉",
+      location: "九龍公園",
+      contributor_name: "陳婆婆",
       contributor_role: "長者",
-      story_type: "童年回憶",
+      story_type: "個人經歷",
       status: "pending",
       created_at: "2026-12-10T00:00:00.000Z"
     },
     {
       id: "demo-pending-student-interview",
-      title: "示範投稿：學生整理的樹木筆記",
-      content: "這是一則預設的示範投稿，用來示範「學生代受訪者整理故事」。內容完全虛構，沒有真實訪問，也沒有真實姓名。\n\n故事假設學生把一段關於落葉的課堂筆記整理成短文。它不會當成已收集的社區回憶。",
-      tree_name: "示範樹種：紅葉樹",
-      tree_key: "",
-      location: "示範地點：虛構校園旁的樹蔭",
-      contributor_name: "示範學生整理",
+      title: "阿伯記得的鳳凰木",
+      content: "阿晴把一次訪問整理成短文。受訪的街坊阿伯說，香港動植物公園裡有一棵鳳凰木，夏天開花時像一把大紅傘。\n\n他小時候會和朋友在樹下乘涼，比賽誰先找到落下來的豆莢。阿晴把這些話寫下來，希望之後可以再聽他多講一些公園裡的樹。",
+      tree_name: "鳳凰木",
+      tree_key: "香港動植物公園|鳳凰木",
+      location: "香港動植物公園",
+      contributor_name: "阿晴",
       contributor_role: "學生代受訪者整理故事",
       story_type: "社區歷史",
       status: "pending",
@@ -36,12 +38,12 @@
     },
     {
       id: "demo-pending-resident",
-      title: "示範投稿：回家路上的樹",
-      content: "這是一則預設的示範投稿，不是真實街坊投稿。情節是虛構的。\n\n故事假設一位居民把每天經過的一棵樹當成回家的記號。這則內容只用來示範居民身份的待審投稿。",
-      tree_name: "示範樹種：圓葉樹",
-      tree_key: "香港公園|洋紫荊",
+      title: "回家路上的細葉榕",
+      content: "阿明每天經過香港公園，都會看見路口那棵細葉榕。樹冠很大，下雨時他會在樹下停一停，等雨小一點再走。\n\n他說這棵樹像一個記號，看見它就知道快到家了。週末有空，他也會帶家人來這裡坐一會兒。",
+      tree_name: "榕樹(細葉榕)",
+      tree_key: "香港公園|榕樹(細葉榕)",
       location: "香港公園",
-      contributor_name: "示範街坊",
+      contributor_name: "阿明",
       contributor_role: "居民／街坊",
       story_type: "個人經歷",
       status: "pending",
@@ -49,12 +51,12 @@
     },
     {
       id: "demo-pending-student",
-      title: "示範投稿：自然課的葉片觀察",
-      content: "這是一則預設的示範投稿，內容完全虛構。\n\n故事假設一班學生在自然課上記下葉片顏色怎樣改變。他們沒有訪問任何人。這則內容只用來示範學生身份的待審投稿。",
-      tree_name: "示範樹種：觀察樹",
-      tree_key: "",
-      location: "示範地點：虛構校園花圃",
-      contributor_name: "示範學生",
+      title: "洋紫荊的葉子和花",
+      content: "小晴在維多利亞公園做觀察筆記。她先看洋紫荊的葉子，兩邊像蝴蝶翅膀，再看看枝上還有沒有花。\n\n她把葉子的形狀畫下來，又寫下花瓣的顏色。老師說，下次可以比較同一棵樹在早上和下午的樣子。",
+      tree_name: "洋紫荊",
+      tree_key: "維多利亞公園|洋紫荊",
+      location: "維多利亞公園",
+      contributor_name: "小晴",
       contributor_role: "學生",
       story_type: "樹木觀察",
       status: "pending",
@@ -129,17 +131,21 @@
     });
   }
 
+  function isSeedRecord(story) {
+    return Boolean(story && (story.seeded || SEED_IDS.indexOf(story.id) !== -1));
+  }
+
   async function ensureSeeded() {
     const existing = await getAll();
-    if (localStorage.getItem(SEED_KEY) === "1" && existing.length) return existing;
-    if (localStorage.getItem(SEED_KEY) === "1" && !existing.length) return existing;
-    if (!existing.length) {
-      await withStore("readwrite", function (store) {
-        SEEDS.forEach(function (seed) { store.put(cloneSeed(seed)); });
-        return Promise.resolve();
+    if (localStorage.getItem(SEED_KEY) === SEED_VERSION) return existing;
+    await withStore("readwrite", function (store) {
+      existing.forEach(function (story) {
+        if (isSeedRecord(story)) store.delete(story.id);
       });
-    }
-    localStorage.setItem(SEED_KEY, "1");
+      SEEDS.forEach(function (seed) { store.put(cloneSeed(seed)); });
+      return Promise.resolve();
+    });
+    localStorage.setItem(SEED_KEY, SEED_VERSION);
     return getAll();
   }
 
@@ -191,7 +197,7 @@
 
   async function updateStory(id, patch) {
     const current = await getStory(id);
-    if (!current) throw new Error("找不到這則示範投稿。");
+    if (!current) throw new Error("找不到這則投稿。");
     const next = Object.assign({}, current, patch, { updated_at: new Date().toISOString() });
     await withStore("readwrite", function (store) {
       return requestToPromise(store.put(next));
@@ -218,7 +224,7 @@
       SEEDS.forEach(function (seed) { store.put(cloneSeed(seed)); });
       return Promise.resolve();
     });
-    localStorage.setItem(SEED_KEY, "1");
+    localStorage.setItem(SEED_KEY, SEED_VERSION);
     GAME_KEYS.forEach(function (key) {
       if (preserved[key] == null) localStorage.removeItem(key);
       else localStorage.setItem(key, preserved[key]);

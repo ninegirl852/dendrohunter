@@ -16,22 +16,15 @@
     S.clear(root);
     root.hidden = false;
     missing.hidden = true;
-    if (story.localDemo) addText(root, "p", "示範模式", "demo-badge");
-    else if (story.demo) addText(root, "p", "示範", "demo-badge");
     addText(root, "h1", story.title);
     addText(root, "p", [story.tree_name, story.location].filter(Boolean).join(" · "), "story-meta");
     addText(root, "p", [story.contributor_name, story.contributor_role, S.formatDate(story.created_at)].filter(Boolean).join(" · "), "story-meta");
-    if (story.localDemo) {
-      addText(root, "p", "這是示範模式的故事，只儲存在此裝置，不會公開到網上。", "status-line");
-    } else if (story.demo) {
-      addText(root, "p", "這是示範故事，不是真實居民投稿，內容純屬虛構。", "status-line");
-    }
     const photo = S.publicPhotoUrl(story);
     if (photo) {
       const img = document.createElement("img");
       img.className = "story-photo";
       img.src = photo;
-      img.alt = story.demo || story.localDemo ? "示範故事配圖" : "故事照片";
+      img.alt = "故事照片";
       root.appendChild(img);
     }
     addText(root, "p", story.content, "story-body");
@@ -66,6 +59,9 @@
       actions.appendChild(map);
     }
     root.appendChild(actions);
+    if (S.isDemoMode()) {
+      addText(root, "p", "投稿只儲存在此裝置。", "status-line");
+    }
   }
 
   async function load() {
@@ -81,7 +77,7 @@
       if (approved.length) {
         root.hidden = true;
         missing.hidden = false;
-        S.text(missing, "示範故事已隱藏。請返回故事列表閱讀已公開的故事。");
+        S.text(missing, "這些故事已隱藏。請返回故事列表閱讀已公開的故事。");
         return;
       }
       render(demo);
