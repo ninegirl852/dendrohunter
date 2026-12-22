@@ -1,0 +1,99 @@
+.tutorial-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: end center;
+  padding: 16px;
+}
+.tutorial-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 32, 24, 0.62);
+}
+.tutorial-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--card);
+  color: var(--forest-deep);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 18px 18px 16px;
+}
+.tutorial-progress {
+  margin: 0 0 10px;
+  color: var(--pink);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-sm);
+}
+.tutorial-stage {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.tutorial-xiaozi {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+.tutorial-bubble {
+  position: relative;
+  min-width: 0;
+  background: var(--leaf);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+}
+.tutorial-bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 28px;
+  border-width: 8px 8px 8px 0;
+  border-style: solid;
+  border-color: transparent var(--leaf) transparent transparent;
+}
+.tutorial-bubble h2 {
+  margin: 0 0 6px;
+  color: var(--forest);
+  font-size: 1.15rem;
+}
+.tutorial-bubble p {
+  margin: 0;
+  color: var(--ink);
+}
+.tutorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tutorial-actions .btn { cursor: pointer; }
+.tutorial-actions .btn-secondary {
+  color: var(--forest);
+  border-color: rgba(36, 75, 55, 0.35);
+}
+.tutorial-actions .btn-secondary:hover { background: var(--leaf); }
+.tutorial-actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+body.tutorial-open { overflow: hidden; }
+
+@media (max-width: 520px) {
+  .tutorial-root { padding: 10px; place-items: end stretch; }
+  .tutorial-dialog { width: 100%; padding: 14px; border-radius: 22px; }
+  .tutorial-stage { grid-template-columns: 72px minmax(0, 1fr); gap: 8px; }
+  .tutorial-xiaozi { width: 72px; height: 72px; }
+  .tutorial-bubble::before { top: 18px; }
+  .tutorial-actions { justify-content: stretch; }
+  .tutorial-actions .btn { flex: 1 1 auto; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-dialog { scroll-behavior: auto; }
+}
