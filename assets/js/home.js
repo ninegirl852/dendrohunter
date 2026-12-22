@@ -45,6 +45,14 @@
       navWatch: "樹木觀察",
       navEvents: "社區活動",
       navGarden: "我的觀察日誌",
+      navGuide: "新手指南",
+      fabLabel: "❓ 新手教學",
+      fabAria: "新手教學",
+      modalTitle: "三種玩法，快速選擇",
+      modalClose: "關閉",
+      choiceHome: "🏠 我在家試玩",
+      choicePark: "🌳 我在公園尋樹",
+      choiceGuide: "📖 查看完整圖文教學",
       lang: "EN",
       kicker: "DISCOVER · LEARN · CONNECT",
       heroTitle: "探索每一棵樹，<br>連繫每一個社區。",
@@ -113,6 +121,14 @@
       navWatch: "Tree Watch",
       navEvents: "Community Events",
       navGarden: "My journal",
+      navGuide: "User guide",
+      fabLabel: "❓ Quick start",
+      fabAria: "Quick start",
+      modalTitle: "Choose a way to play",
+      modalClose: "Close",
+      choiceHome: "🏠 Try it at home",
+      choicePark: "🌳 Find trees in a park",
+      choiceGuide: "📖 Read the full guide",
       lang: "中文",
       kicker: "DISCOVER · LEARN · CONNECT",
       heroTitle: "Discover every tree,<br>connect every community.",
@@ -184,6 +200,10 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (node) {
       const key = node.getAttribute("data-i18n-alt");
       if (dict[key]) node.setAttribute("alt", dict[key]);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      const key = node.getAttribute("data-i18n-aria");
+      if (dict[key]) node.setAttribute("aria-label", dict[key]);
     });
     langBtn.setAttribute("aria-label", lang === "en" ? "Switch to Chinese" : "Switch to English");
     try { localStorage.setItem(storageKey, lang); } catch (error) { /* private mode */ }

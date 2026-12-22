@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新手指南｜DendroHunter 城木獵人</title>
+  <meta name="description" content="不知道從哪裡開始？讓小紫帶你認識城木獵人的三種玩法。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/guide.css">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#main" data-i18n="skip">跳至主要內容</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">木</span><span data-i18n="brand">DendroHunter 城木獵人</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">選單</button>
+      <nav id="site-nav" class="nav-links" aria-label="主要導覽">
+        <a href="./index.html" data-i18n="navHome">首頁</a>
+        <a href="./school.html" data-i18n="navAcademy">AI 樹木學堂</a>
+        <a href="./explorer.html" data-i18n="navMap">探索地圖</a>
+        <a href="./stories.html" data-i18n="navStories">榕樹頭講古</a>
+        <a href="./watch.html" data-i18n="navWatch">樹木觀察</a>
+        <a href="./index.html#events" data-i18n="navEvents">社區活動</a>
+        <a href="./journal.html" data-i18n="navGarden">我的觀察日誌</a>
+        <a href="./guide.html" data-i18n="navGuide" aria-current="page">新手指南</a>
+        <button class="lang-btn" id="lang-toggle" type="button" data-i18n="lang">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="section-inner guide-hero-inner">
+        <div>
+          <p class="kicker" data-i18n="kicker">USER GUIDE</p>
+          <h1 data-i18n="heroTitle">不知道從哪裡開始？讓小紫用 1 分鐘帶你玩轉城木獵人！</h1>
+          <p class="lead" data-i18n="heroLead">先選一種玩法，再按步驟前往。每一步都可以直接打開相關頁面。</p>
+        </div>
+        <picture>
+          <source srcset="./assets/images/xiaozi.webp" type="image/webp">
+          <img class="guide-xiaozi" src="./assets/images/xiaozi.png" width="180" height="180" alt="樹木精靈小紫，頭戴洋紫荊，張開雙手微笑" data-i18n-alt="altXiaozi">
+        </picture>
+      </div>
+    </section>
+
+    <section class="section" id="scenarios">
+      <div class="section-inner">
+        <h2 data-i18n="scenarioTitle">選一種玩法</h2>
+        <div class="guide-grid">
+          <article class="guide-card" id="scenario-home">
+            <picture>
+              <source type="image/webp" srcset="./assets/images/illus-school-lesson-640.webp 640w, ./assets/images/illus-school-lesson-1024.webp 1024w" sizes="(max-width: 760px) calc(100vw - 64px), 320px">
+              <img src="./assets/images/illus-school-lesson-1024.jpg" srcset="./assets/images/illus-school-lesson-640.jpg 640w, ./assets/images/illus-school-lesson-1024.jpg 1024w" sizes="(max-width: 760px) calc(100vw - 64px), 320px" width="1024" height="576" alt="插畫：小紫在洋紫荊樹下打開圖鑑，向孩子和長者講解樹木" data-i18n-alt="altSchool">
+            </picture>
+            <h3 data-i18n="homeTitle">在家試玩</h3>
+            <p class="guide-card-lead" data-i18n="homeLead">不用出門，先認識樹木、看看公園，再閱讀社區故事。</p>
+            <ol class="guide-steps">
+              <li>
+                <p><strong data-i18n="step1">步驟 1</strong> <span data-i18n="homeStep1">到 AI 樹木學堂完成一次知識挑戰。學堂是學習示範，尚未連接即時生成式人工智能。</span></p>
+                <a class="btn btn-primary" href="./school-quiz.html" data-i18n="homeBtn1">前往學堂問答</a>
+              </li>
+              <li>
+                <p><strong data-i18n="step2">步驟 2</strong> <span data-i18n="homeStep2">打開探索地圖，選一個公園，進入後可看二維樹木分佈或三維漫遊。</span></p>
+                <a class="btn btn-primary" href="./explorer.html" data-i18n="homeBtn2">打開探索地圖</a>
+              </li>
+              <li>
+                <p><strong data-i18n="step3">步驟 3</strong> <span data-i18n="homeStep3">瀏覽榕樹頭講古。現在是示範，投稿只存在這部裝置。</span></p>
+                <a class="btn btn-primary" href="./stories.html" data-i18n="homeBtn3">閱讀講古</a>
+              </li>
+            </ol>
+          </article>
+
+          <article class="guide-card" id="scenario-park">
+            <picture>
+              <source type="image/webp" srcset="./assets/images/illus-map-explore-v2-640.webp 640w, ./assets/images/illus-map-explore-v2-1024.webp 1024w" sizes="(max-width: 760px) calc(100vw - 64px), 320px">
+              <img src="./assets/images/illus-map-explore-v2-1024.jpg" srcset="./assets/images/illus-map-explore-v2-640.jpg 640w, ./assets/images/illus-map-explore-v2-1024.jpg 1024w" sizes="(max-width: 760px) calc(100vw - 64px), 320px" width="1024" height="576" alt="插畫：兩名孩子和小紫在公園一起看地圖" data-i18n-alt="altMap">
+            </picture>
+            <h3 data-i18n="parkTitle">去公園尋樹</h3>
+            <p class="guide-card-lead" data-i18n="parkLead">走到樹旁打卡，收集卡牌，再用肥料照顧園圃。</p>
+            <ol class="guide-steps">
+              <li>
+                <p><strong data-i18n="step1">步驟 1</strong> <span data-i18n="parkStep1">打開探索地圖並允許定位，走到樹木 15 公尺內打卡，收集卡牌。請走在小徑上，不要爬樹，也不要走進花圃。</span></p>
+                <a class="btn btn-primary" href="./explorer.html" data-i18n="parkBtn1">開始尋樹</a>
+              </li>
+              <li>
+                <p><strong data-i18n="step2">步驟 2</strong> <span data-i18n="parkStep2">到我的觀察日誌完成任務並領取肥料。每日簽到和收集樹木也可以得到肥料。</span></p>
+                <a class="btn btn-primary" href="./journal.html" data-i18n="parkBtn2">打開觀察日誌</a>
+              </li>
+              <li>
+                <p><strong data-i18n="step3">步驟 3</strong> <span data-i18n="parkStep3">到我的園圃，用肥料培育已收集的樹木，最高可升至 Lv.5。</span></p>
+                <a class="btn btn-primary" href="./garden.html" data-i18n="parkBtn3">打開我的園圃</a>
+              </li>
+            </ol>
+          </article>
+
+          <article class="guide-card" id="scenario-share">
+            <picture>
+              <source type="image/webp" srcset="./assets/images/illus-watch-kapok-640.webp 640w, ./assets/images/illus-watch-kapok-1024.webp 1024w" sizes="(max-width: 760px) calc(100vw - 64px), 320px">
+              <img src="./assets/images/illus-watch-kapok-1024.jpg" srcset="./assets/images/illus-watch-kapok-640.jpg 640w, ./assets/images/illus-watch-kapok-1024.jpg 1024w" sizes="(max-width: 760px) calc(100vw - 64px), 320px" width="1024" height="576" alt="插畫：公園裡眾人拍攝和觀察開紅花的樹木，小紫在旁邊揮手" data-i18n-alt="altWatch">
+            </picture>
+            <h3 data-i18n="shareTitle">分享與講古</h3>
+            <p class="guide-card-lead" data-i18n="shareLead">記錄公園景色，或把樹下的回憶寫下來。</p>
+            <ol class="guide-steps">
+              <li>
+                <p><strong data-i18n="step1">步驟 1</strong> <span data-i18n="shareStep1">在樹木觀察分享公園美景，或回報樹木異常。現在是示範，紀錄只存在這部裝置。</span></p>
+                <a class="btn btn-primary" href="./watch.html" data-i18n="shareBtn1">打開樹木觀察</a>
+              </li>
+              <li>
+                <p><strong data-i18n="step2">步驟 2</strong> <span data-i18n="shareStep2">在榕樹頭講古閱讀故事。年輕人可以協助長者，把樹下的回憶記錄下來。</span></p>
+                <a class="btn btn-primary" href="./stories.html" data-i18n="shareBtn2">打開榕樹頭講古</a>
+              </li>
+              <li>
+                <p><strong data-i18n="step3">步驟 3</strong> <span data-i18n="shareStep3">如要投稿，可在講古頁分享故事。示範投稿只存在這部裝置，不會公開到網上。</span></p>
+                <a class="btn btn-primary" href="./story-submit.html" data-i18n="shareBtn3">分享樹木故事</a>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="section-inner">
+        <h2 data-i18n="faqTitle">常見問題</h2>
+        <div class="guide-faq">
+          <article class="faq-item">
+            <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-1" data-i18n="faq1q">為什麼在家不能打卡？</button></h3>
+            <div class="faq-panel" id="faq-1" hidden>
+              <p data-i18n="faq1a">打卡要走到樹木 15 公尺內。在家沒有靠近公園的樹木，所以不能用真實定位打卡。如果只想在室內示範，可在探索地圖的設定開啟「啟用虛擬 GPS (開發模式)」，再傳到公園附近。</p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2" data-i18n="faq2q">怎樣取得肥料來種樹？</button></h3>
+            <div class="faq-panel" id="faq-2" hidden>
+              <p data-i18n="faq2a">每日簽到、收集新樹木、再次取得已有的卡牌，以及完成我的觀察日誌裡的任務，都可以得到肥料。到我的園圃後，每次升級消耗 1 袋肥料，最高 Lv.5。</p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3" data-i18n="faq3q">需要下載 App 或登入嗎？</button></h3>
+            <div class="faq-panel" id="faq-3" hidden>
+              <p data-i18n="faq3a">不需要。用瀏覽器打開這個網站就可以使用。一般遊玩不用登入。</p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4" data-i18n="faq4q">使用位置會不會洩露私隱？</button></h3>
+            <div class="faq-panel" id="faq-4" hidden>
+              <p data-i18n="faq4a">探索地圖的定位只在你的瀏覽器內用來尋找附近的樹木，不會因此把位置公開到網上。樹木觀察可以自己填寫公園或地點；如果使用定位，要先勾選同意。樹木觀察和榕樹頭講古目前是示範，紀錄只存在這部裝置，不會公開到網上。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-grid">
+      <div>
+        <h2 data-i18n="footerTitle">一起發現・一起分享・一起守護</h2>
+        <div class="footer-links">
+          <a href="./index.html" data-i18n="navHome">首頁</a>
+          <a href="./explorer.html" data-i18n="navMap">探索地圖</a>
+          <a href="./guide.html" data-i18n="navGuide">新手指南</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/guide.js"></script>
+</body>
+</html>

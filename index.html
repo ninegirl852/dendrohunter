@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/home.css">
+  <link rel="stylesheet" href="./assets/css/guide.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳至主要內容</a>
@@ -34,6 +35,7 @@
         <a href="./watch.html" data-i18n="navWatch">樹木觀察</a>
         <a href="#events" data-i18n="navEvents">社區活動</a>
         <a href="./journal.html" data-i18n="navGarden">我的觀察日誌</a>
+        <a href="./guide.html" data-i18n="navGuide">新手指南</a>
         <button class="lang-btn" id="lang-toggle" type="button" data-i18n="lang">EN</button>
       </nav>
     </div>
@@ -49,6 +51,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="./explorer.html" data-i18n="start">開始探索</a>
             <a class="btn btn-secondary" href="#xiaozi" data-i18n="meet">認識小紫</a>
+            <a class="btn btn-secondary" href="./guide.html" data-i18n="navGuide">新手指南</a>
           </div>
         </div>
         <div class="hero-visual hero-visual-scene">
@@ -216,6 +219,24 @@
       </div>
     </div>
   </footer>
+  <button class="guide-fab" id="guide-fab" type="button" aria-haspopup="dialog" aria-controls="guide-modal" aria-label="新手教學" data-i18n-aria="fabAria">
+    <picture>
+      <source srcset="./assets/images/xiaozi.webp" type="image/webp">
+      <img src="./assets/images/xiaozi.png" width="40" height="40" alt="">
+    </picture>
+    <span data-i18n="fabLabel">❓ 新手教學</span>
+  </button>
+  <div class="guide-modal" id="guide-modal" hidden>
+    <div class="guide-modal-backdrop" id="guide-modal-backdrop"></div>
+    <div class="guide-modal-dialog" id="guide-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+      <button class="guide-modal-close" id="guide-modal-close" type="button" aria-label="關閉" data-i18n-aria="modalClose">✕</button>
+      <h2 id="guide-modal-title" data-i18n="modalTitle">三種玩法，快速選擇</h2>
+      <a class="guide-choice" href="./guide.html#scenario-home" data-i18n="choiceHome">🏠 我在家試玩</a>
+      <a class="guide-choice" href="./guide.html#scenario-park" data-i18n="choicePark">🌳 我在公園尋樹</a>
+      <a class="guide-choice" href="./guide.html" data-i18n="choiceGuide">📖 查看完整圖文教學</a>
+    </div>
+  </div>
   <script src="./assets/js/home.js"></script>
+  <script src="./assets/js/home-guide.js"></script>
 </body>
 </html>

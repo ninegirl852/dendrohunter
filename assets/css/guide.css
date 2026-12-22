@@ -1,0 +1,161 @@
+.guide-page { background: var(--forest); }
+.guide-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(232, 201, 106, 0.16), transparent 28%),
+    linear-gradient(180deg, var(--forest-deep) 0%, var(--forest) 100%);
+  padding: 36px 0 28px;
+}
+.guide-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 24px;
+  align-items: center;
+}
+.guide-hero h1 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.guide-xiaozi { width: 180px; height: 180px; object-fit: contain; }
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.guide-card {
+  background: var(--card);
+  color: var(--forest-deep);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  min-width: 0;
+}
+.guide-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.guide-card h3, .guide-page .section h2 { color: var(--on-forest); }
+.guide-card h3 { color: var(--forest); margin: 12px 0 6px; }
+.guide-card-lead, .guide-steps p, .faq-panel p { color: var(--ink); margin: 0; }
+.guide-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.guide-steps li {
+  background: var(--leaf);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+.guide-steps .btn { margin-top: 10px; }
+.guide-page .btn-primary { color: var(--forest-deep); }
+.guide-faq { display: grid; gap: 10px; margin-top: 16px; }
+.faq-item {
+  background: var(--card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.faq-btn {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font: inherit;
+  font-weight: var(--weight-bold);
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.faq-panel { padding: 0 16px 14px; }
+.guide-page .section-alt h2 { color: var(--on-forest); }
+
+.guide-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 14px 6px 6px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--sun);
+  color: var(--forest-deep);
+  font: inherit;
+  font-weight: var(--weight-bold);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.guide-fab img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--card);
+}
+.guide-modal[hidden] { display: none !important; }
+.guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.guide-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 32, 24, 0.62);
+}
+.guide-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  background: var(--card);
+  color: var(--forest-deep);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.guide-modal-dialog h2 { color: var(--forest); margin: 0 28px 12px 0; }
+.guide-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: var(--forest);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.guide-choice {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--leaf);
+  color: var(--forest);
+  text-decoration: none;
+  font-weight: var(--weight-bold);
+}
+.guide-choice:hover, .guide-choice:focus-visible { background: #d7e6d4; }
+body.guide-modal-open { overflow: hidden; }
+
+@media (max-width: 980px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-hero-inner { grid-template-columns: minmax(0, 1fr) 112px; }
+  .guide-xiaozi { width: 112px; height: 112px; }
+}
+body:has(#guide-fab) { padding-bottom: 88px; }
+
+@media (max-width: 520px) {
+  .guide-hero-inner { grid-template-columns: 1fr; }
+  .guide-xiaozi { width: 96px; height: 96px; }
+  .guide-fab {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100vw - 20px);
+  }
+}
