@@ -45,12 +45,11 @@
       navWatch: "樹木觀察",
       navEvents: "社區活動",
       navGarden: "我的觀察日誌",
-      tutorial: "使用教學",
       lang: "EN",
       kicker: "DISCOVER · LEARN · CONNECT",
       heroTitle: "探索每一棵樹，<br>連繫每一個社區。",
       heroLead: "與小紫一起認識香港樹木，透過互動探索、社區故事及共同觀察，發掘城市自然之美。",
-      start: "探索地圖",
+      start: "開始探索",
       meet: "認識小紫",
       featuresTitle: "開始你的城木探索旅程",
       featuresLead: "從認識樹木，到走進社區，一起發現城市自然之美。",
@@ -114,12 +113,11 @@
       navWatch: "Tree Watch",
       navEvents: "Community Events",
       navGarden: "My journal",
-      tutorial: "How to use",
       lang: "中文",
       kicker: "DISCOVER · LEARN · CONNECT",
       heroTitle: "Discover every tree,<br>connect every community.",
       heroLead: "Meet Hong Kong trees with Xiaozi through exploration, community stories, and shared observation.",
-      start: "Explore map",
+      start: "Start exploring",
       meet: "Meet Xiaozi",
       featuresTitle: "Begin your urban-tree journey",
       featuresLead: "From learning about trees to walking into the community.",
@@ -188,7 +186,6 @@
       if (dict[key]) node.setAttribute("alt", dict[key]);
     });
     langBtn.setAttribute("aria-label", lang === "en" ? "Switch to Chinese" : "Switch to English");
-    document.dispatchEvent(new CustomEvent("dendro-lang", { detail: lang }));
     try { localStorage.setItem(storageKey, lang); } catch (error) { /* private mode */ }
   }
 

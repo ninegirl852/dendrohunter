@@ -16,7 +16,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/home.css">
-  <link rel="stylesheet" href="./assets/css/tutorial.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳至主要內容</a>
@@ -35,7 +34,6 @@
         <a href="./watch.html" data-i18n="navWatch">樹木觀察</a>
         <a href="#events" data-i18n="navEvents">社區活動</a>
         <a href="./journal.html" data-i18n="navGarden">我的觀察日誌</a>
-        <button class="nav-tutorial" id="nav-tutorial" type="button" data-i18n="tutorial">使用教學</button>
         <button class="lang-btn" id="lang-toggle" type="button" data-i18n="lang">EN</button>
       </nav>
     </div>
@@ -49,8 +47,8 @@
           <h1 data-i18n="heroTitle">探索每一棵樹，<br>連繫每一個社區。</h1>
           <p class="lead" data-i18n="heroLead">與小紫一起認識香港樹木，透過互動探索、社區故事及共同觀察，發掘城市自然之美。</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" id="hero-tutorial" type="button" data-i18n="tutorial">使用教學</button>
-            <a class="btn btn-secondary" href="./explorer.html" data-i18n="start">探索地圖</a>
+            <a class="btn btn-primary" href="./explorer.html" data-i18n="start">開始探索</a>
+            <a class="btn btn-secondary" href="#xiaozi" data-i18n="meet">認識小紫</a>
           </div>
         </div>
         <div class="hero-visual hero-visual-scene">
@@ -208,7 +206,6 @@
           <a href="./explorer.html" data-i18n="navMap">探索地圖</a>
           <a href="./stories.html" data-i18n="navStories">榕樹頭講古</a>
           <a href="./watch.html" data-i18n="navWatch">樹木觀察</a>
-          <button class="footer-tutorial" id="footer-tutorial" type="button" data-i18n="tutorial">使用教學</button>
           <a href="#contact" data-i18n="contact">聯絡資訊</a>
         </div>
         <p class="footer-meta" data-i18n="contactText">公開聯絡方式稍後公布。</p>
@@ -219,28 +216,6 @@
       </div>
     </div>
   </footer>
-  <div class="tutorial-root" id="tutorial-root" hidden>
-    <div class="tutorial-backdrop" data-tutorial-close></div>
-    <div class="tutorial-dialog" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-speech" tabindex="-1">
-      <p class="tutorial-progress" id="tutorial-progress">1/9</p>
-      <div class="tutorial-stage">
-        <picture>
-          <source srcset="./assets/images/xiaozi.webp" type="image/webp">
-          <img class="tutorial-xiaozi" src="./assets/images/xiaozi.png" width="160" height="160" alt="樹木精靈小紫，頭戴洋紫荊，張開雙手微笑">
-        </picture>
-        <div class="tutorial-bubble">
-          <h2 id="tutorial-title">使用教學</h2>
-          <p id="tutorial-speech"></p>
-        </div>
-      </div>
-      <div class="tutorial-actions">
-        <button class="btn btn-secondary" id="tutorial-skip" type="button">跳過</button>
-        <button class="btn btn-secondary" id="tutorial-prev" type="button">上一步</button>
-        <button class="btn btn-primary" id="tutorial-next" type="button">下一步</button>
-      </div>
-    </div>
-  </div>
   <script src="./assets/js/home.js"></script>
-  <script src="./assets/js/tutorial.js"></script>
 </body>
 </html>
