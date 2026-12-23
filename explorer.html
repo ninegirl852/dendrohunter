@@ -658,7 +658,7 @@
         <div class="dialogue-body">
           <p class="dialogue-name" id="park-play-title">阿森</p>
           <p class="dialogue-role">公園管理員</p>
-          <p class="dialogue-text">藍色點是你真實的定位。如果想打卡，請在行動選單裡選擇「真實掃描 QR」。紅點是虛擬定位。可在右上角開啟「3D 虛擬漫遊」來移動，點擊虛擬樹木後再按「打卡」。</p>
+          <p class="dialogue-text">藍色點是你真實的定位。如果想打卡，請在行動選單裡選擇「真實掃描 QR」。紅點是虛擬定位。在公園步行時，紅點會跟著真實定位移動。也可在右上角開啟「3D 虛擬漫遊」來移動，點擊虛擬樹木後再按「打卡」。</p>
         </div>
       </div>
       <label class="park-play-hide">
@@ -1714,9 +1714,16 @@
       loadingText.textContent = failed ? "載入失敗，請確認檔案路徑與檔名。" : "正在從本機載入樹木資料...";
     }
 
+    function syncVirtualToPlayer() {
+      if (!inPark || view3d) return;
+      virtualPos = { lat: playerPos.lat, lng: playerPos.lng };
+      if (mapBundle) mapBundle.virtualMarker.setLatLng([virtualPos.lat, virtualPos.lng]);
+    }
+
     function movePlayer(lat, lng) {
       playerPos = { lat, lng };
       if (mapBundle) mapBundle.playerMarker.setLatLng([lat, lng]);
+      if (inPark && (mockGps || gps.kind === "ok" || !gpsLocked)) syncVirtualToPlayer();
       scheduleNearby();
     }
 
