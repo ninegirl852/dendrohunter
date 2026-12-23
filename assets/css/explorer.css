@@ -203,3 +203,18 @@
 .walk-ar-status { background: rgba(27, 58, 42, 0.82); color: var(--on-forest); }
 .walk-ar-nudge button { background: var(--card); color: var(--forest); }
 .walk-hint { background: rgba(27, 58, 42, 0.78); }
+.park-play-box { position: relative; padding-top: 42px; }
+.park-play-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--forest);
+  border-radius: 50%;
+  background: var(--leaf);
+  color: var(--forest);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}

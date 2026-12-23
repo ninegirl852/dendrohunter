@@ -650,6 +650,23 @@
     </div>
   </div>
 
+  <div id="park-play-modal" class="modal-backdrop dialogue-backdrop">
+    <div class="dialogue-box park-play-box" role="dialog" aria-modal="true" aria-labelledby="park-play-title">
+      <button type="button" class="park-play-close" data-close="park-play" aria-label="關閉玩法說明">×</button>
+      <div class="dialogue-main">
+        <img class="dialogue-portrait" src="./portraits/ah-sum.svg" alt="" width="112" height="144">
+        <div class="dialogue-body">
+          <p class="dialogue-name" id="park-play-title">阿森</p>
+          <p class="dialogue-role">公園管理員</p>
+          <p class="dialogue-text">歡迎進入公園。紅點是虛擬位置，藍點是目前的真實位置。按「3D 虛擬漫遊」可以步行，並移動紅色的虛擬位置。樹木打卡不在行動選單。在 3D 畫面點一下樹木，再按「打卡」。在 2D 地圖請用「簽到這棵樹」。打卡要在樹木 15 公尺內。在室內遊玩，請先開啟虛擬 GPS。</p>
+        </div>
+      </div>
+      <div class="dialogue-choices">
+        <button type="button" class="dialogue-choice" data-close="park-play">知道了</button>
+      </div>
+    </div>
+  </div>
+
   <div id="ranger-modal" class="modal-backdrop dialogue-backdrop">
     <div class="dialogue-box" role="dialog" aria-modal="true" aria-labelledby="ranger-title">
       <div class="dialogue-main">
@@ -811,6 +828,7 @@
   <script src="./assets/js/journal-store.js"></script>
   <script>
     const STORAGE_KEY = "dendro_hunter_save";
+    const PARK_PLAY_GUIDE_KEY = "dendro_park_play_guide";
     const TREE_DATA_URL = "./Trees_Major_Parks_Trees_Major_Parks_converted.geojson";
     const HK_PARK_INFO_URL = "./hong-kong-park-tree-info.json";
     const HK_PARK_NAME = "香港公園";
@@ -1223,6 +1241,21 @@
 
     function showGreeting() {
       openModal("greet");
+    }
+
+    function parkPlayGuideSeen() {
+      try { return localStorage.getItem(PARK_PLAY_GUIDE_KEY) === "1"; } catch (error) { return false; }
+    }
+
+    function markParkPlayGuideSeen() {
+      try { localStorage.setItem(PARK_PLAY_GUIDE_KEY, "1"); } catch (error) { /* private mode */ }
+    }
+
+    function showParkPlayGuide() {
+      if (parkPlayGuideSeen()) return;
+      openModal("park-play");
+      const closeButton = document.querySelector("#park-play-modal .park-play-close");
+      if (closeButton) closeButton.focus();
     }
 
     function openGardenFromQuery() {
@@ -2154,6 +2187,7 @@
         mapBundle.map.invalidateSize();
       }, 100);
       showToast("已成功進入「" + park.name + "」");
+      showParkPlayGuide();
     }
 
     function leavePark() {
@@ -2365,6 +2399,7 @@
     function closeModal(name) {
       $(name + "-modal").classList.remove("show");
       if (name === "scan") void stopScan();
+      if (name === "park-play") markParkPlayGuideSeen();
     }
 
     function resetGame() {
@@ -3326,6 +3361,13 @@
         if (name === "checkin-spirit") finishCheckinSpirit();
         else closeModal(name);
       });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const modal = $("park-play-modal");
+      if (!modal || !modal.classList.contains("show")) return;
+      event.preventDefault();
+      closeModal("park-play");
     });
 
     renderHud();
