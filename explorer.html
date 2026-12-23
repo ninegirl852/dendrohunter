@@ -610,8 +610,11 @@
   </div>
 
   <div id="scan-modal" class="modal-backdrop">
-    <div class="game-modal" role="dialog" aria-modal="true" aria-labelledby="scan-title">
-      <h2 id="scan-title">掃描樹木 QR Code</h2>
+    <div class="game-modal scan-modal-card" role="dialog" aria-modal="true" aria-labelledby="scan-title">
+      <div class="scan-modal-head">
+        <h2 id="scan-title">掃描樹木 QR Code</h2>
+        <button type="button" class="cancel-btn scan-close-top" data-close="scan">關閉</button>
+      </div>
       <div id="reader" class="qr-reader"></div>
       <div id="zoom-box" class="zoom-box">
         <label for="zoom-slider" class="zoom-label">鏡頭縮放 <span id="zoom-readout">1×</span> / <span id="zoom-max">30×</span></label>
@@ -622,6 +625,7 @@
         <p id="nearby-copy" class="nearby-copy">15 公尺內的樹木可以簽到。</p>
         <div id="nearby-list"></div>
       </div>
+      <p id="scan-checkin-result" class="scan-message" hidden></p>
       <div id="spirit-box" class="nearby-box" hidden>
         <p id="spirit-scan-copy" class="nearby-copy"></p>
         <button type="button" id="spirit-dialogue-btn" class="choice-btn">用對話問樹靈</button>
@@ -1146,14 +1150,39 @@
       return treesInReach().find((item) => cleanSpeciesName(item.tree.chinese) === clean) || null;
     }
 
+    function scanModalOpen() {
+      const modal = $("scan-modal");
+      return Boolean(modal && modal.classList.contains("show"));
+    }
+
+    function showScanResult(text) {
+      if (!scanModalOpen()) return;
+      const node = $("scan-checkin-result");
+      if (!node) return;
+      node.hidden = false;
+      node.textContent = text;
+    }
+
+    function clearScanResult() {
+      const node = $("scan-checkin-result");
+      if (!node) return;
+      node.hidden = true;
+      node.textContent = "";
+    }
+
     function checkInTree(tree) {
       if (distanceToTree(tree) > TREE_REACH_METERS) {
-        showToast("這棵樹超過 15 公尺，請沿小徑再靠近一點。");
+        const tooFar = "這棵樹超過 15 公尺，請沿小徑再靠近一點。";
+        showToast(tooFar);
+        showScanResult(tooFar);
         renderNearby();
         return false;
       }
+      const already = player.collectedSpecies.includes(cleanSpeciesName(tree.chinese));
       const ok = collect(tree.chinese);
       if (ok && window.DendroJournal) window.DendroJournal.noteTreeCheckin(tree.chinese);
+      if (ok && already) showScanResult("獲得重複卡牌「" + tree.chinese + "」，轉換為 1 袋肥料 🌱");
+      else if (ok) showScanResult("成功收集新樹木！獲得 2 袋肥料 🌱");
       renderNearby();
       refreshJournalChip();
       return ok;
@@ -1178,7 +1207,8 @@
         const row = document.createElement("div");
         row.className = "nearby-tree";
         const label = document.createElement("span");
-        label.textContent = item.tree.chinese + " · " + Math.max(1, Math.round(item.distance)) + " 公尺";
+        const collected = player.collectedSpecies.includes(cleanSpeciesName(item.tree.chinese));
+        label.textContent = item.tree.chinese + " · " + Math.max(1, Math.round(item.distance)) + " 公尺" + (collected ? " · 已收集" : "");
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = "簽到這棵樹";
@@ -3017,6 +3047,7 @@
       $("reader").replaceChildren();
       renderNearby();
       renderSpiritPrompt();
+      clearScanResult();
       setScanMessage({ kind: "text", text: "正在請求相機權限..." });
       try {
         if (!window.isSecureContext) {
@@ -3372,10 +3403,16 @@
     });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
-      const modal = $("park-play-modal");
-      if (!modal || !modal.classList.contains("show")) return;
+      const parkModal = $("park-play-modal");
+      if (parkModal && parkModal.classList.contains("show")) {
+        event.preventDefault();
+        closeModal("park-play");
+        return;
+      }
+      const scanModal = $("scan-modal");
+      if (!scanModal || !scanModal.classList.contains("show")) return;
       event.preventDefault();
-      closeModal("park-play");
+      closeModal("scan");
     });
 
     renderHud();
