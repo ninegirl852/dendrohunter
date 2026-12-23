@@ -1,9 +1,29 @@
 (function () {
   const S = window.DendroSchool;
+  const ATTEMPT_SIZE = 3;
+  let bank = [];
   let questions = [];
   let index = 0;
   let score = 0;
   let locked = false;
+
+  function drawAttempt(source) {
+    const pool = source.slice();
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const swap = pool[i];
+      pool[i] = pool[j];
+      pool[j] = swap;
+    }
+    return pool.slice(0, ATTEMPT_SIZE);
+  }
+
+  function startAttempt() {
+    questions = drawAttempt(bank);
+    index = 0;
+    score = 0;
+    showQuestion();
+  }
 
   function showQuestion() {
     locked = false;
@@ -56,15 +76,13 @@
     }
   });
   document.getElementById("quiz-retry").addEventListener("click", function () {
-    index = 0;
-    score = 0;
-    showQuestion();
+    startAttempt();
   });
 
   S.loadJson(S.QUIZ_URL).then(function (data) {
-    questions = data.questions || [];
-    if (questions.length < 15) throw new Error("quiz");
-    showQuestion();
+    bank = data.questions || [];
+    if (bank.length < ATTEMPT_SIZE) throw new Error("quiz");
+    startAttempt();
   }).catch(function () {
     S.text(document.getElementById("quiz-progress"), "暫時未能載入題目。");
   });

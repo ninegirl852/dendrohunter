@@ -51,16 +51,17 @@
   function readRewards() {
     try {
       const parsed = JSON.parse(localStorage.getItem(REWARD_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") return { badges: [], seeds: 0, bestScore: 0, lastScore: 0, attempts: 0 };
+      if (!parsed || typeof parsed !== "object") return { badges: [], seeds: 0, bestScore: 0, lastScore: 0, attempts: 0, total: 0 };
       return {
         badges: Array.isArray(parsed.badges) ? parsed.badges : [],
         seeds: Number(parsed.seeds) || 0,
         bestScore: Number(parsed.bestScore) || 0,
         lastScore: Number(parsed.lastScore) || 0,
-        attempts: Number(parsed.attempts) || 0
+        attempts: Number(parsed.attempts) || 0,
+        total: Number(parsed.total) || 0
       };
     } catch (error) {
-      return { badges: [], seeds: 0, bestScore: 0, lastScore: 0, attempts: 0 };
+      return { badges: [], seeds: 0, bestScore: 0, lastScore: 0, attempts: 0, total: 0 };
     }
   }
 
@@ -68,14 +69,14 @@
     const current = readRewards();
     const badges = current.badges.slice();
     if (badges.indexOf("樹木知識學員") === -1) badges.push("樹木知識學員");
-    if (score >= 12 && badges.indexOf("樹木觀察能手") === -1) badges.push("樹木觀察能手");
+    if (score === 3 && total === 3 && badges.indexOf("樹木觀察能手") === -1) badges.push("樹木觀察能手");
     const best = Math.max(current.bestScore, score);
     const next = {
       badges: badges,
       seeds: best,
       bestScore: best,
       lastScore: score,
-      total: total,
+      total: score > current.bestScore || !current.total ? total : current.total,
       attempts: current.attempts + 1,
       updatedAt: new Date().toISOString()
     };

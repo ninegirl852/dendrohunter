@@ -1,7 +1,7 @@
 {
   "title": "樹木知識挑戰",
   "note": "題目與解釋只使用 hong-kong-park-tree-info.json 已收錄的欄位。",
-  "passScore": 12,
+  "passScore": 3,
   "questions": [
     {
       "id": "q01",
