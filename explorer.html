@@ -394,6 +394,12 @@
     .dialogue-choice-quiet {
       border-color: #6d7a68; background: transparent; color: #d5d0c4; font-weight: 400;
     }
+    .ranger-actions {
+      position: sticky; bottom: 0; z-index: 1;
+      margin-left: -14px; margin-right: -14px; margin-bottom: calc(-14px - env(safe-area-inset-bottom));
+      padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+      background: #1a261c;
+    }
     @media (min-width: 720px) {
       .dialogue-backdrop { padding: 0 0 24px; }
       .dialogue-box {
@@ -686,8 +692,9 @@
           <p id="ranger-copy" class="dialogue-text"></p>
         </div>
       </div>
-      <div class="dialogue-choices">
+      <div class="dialogue-choices ranger-actions">
         <button type="button" id="ranger-talk" class="dialogue-choice">跟樹靈說話</button>
+        <button type="button" id="ranger-end" class="dialogue-choice">結束謎題</button>
         <button type="button" class="dialogue-choice dialogue-choice-quiet" data-close="ranger">關閉</button>
       </div>
     </div>
@@ -855,7 +862,7 @@
         scientific: "Bombax ceiba",
         lat: 22.277370000000076,
         lng: 114.16182000000003,
-        clue: "我是香港公園的管理員阿森。園裡有三個樹靈。地圖只畫搜尋範圍，不會標出樹的位置。第一個範圍：找樹幹有粗刺、春天開大紅花的那棵。走到 15 公尺內，開鏡頭或跟樹靈說話。",
+        clue: "我是香港公園的管理員阿森。園裡有三個樹靈。地圖只畫搜尋範圍，不會標出樹的位置。第一個範圍：找木棉。樹幹有粗刺、春天開大紅花的那棵。走到 15 公尺內，開鏡頭或跟樹靈說話。",
         question: "我的葉子像一隻張開的手掌。你看到的是哪一種葉？",
         choices: [
           { id: "palm-leaf", label: "掌狀複葉" },
@@ -869,7 +876,7 @@
         scientific: "Bauhinia x blakeana",
         lat: 22.27681000000007,
         lng: 114.1600400000001,
-        clue: "答對了。下一個搜尋範圍裡，葉子像羊蹄，花是紫紅色。那是香港的區花。",
+        clue: "答對了。下一個搜尋範圍：找洋紫荊。葉子像羊蹄，花是紫紅色。那是香港的區花。",
         question: "大家用我的名字稱呼香港的區花。我叫什麼？",
         choices: [
           { id: "kapok", label: "木棉" },
@@ -883,7 +890,7 @@
         scientific: "Roystonea regia",
         lat: 22.277340000000038,
         lng: 114.15961000000004,
-        clue: "最後一個範圍是很高、沒有分枝的樹。圓圓的果實掛在樹冠下面。",
+        clue: "最後一個範圍：找大王椰子。很高、沒有分枝的樹。圓圓的果實掛在樹冠下面。",
         question: "我的果實圓圓的，掛在高高的樹冠下。我是哪一種？",
         choices: [
           { id: "kapok", label: "木棉" },
@@ -1230,6 +1237,17 @@
 
     function savePuzzle() {
       localStorage.setItem(PUZZLE_KEY, JSON.stringify(puzzle));
+    }
+
+    function endPuzzle() {
+      puzzle = { started: false, step: 0 };
+      localStorage.removeItem(PUZZLE_KEY);
+      drawPuzzleArea();
+      closeModal("ranger");
+      closeModal("spirit");
+      closeModal("wrong");
+      renderSpiritPrompt();
+      showToast("已結束謎題。卡牌和園圃進度都還在。");
     }
 
     function offsetMeters(lat, lng, east, north) {
@@ -3373,6 +3391,7 @@
       closeModal("ranger");
       talkToSpirit();
     });
+    $("ranger-end").addEventListener("click", endPuzzle);
     $("puzzle-jump-btn").addEventListener("click", jumpToCurrentClue);
     $("spirit-dialogue-btn").addEventListener("click", talkToSpirit);
     $("manual-confirm").addEventListener("click", confirmManual);
