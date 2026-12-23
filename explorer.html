@@ -661,6 +661,10 @@
           <p class="dialogue-text">藍色點是你真實的定位。如果想打卡，請在行動選單裡選擇「真實掃描 QR」。紅點是虛擬定位。可在右上角開啟「3D 虛擬漫遊」來移動，點擊虛擬樹木後再按「打卡」。</p>
         </div>
       </div>
+      <label class="park-play-hide">
+        <input type="checkbox" id="park-play-hide">
+        下次不再顯示
+      </label>
       <div class="dialogue-choices">
         <button type="button" class="dialogue-choice" data-close="park-play">知道了</button>
       </div>
@@ -1243,16 +1247,20 @@
       openModal("greet");
     }
 
-    function parkPlayGuideSeen() {
-      try { return localStorage.getItem(PARK_PLAY_GUIDE_KEY) === "1"; } catch (error) { return false; }
+    function parkPlayGuideHidden() {
+      try { return localStorage.getItem(PARK_PLAY_GUIDE_KEY) === "hide"; } catch (error) { return false; }
     }
 
-    function markParkPlayGuideSeen() {
-      try { localStorage.setItem(PARK_PLAY_GUIDE_KEY, "1"); } catch (error) { /* private mode */ }
+    function rememberParkPlayGuideChoice() {
+      const box = $("park-play-hide");
+      if (!box || !box.checked) return;
+      try { localStorage.setItem(PARK_PLAY_GUIDE_KEY, "hide"); } catch (error) { /* private mode */ }
     }
 
     function showParkPlayGuide() {
-      if (parkPlayGuideSeen()) return;
+      if (parkPlayGuideHidden()) return;
+      const box = $("park-play-hide");
+      if (box) box.checked = false;
       openModal("park-play");
       const closeButton = document.querySelector("#park-play-modal .park-play-close");
       if (closeButton) closeButton.focus();
@@ -2399,7 +2407,7 @@
     function closeModal(name) {
       $(name + "-modal").classList.remove("show");
       if (name === "scan") void stopScan();
-      if (name === "park-play") markParkPlayGuideSeen();
+      if (name === "park-play") rememberParkPlayGuideChoice();
     }
 
     function resetGame() {

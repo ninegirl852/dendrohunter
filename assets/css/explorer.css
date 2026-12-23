@@ -204,6 +204,20 @@
 .walk-ar-nudge button { background: var(--card); color: var(--forest); }
 .walk-hint { background: rgba(27, 58, 42, 0.78); }
 .park-play-box { position: relative; padding-top: 42px; }
+.park-play-hide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--forest);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+.park-play-hide input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--forest);
+}
 .park-play-close {
   position: absolute;
   top: 8px;
