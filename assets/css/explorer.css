@@ -122,6 +122,29 @@
   color: var(--on-forest);
 }
 .cancel-btn { background: var(--leaf); color: var(--forest); }
+.scan-modal-card { display: flex; flex-direction: column; }
+.scan-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px 0 8px;
+  padding: 4px 0 8px;
+  background: var(--card);
+}
+.scan-modal-head h2 { margin: 0; }
+.scan-close-top {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+}
+#scan-checkin-result {
+  color: var(--forest);
+  font-weight: 700;
+}
 .tcg-card {
   border-color: var(--sun);
   background: var(--forest);
