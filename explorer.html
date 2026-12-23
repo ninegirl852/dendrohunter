@@ -85,6 +85,25 @@
       font-size: 12px; text-align: center; transform: translateX(-50%);
       pointer-events: none;
     }
+    .puzzle-guide {
+      position: absolute; top: 78px; left: 50%; z-index: 520;
+      display: flex; align-items: center; gap: 10px;
+      max-width: calc(100% - 24px); padding: 8px 12px 8px 8px;
+      border: 2px solid #f6e27a; border-radius: 999px;
+      background: rgba(26, 38, 28, 0.88); color: #f7f1df;
+      transform: translateX(-50%); pointer-events: none;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.28);
+    }
+    .puzzle-guide[hidden] { display: none; }
+    .puzzle-guide-arrow {
+      width: 36px; height: 36px; flex: 0 0 auto;
+      display: grid; place-items: center;
+    }
+    .puzzle-guide-arrow svg { display: block; width: 28px; height: 28px; }
+    .puzzle-guide-copy { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+    @media (max-width: 719px) {
+      .puzzle-guide { top: 196px; max-width: calc(100% - 28px); }
+    }
     .tree-info-panel {
       position: absolute; top: 70px; left: 50%; z-index: 1100;
       min-width: 200px; max-width: calc(100% - 24px); padding: 12px 28px 12px 16px;
@@ -514,6 +533,12 @@
       <div id="scene-canvas" class="scene-canvas"></div>
       <div id="joystick" class="joystick-zone" aria-hidden="true"></div>
       <div class="crosshair"></div>
+      <div id="puzzle-guide" class="puzzle-guide" hidden>
+        <div class="puzzle-guide-arrow" id="puzzle-guide-arrow" aria-hidden="true">
+          <svg viewBox="0 0 28 28"><path d="M14 3 L23 23 L14 18 L5 23 Z" fill="#f6e27a"/></svg>
+        </div>
+        <p id="puzzle-guide-copy" class="puzzle-guide-copy"></p>
+      </div>
       <p class="walk-hint">拖曳轉向 · 搖桿或 WASD 步行 · 點一下樹木</p>
       <button type="button" id="walk-ar-btn" class="walk-ar-btn" hidden>AR</button>
       <button type="button" id="walk-ar-exit" class="walk-ar-exit" hidden>離開 AR</button>
@@ -563,7 +588,7 @@
         </select>
       </div>
       <button type="button" id="puzzle-jump-btn" class="puzzle-jump-btn">虛擬 GPS：傳到目前線索</button>
-      <p class="puzzle-note">不用親身到公園。開啟虛擬 GPS 後，可傳到香港公園，再沿三條線索移動。</p>
+      <p class="puzzle-note">不用親身到公園。開啟虛擬 GPS 後，可傳到香港公園或維多利亞公園，再沿三條線索移動。</p>
       <hr class="settings-rule">
       <button type="button" id="reset-btn" class="reset-btn">重設遊戲資料</button>
     </section>
@@ -693,6 +718,8 @@
         </div>
       </div>
       <div class="dialogue-choices ranger-actions">
+        <button type="button" id="ranger-hk" class="dialogue-choice" hidden>香港公園</button>
+        <button type="button" id="ranger-vp" class="dialogue-choice" hidden>維多利亞公園</button>
         <button type="button" id="ranger-talk" class="dialogue-choice">跟樹靈說話</button>
         <button type="button" id="ranger-end" class="dialogue-choice">結束謎題</button>
         <button type="button" class="dialogue-choice dialogue-choice-quiet" data-close="ranger">關閉</button>
@@ -706,7 +733,7 @@
         <img class="dialogue-portrait" src="./portraits/tree-spirit.svg" alt="" width="112" height="144">
         <div class="dialogue-body">
           <p class="dialogue-name" id="spirit-title">樹靈</p>
-          <p id="spirit-step" class="dialogue-role">香港公園</p>
+          <p id="spirit-step" class="dialogue-role">公園謎題</p>
           <p id="spirit-question" class="dialogue-text"></p>
         </div>
       </div>
@@ -855,51 +882,106 @@
     const WALK_AR_FOV = 63;
     const WALK_AR_NUDGE_DEG = 5;
     const PUZZLE_KEY = "dendro_hunter_puzzle";
-    const PUZZLE_PARK = "香港公園";
-    const PUZZLE_STEPS = [
-      {
-        chinese: "木棉",
-        scientific: "Bombax ceiba",
-        lat: 22.277370000000076,
-        lng: 114.16182000000003,
-        clue: "我是香港公園的管理員阿森。園裡有三個樹靈。地圖只畫搜尋範圍，不會標出樹的位置。第一個範圍：找木棉。樹幹有粗刺、春天開大紅花的那棵。走到 15 公尺內，開鏡頭或跟樹靈說話。",
-        question: "我的葉子像一隻張開的手掌。你看到的是哪一種葉？",
-        choices: [
-          { id: "palm-leaf", label: "掌狀複葉" },
-          { id: "split-leaf", label: "頂端裂成兩半的葉" },
-          { id: "feather-leaf", label: "像羽毛排開的葉" },
+    const DEFAULT_PUZZLE_PARK = "香港公園";
+    const VICTORIA_PARK_NAME = "維多利亞公園";
+    const PUZZLES = {
+      "香港公園": {
+        match: "point",
+        done: "三棵樹靈都聽懂了你的答案。香港公園這段試玩到這裡。木棉、洋紫荊、大王椰子，你都認出來了。",
+        steps: [
+          {
+            chinese: "木棉",
+            scientific: "Bombax ceiba",
+            lat: 22.277370000000076,
+            lng: 114.16182000000003,
+            clue: "我是香港公園的管理員阿森。園裡有三個樹靈。地圖只畫搜尋範圍，不會標出樹的位置。第一個範圍：找木棉。樹幹有粗刺、春天開大紅花的那棵。走到 15 公尺內，開鏡頭或跟樹靈說話。",
+            question: "我的葉子像一隻張開的手掌。你看到的是哪一種葉？",
+            choices: [
+              { id: "palm-leaf", label: "掌狀複葉" },
+              { id: "split-leaf", label: "頂端裂成兩半的葉" },
+              { id: "feather-leaf", label: "像羽毛排開的葉" },
+            ],
+            answer: "palm-leaf",
+          },
+          {
+            chinese: "洋紫荊",
+            scientific: "Bauhinia x blakeana",
+            lat: 22.27681000000007,
+            lng: 114.1600400000001,
+            clue: "答對了。下一個搜尋範圍：找洋紫荊。葉子像羊蹄，花是紫紅色。那是香港的區花。",
+            question: "大家用我的名字稱呼香港的區花。我叫什麼？",
+            choices: [
+              { id: "kapok", label: "木棉" },
+              { id: "bauhinia", label: "洋紫荊" },
+              { id: "royal-palm", label: "大王椰子" },
+            ],
+            answer: "bauhinia",
+          },
+          {
+            chinese: "大王椰子",
+            scientific: "Roystonea regia",
+            lat: 22.277340000000038,
+            lng: 114.15961000000004,
+            clue: "最後一個範圍：找大王椰子。很高、沒有分枝的樹。圓圓的果實掛在樹冠下面。",
+            question: "我的果實圓圓的，掛在高高的樹冠下。我是哪一種？",
+            choices: [
+              { id: "kapok", label: "木棉" },
+              { id: "bauhinia", label: "洋紫荊" },
+              { id: "royal-palm", label: "大王椰子" },
+            ],
+            answer: "royal-palm",
+          },
         ],
-        answer: "palm-leaf",
       },
-      {
-        chinese: "洋紫荊",
-        scientific: "Bauhinia x blakeana",
-        lat: 22.27681000000007,
-        lng: 114.1600400000001,
-        clue: "答對了。下一個搜尋範圍：找洋紫荊。葉子像羊蹄，花是紫紅色。那是香港的區花。",
-        question: "大家用我的名字稱呼香港的區花。我叫什麼？",
-        choices: [
-          { id: "kapok", label: "木棉" },
-          { id: "bauhinia", label: "洋紫荊" },
-          { id: "royal-palm", label: "大王椰子" },
+      "維多利亞公園": {
+        match: "species-in-search",
+        done: "三棵樹靈都聽懂了你的答案。維多利亞公園這段試玩到這裡。串錢柳、木棉、鳳凰木，你都認出來了。",
+        steps: [
+          {
+            chinese: "串錢柳",
+            scientific: "Callistemon viminalis",
+            lat: 22.28385000000003,
+            lng: 114.19022000000007,
+            clue: "我是維多利亞公園的管理員。園裡有三個樹靈。地圖只畫搜尋範圍，不會標出樹的位置。第一個範圍：找串錢柳。穗狀花序下垂，雄蕊紅色，形狀如瓶子清潔刷。小枝下垂，有如垂柳。走到 15 公尺內，跟樹靈說話。",
+            question: "我的穗狀花序，形狀如什麼？",
+            choices: [
+              { id: "bottlebrush", label: "瓶子清潔刷" },
+              { id: "goat-hoof", label: "羊的蹄部" },
+              { id: "bird-feather", label: "雀鳥的羽毛" },
+            ],
+            answer: "bottlebrush",
+          },
+          {
+            chinese: "木棉",
+            scientific: "Bombax ceiba",
+            lat: 22.281340000000057,
+            lng: 114.19026000000008,
+            clue: "答對了。下一個搜尋範圍：找木棉。葉子是掌狀複葉。幼樹的主幹基部常具圓錐狀粗刺。花多為紅色。",
+            question: "我的葉子是哪一種？",
+            choices: [
+              { id: "palm-leaf", label: "掌狀複葉" },
+              { id: "linear-leaf", label: "線形至披針形" },
+              { id: "even-pinnate", label: "二回偶數羽狀複葉" },
+            ],
+            answer: "palm-leaf",
+          },
+          {
+            chinese: "鳳凰木",
+            scientific: "Delonix regia",
+            lat: 22.28350000000006,
+            lng: 114.18885000000012,
+            clue: "最後一個範圍：找鳳凰木。葉子形態有如雀鳥的羽毛。花是猩紅色至橙紅色。花期時滿樹紅花，有「火樹」之稱。",
+            question: "我的葉子形態有如什麼？",
+            choices: [
+              { id: "bird-feather", label: "雀鳥的羽毛" },
+              { id: "bottlebrush", label: "瓶子清潔刷" },
+              { id: "goat-hoof", label: "羊的蹄部" },
+            ],
+            answer: "bird-feather",
+          },
         ],
-        answer: "bauhinia",
       },
-      {
-        chinese: "大王椰子",
-        scientific: "Roystonea regia",
-        lat: 22.277340000000038,
-        lng: 114.15961000000004,
-        clue: "最後一個範圍：找大王椰子。很高、沒有分枝的樹。圓圓的果實掛在樹冠下面。",
-        question: "我的果實圓圓的，掛在高高的樹冠下。我是哪一種？",
-        choices: [
-          { id: "kapok", label: "木棉" },
-          { id: "bauhinia", label: "洋紫荊" },
-          { id: "royal-palm", label: "大王椰子" },
-        ],
-        answer: "royal-palm",
-      },
-    ];
+    };
     const STAGE_ICONS = ["🌱", "🌿", "🪴", "🌳", "🌲"];
     const STAGE_NAMES = ["幼苗", "小樹苗", "成長期", "大樹", "巨木"];
     const HONG_KONG = { lat: 22.3193, lng: 114.1694 };
@@ -1110,6 +1192,25 @@
       };
     }
 
+    function clearSpawnFromTrees(park, spawn) {
+      let x = spawn.x;
+      let z = spawn.z;
+      for (let step = 0; step < 8; step += 1) {
+        const lat = park.lat - z / spawn.latScale;
+        const lng = park.lng + x / spawn.lngScale;
+        const blocked = park.trees.some((tree) => metersBetween(lat, lng, tree.lat, tree.lng) < 4);
+        if (!blocked) break;
+        x += 6;
+      }
+      return {
+        ...spawn,
+        x,
+        z,
+        lat: park.lat - z / spawn.latScale,
+        lng: park.lng + x / spawn.lngScale,
+      };
+    }
+
     function metersBetween(aLat, aLng, bLat, bLng) {
       const latScale = 111000;
       const lngScale = 111000 * Math.cos((((aLat + bLat) / 2) * Math.PI) / 180);
@@ -1225,13 +1326,48 @@
       });
     }
 
+    function emptyPuzzleProgress() {
+      return { started: false, step: 0 };
+    }
+
+    function emptyPuzzleSave() {
+      return {
+        active: DEFAULT_PUZZLE_PARK,
+        byPark: {
+          [DEFAULT_PUZZLE_PARK]: emptyPuzzleProgress(),
+          [VICTORIA_PARK_NAME]: emptyPuzzleProgress(),
+        },
+      };
+    }
+
+    function clampPuzzleStep(parkName, step) {
+      const total = (PUZZLES[parkName] && PUZZLES[parkName].steps.length) || 0;
+      return Math.max(0, Math.min(total, Number(step) || 0));
+    }
+
     function loadPuzzle() {
+      const save = emptyPuzzleSave();
       try {
         const parsed = JSON.parse(localStorage.getItem(PUZZLE_KEY) || "null");
-        const step = Math.max(0, Math.min(PUZZLE_STEPS.length, Number(parsed && parsed.step) || 0));
-        return { started: Boolean(parsed && parsed.started), step };
+        if (!parsed || typeof parsed !== "object") return save;
+        if (parsed.byPark && typeof parsed.byPark === "object") {
+          Object.keys(PUZZLES).forEach((parkName) => {
+            const item = parsed.byPark[parkName] || {};
+            save.byPark[parkName] = {
+              started: Boolean(item.started),
+              step: clampPuzzleStep(parkName, item.step),
+            };
+          });
+          if (PUZZLES[parsed.active]) save.active = parsed.active;
+          return save;
+        }
+        save.byPark[DEFAULT_PUZZLE_PARK] = {
+          started: Boolean(parsed.started),
+          step: clampPuzzleStep(DEFAULT_PUZZLE_PARK, parsed.step),
+        };
+        return save;
       } catch {
-        return { started: false, step: 0 };
+        return emptyPuzzleSave();
       }
     }
 
@@ -1239,9 +1375,42 @@
       localStorage.setItem(PUZZLE_KEY, JSON.stringify(puzzle));
     }
 
+    function puzzleParkName() {
+      return PUZZLES[puzzle.active] ? puzzle.active : DEFAULT_PUZZLE_PARK;
+    }
+
+    function puzzleDef() {
+      return PUZZLES[puzzleParkName()];
+    }
+
+    function puzzleSteps() {
+      return puzzleDef().steps;
+    }
+
+    function puzzleProgress() {
+      const parkName = puzzleParkName();
+      if (!puzzle.byPark[parkName]) puzzle.byPark[parkName] = emptyPuzzleProgress();
+      return puzzle.byPark[parkName];
+    }
+
+    function selectPuzzlePark(parkName) {
+      if (!PUZZLES[parkName]) return;
+      puzzle.active = parkName;
+      savePuzzle();
+    }
+
+    function parkHasPuzzle(parkName) {
+      return Boolean(parkName && PUZZLES[parkName]);
+    }
+
     function endPuzzle() {
-      puzzle = { started: false, step: 0 };
-      localStorage.removeItem(PUZZLE_KEY);
+      puzzle.byPark[puzzleParkName()] = emptyPuzzleProgress();
+      const stillGoing = Object.keys(PUZZLES).some((parkName) => puzzle.byPark[parkName] && puzzle.byPark[parkName].started);
+      if (stillGoing) savePuzzle();
+      else {
+        puzzle = emptyPuzzleSave();
+        localStorage.removeItem(PUZZLE_KEY);
+      }
       drawPuzzleArea();
       closeModal("ranger");
       closeModal("spirit");
@@ -1257,8 +1426,24 @@
     }
 
     function currentPuzzleStep() {
-      if (!puzzle.started || puzzle.step >= PUZZLE_STEPS.length) return null;
-      return PUZZLE_STEPS[puzzle.step];
+      const progress = puzzleProgress();
+      const steps = puzzleSteps();
+      if (!progress.started || progress.step >= steps.length) return null;
+      return steps[progress.step];
+    }
+
+    function atPuzzleTree(step) {
+      if (!step) return false;
+      if (distanceToTree(step) <= TREE_REACH_METERS) return true;
+      if (puzzleDef().match !== "species-in-search") return false;
+      const park = parks.find((item) => item.name === puzzleParkName());
+      if (!park) return false;
+      const area = searchArea(step);
+      return park.trees.some((tree) => (
+        tree.chinese === step.chinese
+        && metersBetween(tree.lat, tree.lng, area.center.lat, area.center.lng) <= area.radius
+        && distanceToTree(tree) <= TREE_REACH_METERS
+      ));
     }
 
     function searchArea(step) {
@@ -1289,6 +1474,52 @@
         fillOpacity: 0.18,
       }).addTo(mapBundle.map);
       puzzleCircle.bindTooltip("搜尋範圍", { permanent: true, direction: "center", className: "search-area-label" });
+      updatePuzzleGuide();
+    }
+
+    function puzzleGuideTarget(step) {
+      if (!step || puzzleDef().match !== "species-in-search") return step;
+      const park = parks.find((item) => item.name === puzzleParkName());
+      if (!park) return step;
+      const area = searchArea(step);
+      let best = step;
+      let bestDistance = Infinity;
+      park.trees.forEach((tree) => {
+        if (tree.chinese !== step.chinese) return;
+        if (metersBetween(tree.lat, tree.lng, area.center.lat, area.center.lng) > area.radius) return;
+        const distance = metersBetween(virtualPos.lat, virtualPos.lng, tree.lat, tree.lng);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = tree;
+        }
+      });
+      return best;
+    }
+
+    function updatePuzzleGuide() {
+      const box = $("puzzle-guide");
+      const arrow = $("puzzle-guide-arrow");
+      const copy = $("puzzle-guide-copy");
+      if (!box || !arrow || !copy) return;
+      const step = currentPuzzleStep();
+      const show = Boolean(
+        inPark && view3d && sceneApi && step && currentPark && currentPark.name === puzzleParkName()
+      );
+      box.hidden = !show;
+      if (!show) return;
+      const target = puzzleGuideTarget(step);
+      const distance = metersBetween(virtualPos.lat, virtualPos.lng, target.lat, target.lng);
+      const east = target.lng - virtualPos.lng;
+      const north = target.lat - virtualPos.lat;
+      const targetHeading = Math.atan2(east, north);
+      const lookHeading = sceneApi.getLookHeading();
+      let turn = targetHeading - lookHeading;
+      turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      arrow.style.transform = "rotate(" + turn + "rad)";
+      const meters = Math.max(1, Math.round(distance));
+      copy.textContent = distance <= TREE_REACH_METERS
+        ? step.chinese + "就在附近"
+        : "找" + step.chinese + " · 約 " + meters + " 公尺";
     }
 
     function showGreeting() {
@@ -1402,16 +1633,41 @@
       showToast("已在地圖顯示「" + park.name + "」");
     }
 
+    function setRangerPicker(picking) {
+      $("ranger-hk").hidden = !picking;
+      $("ranger-vp").hidden = !picking;
+      $("ranger-talk").hidden = picking;
+      $("ranger-end").hidden = picking;
+    }
+
+    function showPuzzleParkPicker() {
+      setRangerPicker(true);
+      $("ranger-kicker").textContent = "公園謎題";
+      $("ranger-copy").textContent = "選一個公園，聽管理員的三條線索。地圖只畫搜尋範圍，不會標出樹的位置。";
+      openModal("ranger");
+    }
+
+    function openParkPuzzle() {
+      if (inPark && currentPark && parkHasPuzzle(currentPark.name)) {
+        selectPuzzlePark(currentPark.name);
+        showRanger(true);
+        return;
+      }
+      showPuzzleParkPicker();
+    }
+
     function showRanger(fly) {
-      puzzle.started = true;
+      const progress = puzzleProgress();
+      const steps = puzzleSteps();
+      progress.started = true;
       savePuzzle();
       drawPuzzleArea();
-      const done = puzzle.step >= PUZZLE_STEPS.length;
-      $("ranger-kicker").textContent = done ? "謎題完成" : "線索 " + (puzzle.step + 1) + " / 3";
-      $("ranger-copy").textContent = done
-        ? "三棵樹靈都聽懂了你的答案。香港公園這段試玩到這裡。木棉、洋紫荊、大王椰子，你都認出來了。"
-        : PUZZLE_STEPS[puzzle.step].clue;
+      const done = progress.step >= steps.length;
+      setRangerPicker(false);
+      $("ranger-kicker").textContent = done ? "謎題完成" : puzzleParkName() + " · 線索 " + (progress.step + 1) + " / 3";
+      $("ranger-copy").textContent = done ? puzzleDef().done : steps[progress.step].clue;
       $("ranger-talk").hidden = done;
+      $("ranger-end").hidden = false;
       openModal("ranger");
       const step = currentPuzzleStep();
       if (fly && step && mapBundle) {
@@ -1421,7 +1677,8 @@
     }
 
     function showQuestion(step) {
-      $("spirit-step").textContent = "線索 " + (puzzle.step + 1) + " / 3";
+      const progress = puzzleProgress();
+      $("spirit-step").textContent = puzzleParkName() + " · 線索 " + (progress.step + 1) + " / 3";
       $("spirit-question").textContent = step.question;
       const box = $("spirit-choices");
       box.replaceChildren();
@@ -1437,17 +1694,19 @@
     }
 
     function answerPuzzle(choiceId) {
-      const step = PUZZLE_STEPS[puzzle.step];
+      const progress = puzzleProgress();
+      const steps = puzzleSteps();
+      const step = steps[progress.step];
       if (!step) return;
       if (choiceId !== step.answer) {
         showToast("樹靈說：再看看葉子、果實或名字。");
         return;
       }
-      puzzle.step += 1;
+      progress.step += 1;
       savePuzzle();
       closeModal("spirit");
       drawPuzzleArea();
-      if (puzzle.step >= PUZZLE_STEPS.length) {
+      if (progress.step >= steps.length) {
         showToast("三題都答對了，謎題完成。");
       } else {
         showToast("答對了。管理員給你下一條線索。");
@@ -1456,21 +1715,27 @@
     }
 
     function talkToSpirit() {
-      if (!puzzle.started) {
-        showRanger(true);
+      if (inPark && currentPark && parkHasPuzzle(currentPark.name) && puzzleParkName() !== currentPark.name) {
+        selectPuzzlePark(currentPark.name);
+      }
+      const progress = puzzleProgress();
+      const steps = puzzleSteps();
+      if (!progress.started) {
+        if (inPark && currentPark && parkHasPuzzle(currentPark.name)) showRanger(true);
+        else showPuzzleParkPicker();
         showToast("先聽公園管理員的第一條線索。");
         return;
       }
-      if (puzzle.step >= PUZZLE_STEPS.length) {
+      if (progress.step >= steps.length) {
         showRanger(false);
         return;
       }
-      const step = PUZZLE_STEPS[puzzle.step];
+      const step = steps[progress.step];
       if (!reachOrigins().length) {
         showToast("請先允許定位，或在設定開啟虛擬 GPS，再傳到線索。");
         return;
       }
-      if (distanceToTree(step) <= TREE_REACH_METERS) {
+      if (atPuzzleTree(step)) {
         showQuestion(step);
         return;
       }
@@ -1485,22 +1750,24 @@
       const box = $("spirit-box");
       const copy = $("spirit-scan-copy");
       if (!box || !copy) return;
-      if (puzzle.started && puzzle.step >= PUZZLE_STEPS.length) {
+      const progress = puzzleProgress();
+      const steps = puzzleSteps();
+      if (progress.started && progress.step >= steps.length) {
         box.hidden = false;
         copy.textContent = "這段謎題已經完成。";
         return;
       }
       const step = currentPuzzleStep();
       if (!step || !reachOrigins().length) {
-        box.hidden = !puzzle.started;
-        copy.textContent = puzzle.started
+        box.hidden = !progress.started;
+        copy.textContent = progress.started
           ? "鏡頭用不了也可以。用對話問樹靈，15 公尺內就會出題。"
           : "";
-        box.hidden = !puzzle.started;
+        box.hidden = !progress.started;
         return;
       }
       box.hidden = false;
-      if (distanceToTree(step) <= TREE_REACH_METERS) {
+      if (atPuzzleTree(step)) {
         copy.textContent = "你已在這棵樹 15 公尺內。樹靈想問一句。沒有鏡頭也可以用對話。";
       } else if (treesInReach().length) {
         copy.textContent = "樹靈說：不是這棵。回到搜尋範圍再找。";
@@ -1510,7 +1777,8 @@
     }
 
     function jumpToCurrentClue() {
-      if (!puzzle.started) puzzle.started = true;
+      const progress = puzzleProgress();
+      if (!progress.started) progress.started = true;
       savePuzzle();
       drawPuzzleArea();
       const step = currentPuzzleStep();
@@ -1530,7 +1798,8 @@
       const stand = clueStand(step);
       mockPlaced = true;
       movePlayer(stand.lat, stand.lng);
-      if (parkSelect.querySelector('option[value="' + PUZZLE_PARK + '"]')) parkSelect.value = PUZZLE_PARK;
+      const parkName = puzzleParkName();
+      if (parkSelect.querySelector('option[value="' + parkName + '"]')) parkSelect.value = parkName;
       const area = searchArea(step);
       if (mapBundle) mapBundle.map.flyTo([area.center.lat, area.center.lng], 17);
       scheduleNearby();
@@ -1742,6 +2011,7 @@
       parkSelect.disabled = !mockGps;
       renderTreeTip();
       renderHud();
+      updatePuzzleGuide();
       if (sceneApi) {
         sceneApi.setRunning(Boolean(inPark && view3d));
         if (inPark && view3d) sceneApi.resize();
@@ -1913,7 +2183,7 @@
     function startScene(park) {
       destroyScene();
       if (typeof THREE === "undefined") return false;
-      const spawn = spawnInPark(park, playerPos.lat, playerPos.lng, mockGps);
+      const spawn = clearSpawnFromTrees(park, spawnInPark(park, playerPos.lat, playerPos.lng, mockGps));
       let renderer = null;
       let joystick = null;
       let frame = 0;
@@ -2079,8 +2349,14 @@
               camera.position.addScaledVector(strafe, -right * 0.15);
               publishPosition();
             }
+            if (metersBetween(treeOrigin.lat, treeOrigin.lng, virtualPos.lat, virtualPos.lng) > 40) {
+              clearWalkTrees(scene);
+              addTrees(scene, park, spawn.lngScale, spawn.latScale, virtualPos.lat, virtualPos.lng);
+              treeOrigin = { lat: virtualPos.lat, lng: virtualPos.lng };
+            }
           }
           renderer.render(scene, camera);
+          updatePuzzleGuide();
         };
 
         scene.add(new THREE.AmbientLight(0xffffff, 0.7));
@@ -2119,6 +2395,10 @@
         sceneApi = {
           resize,
           setRunning(value) { running = value; if (value) resize(); },
+          getLookHeading() {
+            camera.getWorldDirection(lookDirection);
+            return Math.atan2(lookDirection.x, -lookDirection.z);
+          },
           setWalkArMode,
           nudgeHeading(deltaDeg) {
             camera.rotation.y -= THREE.Math.degToRad(deltaDeg);
@@ -2200,6 +2480,23 @@
       });
     }
 
+    function puzzleTreesToDraw(park, originLat, originLng) {
+      const step = currentPuzzleStep();
+      if (!step || !park || park.name !== puzzleParkName()) return [];
+      const area = searchArea(step);
+      return park.trees
+        .filter((tree) => (
+          tree.chinese === step.chinese
+          && Number.isFinite(tree.lat)
+          && Number.isFinite(tree.lng)
+          && metersBetween(tree.lat, tree.lng, area.center.lat, area.center.lng) <= area.radius
+        ))
+        .map((tree) => ({
+          tree,
+          distance: metersBetween(originLat, originLng, tree.lat, tree.lng),
+        }));
+    }
+
     function addTrees(scene, park, lngScale, latScale, originLat, originLng) {
       const trunkGeo = new THREE.CylinderGeometry(0.3, 0.4, 2, 8);
       const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5d4037 });
@@ -2214,6 +2511,8 @@
         }))
         .sort((a, b) => a.distance - b.distance)
         .slice(0, 300)
+        .concat(puzzleTreesToDraw(park, originLat, originLng))
+        .filter((item, index, list) => list.findIndex((other) => other.tree.lat === item.tree.lat && other.tree.lng === item.tree.lng) === index)
         .forEach(({ tree }) => {
         const group = new THREE.Group();
         const trunk = new THREE.Mesh(trunkGeo, trunkMat);
@@ -2468,7 +2767,7 @@
     function resetGame() {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(PUZZLE_KEY);
-      puzzle = { started: false, step: 0 };
+      puzzle = emptyPuzzleSave();
       drawPuzzleArea();
       player = emptyPlayer();
       settingsOpen = false;
@@ -3385,8 +3684,16 @@
     });
     $("real-scan-btn").addEventListener("click", () => { openModal("scan"); void startScan(); });
     $("manual-scan-btn").addEventListener("click", openManual);
-    $("puzzle-menu-btn").addEventListener("click", () => showRanger(true));
+    $("puzzle-menu-btn").addEventListener("click", openParkPuzzle);
     $("spirit-menu-btn").addEventListener("click", talkToSpirit);
+    $("ranger-hk").addEventListener("click", () => {
+      selectPuzzlePark(DEFAULT_PUZZLE_PARK);
+      showRanger(true);
+    });
+    $("ranger-vp").addEventListener("click", () => {
+      selectPuzzlePark(VICTORIA_PARK_NAME);
+      showRanger(true);
+    });
     $("ranger-talk").addEventListener("click", () => {
       closeModal("ranger");
       talkToSpirit();

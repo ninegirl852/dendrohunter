@@ -26,6 +26,8 @@ Tree locations are in `Trees_Major_Parks_Trees_Major_Parks_converted.geojson`, f
 
 Inside the game, open **⚙️ 設定**, turn on **啟用虛擬 GPS (開發模式)**, choose a park, then tap its map marker and **進入公園**. Drag to look around, use the joystick or WASD to walk, and tap a tree to read its name. In 3D, **📷 AR** puts the rear camera behind the virtual trees and aims them with GPS and the compass. The scene draws the 300 trees nearest the current position, because some parks have thousands of trees. Alignment is approximate: phone GPS is often 5–10 metres out, and the compass can drift, so use the heading nudge if the overlay sits off the real trees. **離開 AR** returns to the normal 3D walk. **🎒 行動選單** holds daily check-in, the garden, the card album, **AR樹木辨識**, camera QR scan, and manual species entry.
 
+**公園謎題** has a three-step hunt in 香港公園 and in 維多利亞公園. Open the action menu, choose the park, follow the search circle, and talk to the tree spirit within 15 metres. In 維多利亞公園, any tree of the named species inside the current search circle can open the question. In 3D, a direction arrow points toward the current puzzle tree and shows the approximate distance.
+
 **AR樹木辨識** opens the camera and uses GPS to match the nearest tree within 15 metres. If several trees are similarly close, it shows a short list. Hong Kong Park trees also show species notes from `hong-kong-park-tree-info.json`. If the camera is denied, GPS matching still works. Virtual GPS can demo this indoors.
 
 Camera QR scanning needs HTTPS (GitHub Pages provides that). A QR code that is a plain species name is collected directly. A QR code that is a web address is looked up through the existing Dendro-Hunter helper; if that page cannot be read, type the Chinese name yourself.
