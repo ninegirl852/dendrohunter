@@ -36,8 +36,7 @@
       card.className = "tree-card";
       card.href = "./school-tree.html?name=" + encodeURIComponent(item.chinese);
       const illust = document.createElement("div");
-      illust.className = "tree-illust";
-      illust.setAttribute("aria-hidden", "true");
+      S.fillTreeIllust(illust, item.chinese);
       const title = document.createElement("h2");
       S.text(title, item.chinese);
       const meta = document.createElement("p");

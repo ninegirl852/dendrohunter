@@ -5,6 +5,14 @@
   const QUIZ_URL = "./assets/data/tree-school-quiz.json";
   const REWARD_KEY = "dendro_school_rewards";
   const PRIORITY = ["洋紫荊", "榕樹(細葉榕)", "木棉", "樟", "鳳凰木", "黃槐決明(黃槐)"];
+  const TREE_PHOTOS = {
+    "洋紫荊": "./assets/images/school-tree-bauhinia-x-blakeana.jpg",
+    "榕樹(細葉榕)": "./assets/images/school-tree-ficus-microcarpa.jpg",
+    "木棉": "./assets/images/school-tree-bombax-ceiba.jpg",
+    "樟": "./assets/images/school-tree-cinnamomum-camphora.jpg",
+    "鳳凰木": "./assets/images/school-tree-delonix-regia.jpg",
+    "黃槐決明(黃槐)": "./assets/images/school-tree-senna-surattensis.jpg"
+  };
   const PENDING = "待補充";
 
   function text(node, value) {
@@ -46,6 +54,29 @@
 
   function hasMapSpecies(index, name) {
     return Boolean(index && Array.isArray(index.species) && index.species.indexOf(name) !== -1);
+  }
+
+  function treePhoto(name) {
+    const src = TREE_PHOTOS[String(name || "").trim()];
+    if (!src) return null;
+    return { src: src, alt: String(name).trim() };
+  }
+
+  function fillTreeIllust(node, name) {
+    if (!node) return;
+    const photo = treePhoto(name);
+    node.replaceChildren();
+    if (!photo) {
+      node.className = "tree-illust";
+      node.setAttribute("aria-hidden", "true");
+      return;
+    }
+    node.className = "tree-illust has-photo";
+    node.removeAttribute("aria-hidden");
+    const img = document.createElement("img");
+    img.src = photo.src;
+    img.alt = photo.alt;
+    node.appendChild(img);
   }
 
   function readRewards() {
@@ -100,6 +131,8 @@
     findSpecies: findSpecies,
     mapName: mapName,
     hasMapSpecies: hasMapSpecies,
+    treePhoto: treePhoto,
+    fillTreeIllust: fillTreeIllust,
     readRewards: readRewards,
     saveQuizResult: saveQuizResult
   };

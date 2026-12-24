@@ -39,6 +39,7 @@
       return;
     }
     detail.hidden = false;
+    S.fillTreeIllust(detail.querySelector(".tree-illust"), species.chinese);
     S.text(document.getElementById("tree-title"), species.chinese);
     S.text(document.getElementById("tree-names"), "英文名稱：" + S.shown(species.english) + "　學名：" + S.shown(species.scientific) + "　科：" + S.shown(species.family));
     fields.forEach(function (pairItem) { addField(pairItem[0], species[pairItem[1]]); });
