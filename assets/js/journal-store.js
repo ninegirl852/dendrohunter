@@ -8,9 +8,9 @@
   const QUESTS = [
     { id: "tree-checkin", period: "daily", title: "為一棵樹打卡", detail: "在探索地圖靠近樹木 15 公尺內打卡。", target: 1, reward: 1, href: "./explorer.html" },
     { id: "school-quiz", period: "daily", title: "完成一次學堂問答", detail: "在 AI 樹木學堂做完一回知識挑戰。", target: 1, reward: 1, href: "./school-quiz.html" },
-    { id: "watch-scenery", period: "daily", title: "分享一則公園美景", detail: "在樹木觀察送出一則公園美景。", target: 1, reward: 1, href: "./watch-share.html" },
+    { id: "watch-scenery", period: "daily", title: "分享一則公園美景", detail: "在公園靚相館送出一則公園美景。", target: 1, reward: 1, href: "./watch-share.html" },
     { id: "new-cards", period: "weekly", title: "收集 3 張新卡牌", detail: "本週新收集三種樹木卡牌。", target: 3, reward: 2, href: "./explorer.html" },
-    { id: "watch-problem", period: "weekly", title: "回報一則樹木問題", detail: "在樹木觀察送出一則樹木問題。", target: 1, reward: 2, href: "./watch-report.html" },
+    { id: "watch-problem", period: "weekly", title: "回報一則樹木問題", detail: "在公園靚相館送出一則樹木問題。", target: 1, reward: 2, href: "./watch-report.html" },
     { id: "read-stories", period: "weekly", title: "閱讀 3 則榕樹頭講古", detail: "打開三則不同的社區故事。", target: 3, reward: 2, href: "./stories.html" }
   ];
 

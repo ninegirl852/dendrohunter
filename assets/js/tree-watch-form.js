@@ -176,7 +176,7 @@
       success.hidden = false;
       W.text(success, kind === "scenery"
         ? "謝謝你分享公園美景！你的投稿已送交審核。"
-        : "謝謝你的關注！你的樹木觀察紀錄已送交審核。");
+        : "謝謝你的關注！你的公園靚相館紀錄已送交審核。");
       W.text(status, "");
     } catch (error) {
       submitBtn.disabled = false;

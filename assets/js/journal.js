@@ -84,7 +84,7 @@
       ["每日簽到", String(player.totalCheckins || 0) + " 次"],
       ["樹木打卡", String(quests.treeCheckins.length) + " 次"],
       ["學堂問答", school.attempts ? ("最高 " + school.bestScore + " / " + (school.total || 15) + "，共 " + school.attempts + " 次") : "尚未完成"],
-      ["樹木觀察投稿", String(watch.length)],
+      ["公園靚相館投稿", String(watch.length)],
       ["榕樹頭講古投稿", String(stories.length)],
       ["肥料", String(player.fertilizer) + " 袋"],
       ["連續簽到", String(player.streak || 0) + " 天"]
@@ -177,7 +177,7 @@
     const rows = watch.map(function (record) {
       return {
         title: record.title || (record.kind === "problem" ? "樹木問題回報" : "公園美景分享"),
-        meta: (record.kind === "problem" ? "樹木觀察 · 問題回報" : "樹木觀察 · 公園美景") + " · " + (record.location || ""),
+        meta: (record.kind === "problem" ? "公園靚相館 · 問題回報" : "公園靚相館 · 公園美景") + " · " + (record.location || ""),
         status: record.status,
         href: "./watch-detail.html?id=" + encodeURIComponent(record.id)
       };
@@ -190,7 +190,7 @@
       };
     }));
     empty.hidden = rows.length > 0;
-    text(empty, "此裝置尚未送出樹木觀察或故事投稿。");
+    text(empty, "此裝置尚未送出公園靚相館或故事投稿。");
     rows.forEach(function (row) {
       const card = document.createElement("article");
       card.className = "submit-card";
