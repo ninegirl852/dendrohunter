@@ -881,6 +881,7 @@
     const WALK_FOV = 75;
     const WALK_AR_FOV = 63;
     const WALK_AR_NUDGE_DEG = 5;
+    const WALK_AR_TREE_OPACITY = 0.45;
     const PUZZLE_KEY = "dendro_hunter_puzzle";
     const DEFAULT_PUZZLE_PARK = "香港公園";
     const VICTORIA_PARK_NAME = "維多利亞公園";
@@ -2330,6 +2331,7 @@
             camera.fov = WALK_FOV;
             camera.updateProjectionMatrix();
           }
+          applyWalkTreeAppearance(scene, on);
         };
         const loop = () => {
           frame = window.requestAnimationFrame(loop);
@@ -2480,6 +2482,20 @@
       });
     }
 
+    function applyWalkTreeAppearance(scene, arOn) {
+      scene.children.forEach((child) => {
+        if (!child.userData || !child.userData.walkTree) return;
+        child.traverse((node) => {
+          const material = node.material;
+          if (!material) return;
+          material.transparent = Boolean(arOn);
+          material.opacity = arOn ? WALK_AR_TREE_OPACITY : 1;
+          material.depthWrite = !arOn;
+          material.needsUpdate = true;
+        });
+      });
+    }
+
     function puzzleTreesToDraw(park, originLat, originLng) {
       const step = currentPuzzleStep();
       if (!step || !park || park.name !== puzzleParkName()) return [];
@@ -2527,6 +2543,7 @@
         group.position.set((tree.lng - park.lng) * lngScale, 0, -((tree.lat - park.lat) * latScale));
         scene.add(group);
       });
+      applyWalkTreeAppearance(scene, walkArOn);
     }
 
     function enterPark(name) {
