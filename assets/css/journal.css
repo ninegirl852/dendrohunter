@@ -54,6 +54,8 @@
 }
 .garden-back { margin: 0 0 16px; }
 .garden-back a { color: var(--sun); font-weight: var(--weight-bold); }
+.map-return { margin: 0 0 16px; }
+.map-return .btn { min-width: 8.5rem; }
 .garden-summary { margin-bottom: 14px; }
 .quest-card, .overview-card, .journal-tree-card, .submit-card {
   border: 1px solid rgba(36, 75, 55, 0.12);

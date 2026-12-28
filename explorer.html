@@ -1585,6 +1585,24 @@
       });
     }
 
+    function mapSidePageHref(page) {
+      const params = new URLSearchParams();
+      params.set("from", "map");
+      if (inPark && currentPark && currentPark.name) params.set("park", currentPark.name);
+      return "./" + page + "?" + params.toString();
+    }
+
+    function refreshMapSideLinks() {
+      const journalHref = mapSidePageHref("journal.html");
+      const gardenHref = mapSidePageHref("garden.html");
+      const chip = $("journal-chip");
+      if (chip) chip.setAttribute("href", journalHref);
+      const journalBtn = $("journal-menu-btn");
+      if (journalBtn) journalBtn.setAttribute("href", journalHref);
+      const gardenBtn = $("garden-menu-btn");
+      if (gardenBtn) gardenBtn.setAttribute("href", gardenHref);
+    }
+
     let speciesQuery = "";
 
     function canonicalSpecies(name) {
@@ -2028,6 +2046,7 @@
       $("walk-ar-video").hidden = !(inPark && view3d && walkArOn && walkArStream);
       joystickZone.hidden = Boolean(walkArOn);
       $("walk-ar-status").textContent = walkArStatusText();
+      refreshMapSideLinks();
       const walkHint = document.querySelector(".walk-hint");
       if (walkHint) {
         walkHint.hidden = Boolean(walkArOn);
@@ -3707,7 +3726,10 @@
     $("reset-confirm").addEventListener("click", resetGame);
     checkinMenuBtn.addEventListener("click", () => { renderCheckin(); openModal("checkin"); });
     $("checkin-confirm").addEventListener("click", onCheckIn);
-    $("garden-menu-btn").addEventListener("click", () => { window.location.href = "./garden.html"; });
+    $("garden-menu-btn").addEventListener("click", (event) => {
+      event.preventDefault();
+      window.location.href = $("garden-menu-btn").getAttribute("href") || "./garden.html?from=map";
+    });
     $("garden-body").addEventListener("click", (event) => {
       const button = event.target.closest(".upgrade-btn");
       if (!button || !button.dataset.species) return;
