@@ -375,6 +375,7 @@
       width: 100%; margin-top: 8px; border: 0; border-radius: 8px; background: #8e44ad;
       padding: 10px; color: #fff; font-weight: 700;
     }
+    .puzzle-jump-btn[hidden], .puzzle-note[hidden] { display: none; }
     .puzzle-note { margin: 8px 0 0; color: #666; font-size: 12px; }
     .choice-btn {
       width: 100%; margin-top: 8px; border: 0; border-radius: 8px; background: #8e44ad;
@@ -587,8 +588,8 @@
           <option value="">-- 請先開啟虛擬 GPS --</option>
         </select>
       </div>
-      <button type="button" id="puzzle-jump-btn" class="puzzle-jump-btn">虛擬 GPS：傳到目前線索</button>
-      <p class="puzzle-note">不用親身到公園。開啟虛擬 GPS 後，可傳到香港公園或維多利亞公園，再沿三條線索移動。</p>
+      <button type="button" id="puzzle-jump-btn" class="puzzle-jump-btn" hidden>虛擬 GPS：傳到目前線索</button>
+      <p class="puzzle-note" hidden>不用親身到公園。謎題進行中時，開啟虛擬 GPS 可傳到目前線索，再沿三條線索移動。</p>
       <hr class="settings-rule">
       <button type="button" id="reset-btn" class="reset-btn">重設遊戲資料</button>
     </section>
@@ -1404,6 +1405,27 @@
       return Boolean(parkName && PUZZLES[parkName]);
     }
 
+    function parkPuzzleInProgress(parkName) {
+      const def = PUZZLES[parkName];
+      const progress = puzzle.byPark[parkName];
+      if (!def || !progress || !progress.started) return false;
+      return progress.step < def.steps.length;
+    }
+
+    function inProgressPuzzlePark() {
+      const active = puzzleParkName();
+      if (parkPuzzleInProgress(active)) return active;
+      return Object.keys(PUZZLES).find((parkName) => parkPuzzleInProgress(parkName)) || "";
+    }
+
+    function updateSettingsClueControls() {
+      const show = Boolean(inProgressPuzzlePark());
+      const jumpBtn = $("puzzle-jump-btn");
+      const note = document.querySelector(".puzzle-note");
+      if (jumpBtn) jumpBtn.hidden = !show;
+      if (note) note.hidden = !show;
+    }
+
     function endPuzzle() {
       puzzle.byPark[puzzleParkName()] = emptyPuzzleProgress();
       const stillGoing = Object.keys(PUZZLES).some((parkName) => puzzle.byPark[parkName] && puzzle.byPark[parkName].started);
@@ -1417,6 +1439,7 @@
       closeModal("spirit");
       closeModal("wrong");
       renderSpiritPrompt();
+      updateSettingsClueControls();
       showToast("已結束謎題。卡牌和園圃進度都還在。");
     }
 
@@ -1707,6 +1730,7 @@
       savePuzzle();
       closeModal("spirit");
       drawPuzzleArea();
+      updateSettingsClueControls();
       if (progress.step >= steps.length) {
         showToast("三題都答對了，謎題完成。");
       } else {
@@ -1778,14 +1802,18 @@
     }
 
     function jumpToCurrentClue() {
-      const progress = puzzleProgress();
-      if (!progress.started) progress.started = true;
-      savePuzzle();
-      drawPuzzleArea();
+      const parkName = inProgressPuzzlePark();
+      if (!parkName) {
+        updateSettingsClueControls();
+        return;
+      }
+      if (puzzleParkName() !== parkName) {
+        puzzle.active = parkName;
+        savePuzzle();
+      }
       const step = currentPuzzleStep();
       if (!step) {
-        showRanger(false);
-        showToast("這段謎題已經完成。");
+        updateSettingsClueControls();
         return;
       }
       if (!mockGps) {
@@ -1799,7 +1827,6 @@
       const stand = clueStand(step);
       mockPlaced = true;
       movePlayer(stand.lat, stand.lng);
-      const parkName = puzzleParkName();
       if (parkSelect.querySelector('option[value="' + parkName + '"]')) parkSelect.value = parkName;
       const area = searchArea(step);
       if (mapBundle) mapBundle.map.flyTo([area.center.lat, area.center.lng], 17);
@@ -1988,6 +2015,7 @@
       document.querySelector(".game-root").classList.toggle("is-view-3d", Boolean(inPark && view3d));
       settingsBtn.hidden = inPark;
       settingsPanel.classList.toggle("show", settingsOpen && !inPark);
+      updateSettingsClueControls();
       homeLink.hidden = Boolean(settingsOpen && !inPark) || !treeInfo.hidden;
       switchBtn.hidden = !inPark;
       leaveBtn.hidden = !inPark;
