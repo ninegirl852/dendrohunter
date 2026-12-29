@@ -6,6 +6,8 @@ The public homepage is [https://ninegirl852.github.io/dendrohunter/](https://nin
 
 Progress stays in this browser only. Daily check-in is a consecutive streak: miss a calendar day and it starts again at day 1. The seven-day fertilizer cycle is 1, 1, 2, 2, 2, 2, 3, then repeats while the streak keeps counting.
 
+The homepage menu has **重設所有資料**. After a confirm step, it clears this device’s play data: `dendro_hunter_save`, `dendro_hunter_puzzle`, `dendro_journal_quests`, `dendro_tree_watch_seeded`, `dendro_tree_watch_mine`, `dendro_stories_demo_seeded`, `dendro_school_rewards`, `dendro_asen_first_play`, and `dendro_park_play_guide`. It also deletes the IndexedDB databases `dendro_tree_watch` and `dendro_stories_demo`. The language preference `dendro_home_lang` is kept. The explorer **重設遊戲資料** button is unchanged.
+
 ## Run locally
 
 The page loads tree data with a relative URL, so open it through a static server (opening the file directly will block that fetch):

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./assets/css/home.css">
   <link rel="stylesheet" href="./assets/css/guide.css">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main" data-i18n="skip">跳至主要內容</a>
   <header class="site-header">
     <div class="nav-bar">
@@ -36,6 +36,7 @@
         <a href="#events" data-i18n="navEvents">社區活動</a>
         <a href="./journal.html" data-i18n="navGarden">我的觀察日誌</a>
         <a href="./guide.html" data-i18n="navGuide">新手指南</a>
+        <button class="reset-all-btn" id="reset-all-btn" type="button" data-i18n="resetAll">重設所有資料</button>
         <button class="lang-btn" id="lang-toggle" type="button" data-i18n="lang">EN</button>
       </nav>
     </div>
@@ -234,6 +235,18 @@
       <a class="guide-choice" href="./guide.html#scenario-home" data-i18n="choiceHome">🏠 我在家試玩</a>
       <a class="guide-choice" href="./guide.html#scenario-park" data-i18n="choicePark">🌳 我在公園尋樹</a>
       <a class="guide-choice" href="./guide.html" data-i18n="choiceGuide">📖 查看完整圖文教學</a>
+    </div>
+  </div>
+  <div class="reset-modal" id="reset-all-modal" hidden>
+    <div class="reset-modal-backdrop" id="reset-all-backdrop"></div>
+    <div class="reset-modal-dialog" id="reset-all-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-all-title" aria-describedby="reset-all-desc">
+      <h2 id="reset-all-title" data-i18n="resetTitle">重設所有資料</h2>
+      <p id="reset-all-desc" data-i18n="resetDesc">確定要重設此裝置上的所有遊戲資料嗎？這會清除卡牌、園圃、今日任務、公園靚相館、榕樹頭講古、學堂進度和引導紀錄。語言設定會保留。此動作無法復原。</p>
+      <p class="reset-modal-status" id="reset-all-status" hidden></p>
+      <div class="reset-modal-actions">
+        <button class="btn reset-all-cancel" id="reset-all-cancel" type="button" data-i18n="resetCancel">取消</button>
+        <button class="btn reset-all-confirm" id="reset-all-confirm" type="button" data-i18n="resetConfirm">確定重設</button>
+      </div>
     </div>
   </div>
   <script src="./assets/js/home.js"></script>

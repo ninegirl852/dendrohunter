@@ -8,7 +8,26 @@
   const toggle = document.getElementById("nav-toggle");
   const nav = document.getElementById("site-nav");
   const langBtn = document.getElementById("lang-toggle");
+  const resetBtn = document.getElementById("reset-all-btn");
+  const resetModal = document.getElementById("reset-all-modal");
+  const resetDialog = document.getElementById("reset-all-dialog");
+  const resetCancel = document.getElementById("reset-all-cancel");
+  const resetConfirm = document.getElementById("reset-all-confirm");
+  const resetBackdrop = document.getElementById("reset-all-backdrop");
+  const resetStatus = document.getElementById("reset-all-status");
   const storageKey = "dendro_home_lang";
+  const PLAY_KEYS = [
+    "dendro_hunter_save",
+    "dendro_hunter_puzzle",
+    "dendro_journal_quests",
+    "dendro_tree_watch_seeded",
+    "dendro_tree_watch_mine",
+    "dendro_stories_demo_seeded",
+    "dendro_school_rewards",
+    "dendro_asen_first_play",
+    "dendro_park_play_guide"
+  ];
+  const PLAY_DBS = ["dendro_tree_watch", "dendro_stories_demo"];
 
   function setNav(open) {
     nav.classList.toggle("is-open", open);
@@ -46,6 +65,13 @@
       navEvents: "社區活動",
       navGarden: "我的觀察日誌",
       navGuide: "新手指南",
+      resetAll: "重設所有資料",
+      resetTitle: "重設所有資料",
+      resetDesc: "確定要重設此裝置上的所有遊戲資料嗎？這會清除卡牌、園圃、今日任務、公園靚相館、榕樹頭講古、學堂進度和引導紀錄。語言設定會保留。此動作無法復原。",
+      resetCancel: "取消",
+      resetConfirm: "確定重設",
+      resetBusy: "正在重設…",
+      resetFail: "未能重設所有資料，請再試一次。",
       fabLabel: "❓ 新手教學",
       fabAria: "新手教學",
       modalTitle: "三種玩法，快速選擇",
@@ -122,6 +148,13 @@
       navEvents: "Community Events",
       navGarden: "My journal",
       navGuide: "User guide",
+      resetAll: "Reset all data",
+      resetTitle: "Reset all data",
+      resetDesc: "Reset all game data on this device? This clears cards, the garden, daily quests, Park Snapshots, Banyan Tree Stories, academy progress, and guide records. The language setting stays. This cannot be undone.",
+      resetCancel: "Cancel",
+      resetConfirm: "Reset now",
+      resetBusy: "Resetting…",
+      resetFail: "Could not reset all data. Please try again.",
       fabLabel: "❓ Quick start",
       fabAria: "Quick start",
       modalTitle: "Choose a way to play",
@@ -220,5 +253,87 @@
     lang = lang === "en" ? "zh" : "en";
     applyLang(lang);
     setNav(false);
+  });
+
+  let resetLastFocus = null;
+  let resetting = false;
+
+  function dict() {
+    return copy[lang] || copy.zh;
+  }
+
+  function setResetStatus(message) {
+    if (!resetStatus) return;
+    resetStatus.hidden = !message;
+    resetStatus.textContent = message || "";
+  }
+
+  function openResetModal() {
+    if (!resetModal || !resetDialog) return;
+    resetLastFocus = document.activeElement;
+    setNav(false);
+    setResetStatus("");
+    resetModal.hidden = false;
+    document.body.classList.add("reset-modal-open");
+    if (resetCancel) resetCancel.focus();
+  }
+
+  function closeResetModal() {
+    if (!resetModal || resetting) return;
+    resetModal.hidden = true;
+    document.body.classList.remove("reset-modal-open");
+    setResetStatus("");
+    if (resetLastFocus && typeof resetLastFocus.focus === "function") resetLastFocus.focus();
+  }
+
+  function deleteDatabase(name) {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) {
+        resolve();
+        return;
+      }
+      const request = indexedDB.deleteDatabase(name);
+      request.onsuccess = function () { resolve(); };
+      request.onerror = function () { reject(request.error || new Error("deleteDatabase")); };
+      request.onblocked = function () { resolve(); };
+    });
+  }
+
+  async function resetAllPlayData() {
+    PLAY_KEYS.forEach(function (key) {
+      try { localStorage.removeItem(key); } catch (error) { /* private mode */ }
+    });
+    for (let i = 0; i < PLAY_DBS.length; i += 1) {
+      await deleteDatabase(PLAY_DBS[i]);
+    }
+  }
+
+  if (resetBtn) resetBtn.addEventListener("click", openResetModal);
+  if (resetCancel) resetCancel.addEventListener("click", closeResetModal);
+  if (resetBackdrop) resetBackdrop.addEventListener("click", closeResetModal);
+  if (resetConfirm) {
+    resetConfirm.addEventListener("click", function () {
+      if (resetting) return;
+      resetting = true;
+      resetConfirm.disabled = true;
+      if (resetCancel) resetCancel.disabled = true;
+      setResetStatus(dict().resetBusy);
+      resetAllPlayData().then(function () {
+        window.location.reload();
+      }).catch(function () {
+        resetting = false;
+        resetConfirm.disabled = false;
+        if (resetCancel) resetCancel.disabled = false;
+        setResetStatus(dict().resetFail);
+      });
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (!resetModal || resetModal.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeResetModal();
+    }
   });
 })();
