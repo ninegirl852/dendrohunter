@@ -523,6 +523,55 @@
       width: 100%; margin-top: 14px; border: 0; border-radius: 10px;
       background: #f6e27a; padding: 12px; color: #1a261c; font-weight: 700;
     }
+    .asen-guide {
+      position: fixed; left: 12px; right: 12px; bottom: 88px; z-index: 2400;
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    .asen-guide[hidden] { display: none; }
+    .asen-guide.is-over-modal { z-index: 3200; bottom: auto; top: 12px; }
+    .asen-guide.is-top { bottom: auto; top: 12px; }
+    .asen-guide-card {
+      pointer-events: auto; width: min(440px, 100%);
+      padding: 12px 12px 10px; border: 2px solid #f6e27a; border-radius: 16px;
+      background: rgba(255, 253, 248, 0.97); color: #1a261c;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .asen-guide-main { display: flex; gap: 10px; align-items: flex-start; }
+    .asen-guide-portrait {
+      width: 56px; height: 72px; flex: 0 0 auto; object-fit: contain;
+      border: 2px solid #244B37; border-radius: 10px; background: #e7f0e4;
+    }
+    .asen-guide-name { margin: 0; color: #244B37; font-size: 16px; font-weight: 700; }
+    .asen-guide-role { margin: 0; color: #6b7c70; font-size: 12px; }
+    .asen-guide-text { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+    .asen-guide-step { margin: 6px 0 0; color: #6b7c70; font-size: 12px; }
+    .asen-guide-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .asen-guide-actions button {
+      flex: 1; min-height: 44px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    }
+    .asen-guide-skip {
+      border: 2px solid rgba(36, 75, 55, 0.28); background: transparent; color: #6b7c70;
+    }
+    .asen-guide-next {
+      border: 2px solid #244B37; background: #e7f0e4; color: #244B37;
+    }
+    .asen-guide-target {
+      outline: 3px solid #f1c40f !important; outline-offset: 3px;
+      box-shadow: 0 0 0 6px rgba(241, 196, 15, 0.45) !important;
+      animation: asen-pulse 1.2s ease-in-out infinite;
+    }
+    img.asen-park-marker.asen-guide-target,
+    path.asen-guide-target {
+      filter: drop-shadow(0 0 6px #f1c40f);
+    }
+    @keyframes asen-pulse {
+      0%, 100% { outline-color: #f1c40f; }
+      50% { outline-color: #fff3bf; }
+    }
+    @media (max-width: 719px) {
+      .asen-guide { bottom: 84px; }
+      .asen-guide-text { font-size: 13px; }
+    }
   </style>
   <link rel="stylesheet" href="./assets/css/explorer.css">
 </head>
@@ -670,6 +719,24 @@
   </div>
 
   <!-- Puzzle portraits are image files. Replace portraits/ah-sum.svg and portraits/tree-spirit.svg with your own art; keep the same filenames or update these src paths. -->
+  <div id="asen-guide" class="asen-guide" hidden>
+    <div class="asen-guide-card" role="dialog" aria-labelledby="asen-guide-title" aria-describedby="asen-guide-text">
+      <div class="asen-guide-main">
+        <img class="asen-guide-portrait" src="./portraits/ah-sum.svg" alt="" width="56" height="72">
+        <div>
+          <p class="asen-guide-name" id="asen-guide-title">阿森</p>
+          <p class="asen-guide-role">公園管理員</p>
+          <p class="asen-guide-text" id="asen-guide-text"></p>
+          <p class="asen-guide-step" id="asen-guide-step"></p>
+        </div>
+      </div>
+      <div class="asen-guide-actions">
+        <button type="button" id="asen-guide-skip" class="asen-guide-skip">略過引導</button>
+        <button type="button" id="asen-guide-next" class="asen-guide-next">下一步</button>
+      </div>
+    </div>
+  </div>
+
   <div id="greet-modal" class="modal-backdrop dialogue-backdrop">
     <div class="dialogue-box" role="dialog" aria-modal="true" aria-labelledby="greet-title">
       <div class="dialogue-main">
@@ -872,6 +939,7 @@
   <script>
     const STORAGE_KEY = "dendro_hunter_save";
     const PARK_PLAY_GUIDE_KEY = "dendro_park_play_guide";
+    const ASEN_GUIDE_KEY = "dendro_asen_first_play";
     const TREE_DATA_URL = "./Trees_Major_Parks_Trees_Major_Parks_converted.geojson";
     const HK_PARK_INFO_URL = "./hong-kong-park-tree-info.json";
     const HK_PARK_NAME = "香港公園";
@@ -1295,6 +1363,7 @@
       else if (ok) showScanResult("成功收集新樹木！獲得 2 袋肥料 🌱");
       renderNearby();
       refreshJournalChip();
+      if (ok) noteAsenGuideCheckin();
       return ok;
     }
 
@@ -1326,6 +1395,7 @@
         row.append(label, button);
         list.appendChild(row);
       });
+      syncAsenGuide();
     }
 
     function emptyPuzzleProgress() {
@@ -1561,12 +1631,285 @@
     }
 
     function showParkPlayGuide() {
-      if (parkPlayGuideHidden()) return;
+      if (asenGuideActive || parkPlayGuideHidden()) return;
       const box = $("park-play-hide");
       if (box) box.checked = false;
       openModal("park-play");
       const closeButton = document.querySelector("#park-play-modal .park-play-close");
       if (closeButton) closeButton.focus();
+    }
+
+    let asenGuideActive = false;
+    let asenGuideStep = "";
+    let asenGuideCheckedIn = false;
+    let asenGuideSyncing = false;
+
+    function asenGuideFinished() {
+      try { return localStorage.getItem(ASEN_GUIDE_KEY) === "done"; } catch (error) { return false; }
+    }
+
+    function rememberAsenGuideDone() {
+      try { localStorage.setItem(ASEN_GUIDE_KEY, "done"); } catch (error) { /* private mode */ }
+    }
+
+    function usingVirtualLocation() {
+      return Boolean(mockGps);
+    }
+
+    function asenGuideCopy(step) {
+      const copy = {
+        dots: "地圖上藍點是真實定位，紅點是虛擬定位。",
+        settings: "如果你不在公園附近，請在右上角設定點選虛擬定位，傳送到你想探索的公園。",
+        mock: "請開啟「啟用虛擬 GPS (開發模式)」，再選擇公園傳送。室內打卡需要虛擬 GPS。",
+        park: "點地圖上的公園標記。",
+        enter: "點選進入公園。",
+        menu: "打開右下角的行動選單。",
+        real: "你現在用真實定位。請選「真實掃描 QR」。",
+        realCheckin: "走到樹木 15 公尺內。可掃描樹上的 QR，或在附近列表按「簽到這棵樹」。",
+        virtual: "你現在用虛擬定位。請點右上角「3D 虛擬漫遊」。",
+        virtualWalk: "用搖桿或 WASD 走到樹木附近。",
+        virtualTap: "點一下樹木，打開樹木資料。",
+        virtualCheckin: "再按「打卡」。要在樹木 15 公尺內。",
+        virtualCloser: "這棵樹超過 15 公尺，請再走近一點，然後按「打卡」。",
+        done: "打卡成功。之後可以繼續在公園找樹。",
+      };
+      return copy[step] || "";
+    }
+
+    function asenGuideOrder() {
+      if (asenGuideStep === "done") return ["done"];
+      const head = ["dots", "settings", "mock", "park", "enter", "menu"];
+      if (usingVirtualLocation() || ["virtual", "virtualWalk", "virtualTap", "virtualCheckin"].includes(asenGuideStep)) {
+        return head.concat(["virtual", "virtualWalk", "virtualTap", "virtualCheckin"]);
+      }
+      return head.concat(["real", "realCheckin"]);
+    }
+
+    function clearAsenHighlights() {
+      document.querySelectorAll(".asen-guide-target").forEach((node) => node.classList.remove("asen-guide-target"));
+    }
+
+    function markAsenTarget(node) {
+      if (node) node.classList.add("asen-guide-target");
+    }
+
+    function nearestParkMarker() {
+      if (!mapBundle || !mapBundle.parkMarkers || !mapBundle.parkMarkers.length) return null;
+      let best = mapBundle.parkMarkers[0];
+      let bestDistance = Infinity;
+      mapBundle.parkMarkers.forEach((item) => {
+        const distance = metersBetween(playerPos.lat, playerPos.lng, item.park.lat, item.park.lng);
+        if (distance < bestDistance) {
+          best = item;
+          bestDistance = distance;
+        }
+      });
+      return best;
+    }
+
+    function highlightAsenTarget() {
+      clearAsenHighlights();
+      if (!asenGuideActive) return;
+      if (asenGuideStep === "dots") {
+        markAsenTarget(mapBundle && mapBundle.playerMarker && mapBundle.playerMarker.getElement && mapBundle.playerMarker.getElement());
+        markAsenTarget(mapBundle && mapBundle.virtualMarker && mapBundle.virtualMarker.getElement && mapBundle.virtualMarker.getElement());
+      } else if (asenGuideStep === "settings") {
+        markAsenTarget(settingsBtn);
+      } else if (asenGuideStep === "mock") {
+        markAsenTarget(settingsOpen ? mockInput.closest("label") || mockInput : settingsBtn);
+        if (settingsOpen && mockGps) markAsenTarget(parkSelect);
+      } else if (asenGuideStep === "park") {
+        const nearest = nearestParkMarker();
+        if (nearest && nearest.marker.getElement) markAsenTarget(nearest.marker.getElement());
+      } else if (asenGuideStep === "enter") {
+        markAsenTarget(document.querySelector(".enter-park-btn[data-park]"));
+        if (!document.querySelector(".enter-park-btn[data-park]")) {
+          const nearest = nearestParkMarker();
+          if (nearest && nearest.marker.getElement) markAsenTarget(nearest.marker.getElement());
+        }
+      } else if (asenGuideStep === "menu") {
+        markAsenTarget(menuBtn);
+      } else if (asenGuideStep === "real") {
+        markAsenTarget(menuOpen ? $("real-scan-btn") : menuBtn);
+      } else if (asenGuideStep === "realCheckin") {
+        markAsenTarget(document.querySelector("#nearby-list button") || $("real-scan-btn"));
+      } else if (asenGuideStep === "virtual") {
+        markAsenTarget(switchBtn);
+      } else if (asenGuideStep === "virtualWalk") {
+        markAsenTarget(document.querySelector(".walk-hint"));
+      } else if (asenGuideStep === "virtualTap") {
+        markAsenTarget(document.querySelector(".walk-hint"));
+      } else if (asenGuideStep === "virtualCheckin") {
+        markAsenTarget($("tree-checkin-btn").hidden ? treeInfo : $("tree-checkin-btn"));
+      }
+    }
+
+    function renderAsenGuide() {
+      const root = $("asen-guide");
+      if (!root) return;
+      const greetOpen = $("greet-modal") && $("greet-modal").classList.contains("show");
+      const blocking = ["checkin-spirit-modal", "reveal-modal", "park-play-modal", "ranger-modal", "spirit-modal"]
+        .some((id) => $(id) && $(id).classList.contains("show"));
+      if (!asenGuideActive || greetOpen || blocking || phase !== "ready") {
+        root.hidden = true;
+        if (!asenGuideActive) clearAsenHighlights();
+        return;
+      }
+      root.hidden = false;
+      const scanOpen = $("scan-modal") && $("scan-modal").classList.contains("show");
+      root.classList.toggle("is-over-modal", Boolean(scanOpen));
+      root.classList.toggle("is-top", Boolean(inPark && view3d) && !scanOpen);
+      let line = asenGuideCopy(asenGuideStep);
+      if (asenGuideStep === "virtualCheckin" && treeTip && distanceToTree(treeTip) > TREE_REACH_METERS) {
+        line = asenGuideCopy("virtualCloser");
+      }
+      $("asen-guide-text").textContent = line;
+      const order = asenGuideOrder();
+      const index = Math.max(0, order.indexOf(asenGuideStep));
+      $("asen-guide-step").textContent = asenGuideStep === "done" ? "引導完成" : ("步驟 " + (index + 1) + " / " + order.length);
+      $("asen-guide-next").textContent = asenGuideStep === "done" ? "知道了" : "下一步";
+      $("asen-guide-skip").hidden = asenGuideStep === "done";
+      highlightAsenTarget();
+    }
+
+    function setAsenGuideStep(step) {
+      asenGuideStep = step;
+      renderAsenGuide();
+    }
+
+    function startAsenGuide() {
+      if (asenGuideFinished() || asenGuideActive) return;
+      asenGuideActive = true;
+      asenGuideCheckedIn = false;
+      setAsenGuideStep("dots");
+    }
+
+    function finishAsenGuide() {
+      asenGuideActive = false;
+      asenGuideStep = "";
+      rememberAsenGuideDone();
+      clearAsenHighlights();
+      renderAsenGuide();
+    }
+
+    function skipAsenGuide() {
+      finishAsenGuide();
+    }
+
+    function nextAsenGuideStep() {
+      if (!asenGuideActive) return;
+      if (asenGuideStep === "done") {
+        finishAsenGuide();
+        return;
+      }
+      if ((asenGuideStep === "realCheckin" || asenGuideStep === "virtualCheckin") && !asenGuideCheckedIn) {
+        renderAsenGuide();
+        return;
+      }
+      const order = asenGuideOrder();
+      const index = order.indexOf(asenGuideStep);
+      const next = order[index + 1];
+      if (!next) {
+        finishAsenGuide();
+        return;
+      }
+      if (next === "mock" && (mockGps && mockPlaced)) {
+        setAsenGuideStep("park");
+        return;
+      }
+      if (next === "real" || next === "virtual") {
+        setAsenGuideStep(usingVirtualLocation() ? "virtual" : "real");
+        return;
+      }
+      setAsenGuideStep(next);
+    }
+
+    function syncAsenGuide() {
+      if (asenGuideSyncing) return;
+      asenGuideSyncing = true;
+      try {
+        syncAsenGuideNow();
+      } finally {
+        asenGuideSyncing = false;
+      }
+    }
+
+    function syncAsenGuideNow() {
+      if (!asenGuideActive) {
+        renderAsenGuide();
+        return;
+      }
+      if (asenGuideCheckedIn && asenGuideStep !== "done") {
+        const spiritOpen = $("checkin-spirit-modal") && $("checkin-spirit-modal").classList.contains("show");
+        const revealOpen = $("reveal-modal") && $("reveal-modal").classList.contains("show");
+        if (!spiritOpen && !revealOpen) setAsenGuideStep("done");
+        else renderAsenGuide();
+        return;
+      }
+      if (!inPark && ["menu", "real", "realCheckin", "virtual", "virtualWalk", "virtualTap", "virtualCheckin"].includes(asenGuideStep)) {
+        setAsenGuideStep("park");
+        return;
+      }
+      if (inPark && ["dots", "settings", "mock", "park", "enter"].includes(asenGuideStep)) {
+        setAsenGuideStep("menu");
+        return;
+      }
+      if (asenGuideStep === "settings" && settingsOpen) {
+        setAsenGuideStep("mock");
+        return;
+      }
+      if (asenGuideStep === "mock" && mockGps && mockPlaced) {
+        settingsOpen = false;
+        setAsenGuideStep("park");
+        updateChrome();
+        renderAsenGuide();
+        return;
+      }
+      if ((asenGuideStep === "park" || asenGuideStep === "enter") && inPark) {
+        setAsenGuideStep("menu");
+        return;
+      }
+      if ((asenGuideStep === "park" || asenGuideStep === "enter") && document.querySelector(".enter-park-btn[data-park]")) {
+        setAsenGuideStep("enter");
+        return;
+      }
+      if (asenGuideStep === "menu" && menuOpen) {
+        setAsenGuideStep(usingVirtualLocation() ? "virtual" : "real");
+        return;
+      }
+      if (asenGuideStep === "virtual" && menuOpen) {
+        menuOpen = false;
+        updateChrome();
+        renderAsenGuide();
+        return;
+      }
+      if (asenGuideStep === "real" && $("scan-modal") && $("scan-modal").classList.contains("show")) {
+        setAsenGuideStep("realCheckin");
+        return;
+      }
+      if ((asenGuideStep === "virtual" || asenGuideStep === "virtualWalk" || asenGuideStep === "virtualTap") && view3d && treeTip && distanceToTree(treeTip) <= TREE_REACH_METERS) {
+        setAsenGuideStep("virtualCheckin");
+        return;
+      }
+      if (asenGuideStep === "virtual" && view3d) {
+        setAsenGuideStep("virtualWalk");
+        return;
+      }
+      if (asenGuideStep === "virtualWalk" && treeTip) {
+        setAsenGuideStep("virtualCheckin");
+        return;
+      }
+      if (asenGuideStep === "virtualTap" && treeTip) {
+        setAsenGuideStep("virtualCheckin");
+        return;
+      }
+      renderAsenGuide();
+    }
+
+    function noteAsenGuideCheckin() {
+      if (!asenGuideActive) return;
+      asenGuideCheckedIn = true;
+      syncAsenGuide();
     }
 
     function openGardenFromQuery() {
@@ -1964,6 +2307,7 @@
       if (!treeTip) {
         treeInfo.hidden = true;
         syncHomeLink();
+        syncAsenGuide();
         return;
       }
       treeInfo.hidden = false;
@@ -1988,6 +2332,7 @@
         reach.textContent = "距離約 " + Math.round(distance) + " 公尺，請再靠近到 15 公尺內。";
         button.hidden = true;
       }
+      syncAsenGuide();
     }
 
     function showCheckinSpirit(tree, alreadyCollected) {
@@ -2016,6 +2361,7 @@
       showCheckinSpirit(tree, already);
       showToast("打卡成功");
       renderTreeTip();
+      noteAsenGuideCheckin();
       return true;
     }
 
@@ -2057,6 +2403,7 @@
       menuBtn.textContent = menuOpen ? "關閉選單" : "行動選單";
       actionMenu.classList.toggle("show", menuOpen);
       parkSelect.disabled = !mockGps;
+      syncAsenGuide();
       renderTreeTip();
       renderHud();
       updatePuzzleGuide();
@@ -2129,6 +2476,7 @@
         iconAnchor: [12, 41],
         popupAnchor: [1, -34],
         shadowSize: [41, 41],
+        className: "asen-park-marker",
       });
       const map = L.map(cityMap, { zoomControl: true }).setView([HONG_KONG.lat, HONG_KONG.lng], 11);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -2138,8 +2486,10 @@
       const parksLayer = L.layerGroup().addTo(map);
       const treesLayer = L.layerGroup();
       const speciesLayer = L.layerGroup().addTo(map);
+      const parkMarkers = [];
       parks.forEach((park) => {
-        const marker = L.marker([park.lat, park.lng], { icon }).addTo(parksLayer);
+        const marker = L.marker([park.lat, park.lng], { icon, title: park.name, alt: park.name }).addTo(parksLayer);
+        parkMarkers.push({ park, marker });
         marker.bindPopup(
           '<div class="park-popup"><div class="park-popup-name">' + escapeHtml(park.name) +
           '</div><div class="park-popup-count">包含 ' + park.count +
@@ -2148,10 +2498,10 @@
         );
       });
       const playerMarker = L.circleMarker([playerPos.lat, playerPos.lng], {
-        radius: 8, color: "#fff", weight: 2, fillColor: "#3498db", fillOpacity: 1,
+        radius: 8, color: "#fff", weight: 2, fillColor: "#3498db", fillOpacity: 1, className: "asen-player-dot",
       }).bindPopup("<b>目前位置</b>").addTo(map);
       const virtualMarker = L.circleMarker([HONG_KONG.lat, HONG_KONG.lng], {
-        radius: 7, color: "#fff", weight: 2, fillColor: "#e74c3c", fillOpacity: 1,
+        radius: 7, color: "#fff", weight: 2, fillColor: "#e74c3c", fillOpacity: 1, className: "asen-virtual-dot",
       }).bindPopup("<b>🚶 你的虛擬位置</b>");
       map.on("popupopen", (event) => {
         const popup = event.popup.getElement();
@@ -2172,8 +2522,9 @@
             });
           }, { once: true });
         }
+        syncAsenGuide();
       });
-      mapBundle = { map, parksLayer, treesLayer, speciesLayer, playerMarker, virtualMarker };
+      mapBundle = { map, parksLayer, treesLayer, speciesLayer, playerMarker, virtualMarker, parkMarkers };
       window.setTimeout(() => map.invalidateSize(), 50);
       if (gpsLocked && !appliedLock && !inPark) {
         map.setView([playerPos.lat, playerPos.lng], 16);
@@ -2614,6 +2965,7 @@
       }, 100);
       showToast("已成功進入「" + park.name + "」");
       showParkPlayGuide();
+      syncAsenGuide();
     }
 
     function leavePark() {
@@ -2633,6 +2985,7 @@
       }
       updateChrome();
       showToast("已離開公園");
+      syncAsenGuide();
     }
 
     function switchView() {
@@ -2647,6 +3000,7 @@
           showToast("3D 場景載入失敗，已切換回 2D 模式");
         }
       }
+      syncAsenGuide();
       if (!view3d && mapBundle) {
         window.setTimeout(() => {
           mapBundle.map.invalidateSize();
@@ -2826,6 +3180,8 @@
       $(name + "-modal").classList.remove("show");
       if (name === "scan") void stopScan();
       if (name === "park-play") rememberParkPlayGuideChoice();
+      if (name === "greet") startAsenGuide();
+      else syncAsenGuide();
     }
 
     function resetGame() {
@@ -3712,6 +4068,7 @@
       renderGps();
       updateChrome();
       startGps();
+      syncAsenGuide();
     });
     parkSelect.addEventListener("change", () => {
       if (!parkSelect.value || !mockGps) return;
@@ -3721,6 +4078,7 @@
       movePlayer(park.lat, park.lng);
       if (mapBundle) mapBundle.map.flyTo([park.lat, park.lng], 16);
       scheduleNearby();
+      syncAsenGuide();
     });
     $("reset-btn").addEventListener("click", () => openModal("reset"));
     $("reset-confirm").addEventListener("click", resetGame);
@@ -3749,7 +4107,9 @@
     $("ar-zoom-slider").addEventListener("input", () => {
       applyArCameraZoom(Number($("ar-zoom-slider").value));
     });
-    $("real-scan-btn").addEventListener("click", () => { openModal("scan"); void startScan(); });
+    $("real-scan-btn").addEventListener("click", () => { openModal("scan"); void startScan(); syncAsenGuide(); });
+    $("asen-guide-next").addEventListener("click", nextAsenGuideStep);
+    $("asen-guide-skip").addEventListener("click", skipAsenGuide);
     $("manual-scan-btn").addEventListener("click", openManual);
     $("puzzle-menu-btn").addEventListener("click", openParkPuzzle);
     $("spirit-menu-btn").addEventListener("click", talkToSpirit);
@@ -3807,6 +4167,11 @@
       if (parkModal && parkModal.classList.contains("show")) {
         event.preventDefault();
         closeModal("park-play");
+        return;
+      }
+      if (asenGuideActive && event.key === "Escape") {
+        event.preventDefault();
+        skipAsenGuide();
         return;
       }
       const scanModal = $("scan-modal");

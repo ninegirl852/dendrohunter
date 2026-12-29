@@ -24,6 +24,8 @@ Park Snapshots is at [watch.html](./watch.html). It has two submission types onl
 
 Tree locations are in `Trees_Major_Parks_Trees_Major_Parks_converted.geojson`, from the Leisure and Cultural Services Department “Trees (Major Parks)” dataset. Paths are relative, so the same files work at `/dendrohunter/` on GitHub Pages.
 
+On the first visit to the explorer map, 公園管理員阿森 walks through a short first-play guide, one line at a time. **下一步** continues, and **略過引導** skips it. The guide is stored only in `dendro_asen_first_play`. After entering a park, the existing 阿森 park explanation still uses **下次不再顯示** and `dendro_park_play_guide`.
+
 Inside the game, open **⚙️ 設定**, turn on **啟用虛擬 GPS (開發模式)**, choose a park, then tap its map marker and **進入公園**. Drag to look around, use the joystick or WASD to walk, and tap a tree to read its name. In 3D, **📷 AR** puts the rear camera behind the virtual trees and aims them with GPS and the compass. The scene draws the 300 trees nearest the current position, because some parks have thousands of trees. Alignment is approximate: phone GPS is often 5–10 metres out, and the compass can drift, so use the heading nudge if the overlay sits off the real trees. **離開 AR** returns to the normal 3D walk. **🎒 行動選單** holds daily check-in, the garden, the card album, **AR樹木辨識**, camera QR scan, and manual species entry.
 
 **公園謎題** has a three-step hunt in 香港公園 and in 維多利亞公園. Open the action menu, choose the park, follow the search circle, and talk to the tree spirit within 15 metres. In 維多利亞公園, any tree of the named species inside the current search circle can open the question. In 3D, a direction arrow points toward the current puzzle tree and shows the approximate distance.

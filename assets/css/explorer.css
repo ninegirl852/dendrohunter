@@ -255,3 +255,8 @@
   line-height: 1;
   cursor: pointer;
 }
+.asen-guide-card { border-color: var(--sun); background: var(--card); }
+.asen-guide-name { color: var(--forest); }
+.asen-guide-role, .asen-guide-step { color: var(--muted); }
+.asen-guide-text { color: var(--ink); }
+.asen-guide-next { border-color: var(--forest); background: var(--leaf); color: var(--forest); }
