@@ -3187,6 +3187,8 @@
     function resetGame() {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(PUZZLE_KEY);
+      localStorage.removeItem(ASEN_GUIDE_KEY);
+      localStorage.removeItem(PARK_PLAY_GUIDE_KEY);
       puzzle = emptyPuzzleSave();
       drawPuzzleArea();
       player = emptyPlayer();
