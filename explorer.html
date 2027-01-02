@@ -936,6 +936,7 @@
   <script src="./assets/js/tree-watch-config.js"></script>
   <script src="./assets/js/tree-watch-store.js"></script>
   <script src="./assets/js/journal-store.js"></script>
+  <script src="./assets/js/map-return.js"></script>
   <script>
     const STORAGE_KEY = "dendro_hunter_save";
     const PARK_PLAY_GUIDE_KEY = "dendro_park_play_guide";
@@ -1946,6 +1947,78 @@
       if (gardenBtn) gardenBtn.setAttribute("href", gardenHref);
     }
 
+    function mapReturnStore() {
+      return window.DendroMapReturn || null;
+    }
+
+    function saveMapReturnSnapshot() {
+      const store = mapReturnStore();
+      if (!store) return;
+      store.save({
+        park: inPark && currentPark && currentPark.name ? currentPark.name : null,
+        inPark: Boolean(inPark && currentPark),
+        view3d: Boolean(inPark && view3d),
+        mockGps: Boolean(mockGps),
+        mockPlaced: Boolean(mockGps && mockPlaced),
+        playerPos: { lat: playerPos.lat, lng: playerPos.lng },
+        virtualPos: { lat: virtualPos.lat, lng: virtualPos.lng },
+      });
+    }
+
+    function isMapReturnVisit() {
+      return new URLSearchParams(window.location.search).get("return") === "map";
+    }
+
+    function restoreMockGps(snapshot) {
+      if (!snapshot.mockGps) return;
+      mockInput.checked = true;
+      mockGps = true;
+      gps = { kind: "mock" };
+      if (snapshot.mockPlaced && snapshot.playerPos) {
+        mockPlaced = true;
+        movePlayer(snapshot.playerPos.lat, snapshot.playerPos.lng);
+        if (snapshot.park && parkSelect.querySelector('option[value="' + snapshot.park + '"]')) {
+          parkSelect.value = snapshot.park;
+        }
+      }
+      renderGps();
+      updateChrome();
+      startGps();
+    }
+
+    function restoreMapReturn() {
+      if (!isMapReturnVisit()) return false;
+      const store = mapReturnStore();
+      const snapshot = store ? store.read() : null;
+      if (!snapshot) return false;
+      restoreMockGps(snapshot);
+      if (snapshot.inPark && snapshot.park) {
+        const park = parks.find((item) => item.name === snapshot.park);
+        if (!park) {
+          store.clear();
+          return false;
+        }
+        restoringMapReturn = true;
+        enterPark(park.name);
+        restoringMapReturn = false;
+        if (snapshot.view3d && !view3d) switchView();
+        if (snapshot.view3d && snapshot.virtualPos && sceneApi && sceneApi.placeAt) {
+          sceneApi.placeAt(snapshot.virtualPos.lat, snapshot.virtualPos.lng);
+        } else if (snapshot.virtualPos && inPark && !view3d) {
+          virtualPos = { lat: snapshot.virtualPos.lat, lng: snapshot.virtualPos.lng };
+          if (mapBundle) mapBundle.virtualMarker.setLatLng([virtualPos.lat, virtualPos.lng]);
+        }
+      } else if (mapBundle) {
+        appliedLock = true;
+        mapBundle.map.invalidateSize();
+        if (snapshot.mockPlaced && snapshot.playerPos) {
+          mapBundle.map.setView([snapshot.playerPos.lat, snapshot.playerPos.lng], 16);
+        }
+      }
+      store.clear();
+      return true;
+    }
+
     let speciesQuery = "";
 
     function canonicalSpecies(name) {
@@ -2250,6 +2323,7 @@
     let zoomDetecting = false;
     let hardwareLive = true;
     let mockPlaced = false;
+    let restoringMapReturn = false;
     let nearbyTimer = 0;
     let puzzleCircle = null;
     let puzzle = loadPuzzle();
@@ -2562,10 +2636,13 @@
         ensureMap();
         setPhase("ready");
         showToast("載入完成，點擊地圖上的公園標記進入");
-        showGreeting();
+        const restoredMapReturn = restoreMapReturn();
+        if (!restoredMapReturn) showGreeting();
         openGardenFromQuery();
-        openParkFromQuery();
-        openSpeciesFromQuery();
+        if (!restoredMapReturn) {
+          openParkFromQuery();
+          openSpeciesFromQuery();
+        }
       } catch (error) {
         console.error(error);
         setPhase("error");
@@ -2803,6 +2880,18 @@
           nudgeHeading(deltaDeg) {
             camera.rotation.y -= THREE.Math.degToRad(deltaDeg);
           },
+          placeAt(lat, lng) {
+            if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+            camera.position.x = (lng - park.lng) * spawn.lngScale;
+            camera.position.z = (park.lat - lat) * spawn.latScale;
+            camera.position.y = 1.7;
+            publishPosition();
+            if (metersBetween(treeOrigin.lat, treeOrigin.lng, virtualPos.lat, virtualPos.lng) > 40) {
+              clearWalkTrees(scene);
+              addTrees(scene, park, spawn.lngScale, spawn.latScale, virtualPos.lat, virtualPos.lng);
+              treeOrigin = { lat: virtualPos.lat, lng: virtualPos.lng };
+            }
+          },
           destroy() {
             running = false;
             window.cancelAnimationFrame(frame);
@@ -2964,7 +3053,7 @@
         mapBundle.map.invalidateSize();
       }, 100);
       showToast("已成功進入「" + park.name + "」");
-      showParkPlayGuide();
+      if (!restoringMapReturn) showParkPlayGuide();
       syncAsenGuide();
     }
 
@@ -4086,10 +4175,17 @@
     $("reset-confirm").addEventListener("click", resetGame);
     checkinMenuBtn.addEventListener("click", () => { renderCheckin(); openModal("checkin"); });
     $("checkin-confirm").addEventListener("click", onCheckIn);
-    $("garden-menu-btn").addEventListener("click", (event) => {
+    function leaveMapForSidePage(event) {
+      const link = event.currentTarget;
+      const href = link && link.getAttribute("href");
+      if (!href) return;
       event.preventDefault();
-      window.location.href = $("garden-menu-btn").getAttribute("href") || "./garden.html?from=map";
-    });
+      saveMapReturnSnapshot();
+      window.location.href = href;
+    }
+    $("garden-menu-btn").addEventListener("click", leaveMapForSidePage);
+    $("journal-menu-btn").addEventListener("click", leaveMapForSidePage);
+    $("journal-chip").addEventListener("click", leaveMapForSidePage);
     $("garden-body").addEventListener("click", (event) => {
       const button = event.target.closest(".upgrade-btn");
       if (!button || !button.dataset.species) return;
